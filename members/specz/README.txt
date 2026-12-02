@@ -19,7 +19,7 @@
 	* 2025-07-30: Adam Stanford said that, "I’d suggest using 0.003 for the uncertainties."
 
 * 2025-08
-	* 2025-08-14.MOO_1142+1527.speczs.goodQ.pyrostat.members.14aug25.txt. Using convert_txt_to_fits.py, I wrote out the speczs with good quality redshifts (quality 3-1) from 2025-07-30.MOO_1142+1527.internal.redshifts.lst to send to Anthony. He then ran pyrostat on this file. Explanation of pyrostat: "the code basically does an iterative sigma-clipping to compute the velocity dispersion and keep galaxies that are within 3 sigma of the mean velocity. " After running pyrostat, he sent this list back to me and said "The biweight redshift is 1.1934 with 36 members."
+	* old/2025-08-14.MOO_1142+1527.speczs.goodQ.pyrostat.members.14aug25.txt. Using convert_txt_to_fits.py, I wrote out the speczs with good quality redshifts (quality 3-1) from 2025-07-30.MOO_1142+1527.internal.redshifts.lst to send to Anthony. He then ran pyrostat on this file. Explanation of pyrostat: "the code basically does an iterative sigma-clipping to compute the velocity dispersion and keep galaxies that are within 3 sigma of the mean velocity. " After running pyrostat, he sent this list back to me and said "The biweight redshift is 1.1934 with 36 members."
 
 * 2025-10
 	* Ran /Users/emoravec/Documents/Research/MOO_1142/members/specz_velocity.py on 2025-08-14.MOO_1142+1527.speczs.goodQ.pyrostat.members.14aug25.txt to calculate the velocity of the sources.
@@ -58,6 +58,8 @@
 	* 2026-11.MOO_1142+1527.speczs.allGroundBased.fits - has all internal ground based speczs + the 4 speczs from wide-field surveys that Mark found in the MOO 1142 field from the MC1 catalog work - simple concatenation of 2026-11.MOO_1142+1527.speczs.allGroundBased.fits and 2026-11.MOO_1142+1527.speczs.speczs.wide_field_surveys.fits
 	* 2026-11-12.MOO_1142+1527.speczs.all.fits - all ground based + JWST redshifts with duplicates resolved
 		*  2026-11.MOO_1142+1527.speczs.all.goodQ.fits - 2026-11-12.MOO_1142+1527.speczs.all.fits with the Q == 1 sources removed.
+	* 2026-11-25: got membership results from Anthony running pyrostat. He did it for both only the good quality sources (Q=3 or 2) and all sources (including Q=1 sources). His results are in pyrostat/m1142.20260110.all.goodQ.members.dat and m1142.20260110.all.members.dat. I saved the stats output from pyrostat that he sent me in pyrostat/pyrostat_results.txt.
+
 Facility/Source codes: ~two letter code that denotes the first letter of the telescope and then the instrument that were used to take the spectrum. 
 GN = Gemini North with GMOS
 GO = Gran Telescopio Canarias OSIRIS, 
@@ -70,3 +72,6 @@ KLr = Keck LRIS red - Given the high redshift of this cluster, only data from th
 KM = Keck MOSFIRE, 
 PD = Palomar DBSP, 
 PN = Palomar NGPS
+
+* 2026-12
+	* 2026-12-02 - created the list of pyrostat members (good Q and all) with their matched information from the specz catalogs I sent Anthony. I had to match the RAs and Decs of the sources to find the sources. And I added the velocity information. See scripts/get_pyrostat_info.py for how the calculations were done. Running get_pyrostat_info.py produces pyrostat/MOO_1142+1527.speczs.goodQ.members.fits and pyrostat/MOO_1142+1527.speczs.all.members.fits which contain the members information (like positions and velocity).
