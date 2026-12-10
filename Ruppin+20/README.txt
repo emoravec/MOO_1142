@@ -1,0 +1,1 @@
+The sz peaks and chandra LS (large scale) centroid coordinates were determined by suing ds9 to approximate the position of the centers in the spitzer images and comparing to where the corresponding shapes were in Fig 5 of Ruppin+20. Unfortunately, the center coordinates are not listed in Ruppin+20 so I resorted to this method.

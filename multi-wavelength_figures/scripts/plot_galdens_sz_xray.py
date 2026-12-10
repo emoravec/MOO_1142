@@ -2,7 +2,7 @@
 Create a 2x2 figure (shared axes) of MOO J1142+1527 multi-wavelength maps.
 
 Top left: INT_PZ-weighted galaxy surface density with photz sources and the BCG.
-Top right: XMM X-ray image with MUSTANG-2 SZ contours.
+Top right: XMM X-ray image with MUSTANG-2 (point source subtracted) SZ contours.
 Bottom left: galaxy density with INT_PZ >= 0.3 sources, X-ray (black) and SZ (red) contours.
 Bottom right: same without sources, with the X-ray main and west subcluster centers marked.
 """
@@ -18,10 +18,8 @@ from astropy.coordinates import SkyCoord
 from astropy.io import fits
 from astropy.table import Table
 from astropy.utils.exceptions import AstropyDeprecationWarning
-from astropy.wcs import WCS
 from astropy.wcs.utils import proj_plane_pixel_scales
 from reproject import reproject_interp
-from scipy.ndimage import gaussian_filter
 
 try:
     from palettable.cartocolors.sequential import Mint_7 as pal4
@@ -47,7 +45,7 @@ BASE = Path('/Users/emoravec/Documents/Research/MOO_1142')
 PHOTZ_PATH = BASE / 'members/photz/MC1_cat/catalogs/MOO_1142+1527.fits'
 DENSITY_PATH = BASE / 'members/photz/MC1_cat/galdens/MOO_1142+1527_final_full_IntPzdens.fits'
 BCG_PATH = BASE / 'members/BCG/MOO_1142_MC1_BCG.fits'
-OUTPUT_PATH = BASE / 'multi-wavelength_figures/pdfs/MOO_1142_galdens_sz_xray.pdf'
+OUTPUT_PATH = BASE / 'multi-wavelength_figures/pdfs/MOO_1142_galdens_sz_PS_sub_xray.pdf'
 
 TOP_RADIUS = 2.5 * u.arcmin
 BOTTOM_RADIUS = 1 * u.arcmin
@@ -57,15 +55,13 @@ DENSITY_FLOOR = 0.5
 INT_PZ_OUTLINE = 0.3
 OVERLAY_MIN_SIZE = 10
 XMM_PATH = BASE / 'xray/images/XMM/smoothed/XMM_comb-net-center_smoothed_10arcsec.fits'
-M2_PATH = BASE / (
-    'M2/images/minkasi/2025-11_JackOS/cutouts/smoothed/'
-    'MOO_1142_signal_4p5_by_eye_ctr_smoothed_10arcsec.fits'
+# Contours of the M2 point-source-subtracted image (raw, no extra smoothing), from make_M2_contours.py
+M2_CONTOURS_PATH = BASE / (
+    'M2/images/minkasi/2025-11_JackOS/cutouts/smoothed/contours/'
+    'M2_PS_sub_4p5_by_eye_ctr_smoothed_10arcsec_contours.ecsv'
 )
 XMM_VMIN = 1.7e-6
 XMM_VMAX = 1.2e-4
-SZ_LEVELS = np.round(np.arange(-5.5e-4, -5.1e-5, 5e-5), 12)
-SZ_LEVELS_NEG = SZ_LEVELS
-SZ_LEVELS_POS = np.round(np.arange(5e-5, 2.51e-4, 5e-5), 12)
 XRAY_CONTOUR_MIN = 1e-5
 XRAY_CONTOUR_COUNT = 15
 XRAY_MAIN = SkyCoord('11:42:47.4384 +15:27:12.96', unit=(u.hourangle, u.deg))
@@ -178,14 +174,28 @@ def reproject_xray(wcs, shape):
     return xray
 
 
-def load_sz():
-    with fits.open(M2_PATH) as hdu:
-        sz_data = np.nan_to_num(np.squeeze(hdu[0].data))
-        sz_wcs = WCS(hdu[0].header, naxis=2)
-    return gaussian_filter(sz_data, 1), sz_wcs
+def load_sz_contours():
+    return Table.read(M2_CONTOURS_PATH)
 
 
-def plot_overlay(ax, xray, density_data, density_levels, sz_data, sz_wcs, bcg, members=None):
+def draw_sz_contours(ax, contours, sign, color, linestyle, linewidth, zorder):
+    """Draw the saved SZ contour segments whose level has the given sign (-1 or +1)."""
+    for segment in np.unique(contours['segment']):
+        vertices = contours[contours['segment'] == segment]
+        if np.sign(vertices['level'][0]) != sign:
+            continue
+        ax.plot(
+            vertices['ra_deg'],
+            vertices['dec_deg'],
+            transform=ax.get_transform('world'),
+            color=color,
+            linestyle=linestyle,
+            linewidth=linewidth,
+            zorder=zorder,
+        )
+
+
+def plot_overlay(ax, xray, density_data, density_levels, sz_contours, bcg, members=None):
     """Galaxy density, X-ray (black) and SZ (red) contours; sources only if members is given."""
     ax.contourf(density_data, levels=density_levels, cmap=cmap, zorder=1)
     if members is not None:
@@ -209,16 +219,8 @@ def plot_overlay(ax, xray, density_data, density_levels, sz_data, sz_wcs, bcg, m
     field = xray[int(max(y0, 0)):int(y1) + 1, int(max(x0, 0)):int(x1) + 1]
     xray_levels = np.linspace(XRAY_CONTOUR_MIN, np.nanmax(field), XRAY_CONTOUR_COUNT)
     ax.contour(xray, levels=xray_levels, colors='black', linestyles='solid', linewidths=1.0, zorder=2)
-    for levels, linestyle in ((SZ_LEVELS_NEG, 'dashed'), (SZ_LEVELS_POS, 'solid')):
-        ax.contour(
-            sz_data,
-            levels=levels,
-            colors='red',
-            linestyles=linestyle,
-            linewidths=1.2,
-            transform=ax.get_transform(sz_wcs),
-            zorder=3,
-        )
+    for sign, linestyle in ((-1, 'dashed'), (1, 'solid')):
+        draw_sz_contours(ax, sz_contours, sign, 'red', linestyle, 1.2, 3)
     ax.scatter(
         float(bcg['GAL_RA'][0]),
         float(bcg['GAL_DEC'][0]),
@@ -256,7 +258,7 @@ def mark_xray_centers(ax):
         )
 
 
-def plot_xray_sz(ax, xray, sz_data, sz_wcs):
+def plot_xray_sz(ax, xray, sz_contours):
     """Draw the X-ray image and SZ contours on an axes that shares panel 1's WCS."""
     ax.imshow(
         xray,
@@ -265,14 +267,7 @@ def plot_xray_sz(ax, xray, sz_data, sz_wcs):
         norm=PowerNorm(gamma=0.5, vmin=XMM_VMIN, vmax=XMM_VMAX, clip=True),
     )
 
-    ax.contour(
-        sz_data,
-        levels=SZ_LEVELS,
-        colors='white',
-        linestyles='dashed',
-        linewidths=1.2,
-        transform=ax.get_transform(sz_wcs),
-    )
+    draw_sz_contours(ax, sz_contours, -1, 'white', 'dashed', 1.2, 2)
 
 
 def add_scale_bar(ax, pixel_scale, color):
@@ -314,8 +309,8 @@ def make_figure():
     empty_ax = figure.add_subplot(2, 2, 4, projection=wcs, sharex=overlay_ax, sharey=overlay_ax)
     axes = [ref_ax, xray_ax, overlay_ax, empty_ax]
     xray = reproject_xray(wcs, density_data.shape)
-    sz_data, sz_wcs = load_sz()
-    plot_xray_sz(xray_ax, xray, sz_data, sz_wcs)
+    sz_contours = load_sz_contours()
+    plot_xray_sz(xray_ax, xray, sz_contours)
     for ax in axes:
         ax.set_box_aspect(1)
         ax.tick_params(axis='both', which='both', direction='in', color='k')
@@ -329,10 +324,10 @@ def make_figure():
     overlay_ax.set_xlim(x_mid - zoom * x_half, x_mid + zoom * x_half)
     overlay_ax.set_ylim(y_mid - zoom * y_half, y_mid + zoom * y_half)
     plot_overlay(
-        overlay_ax, xray, density_data, build_density_levels(density_data), sz_data, sz_wcs, bcg, members
+        overlay_ax, xray, density_data, build_density_levels(density_data), sz_contours, bcg, members
     )
     plot_overlay(
-        empty_ax, xray, density_data, build_density_levels(density_data), sz_data, sz_wcs, bcg
+        empty_ax, xray, density_data, build_density_levels(density_data), sz_contours, bcg
     )
     mark_xray_centers(empty_ax)
     for ax in (overlay_ax, empty_ax):

@@ -2,8 +2,8 @@
 
 For each source in a pyrostat members.dat file, find the nearest source on the
 sky in the corresponding speczs FITS catalog, check that the Spec-z agrees, and
-save the full catalog row, match details, and velocities relative to two
-reference redshifts.
+save the full catalog row, match details, and velocities relative to three
+reference redshifts (biweight, original, and BCG).
 """
 import numpy as np
 from astropy import units as u
@@ -52,7 +52,9 @@ def match_members(members_file, catalog_file, output_file, z_biweight):
     The output FITS table contains the complete catalog rows, plus their
     separations in arcseconds, zero-based row indices in the members table, and
     velocities calculated from the matched FITS redshifts relative to the
-    supplied biweight redshift and Z_ORIG. An existing output file is overwritten.
+    supplied biweight redshift, Z_ORIG, and the redshift of the catalog's single
+    BCG == 1 source (an error is raised otherwise). An existing output file is
+    overwritten.
     """
     members = Table.read(members_file, format='ascii.commented_header')
     catalog = Table.read(catalog_file)
@@ -84,10 +86,22 @@ def match_members(members_file, catalog_file, output_file, z_biweight):
     # Follow the original velocity calculation, including its sign and rounding.
     out['delta_v_biweight'] = calculate_delta_velocity(out['Spec-z'], z_biweight)
     out['delta_v_orig'] = calculate_delta_velocity(out['Spec-z'], Z_ORIG)
+    # The BCG redshift comes from the full catalog, so it is available even if
+    # the BCG itself was not matched to a member.
+    bcg_rows = catalog[np.asarray(catalog['BCG']) == 1]
+    if len(bcg_rows) != 1:
+        raise ValueError(f'{catalog_file}: expected exactly one source with '
+                         f'BCG == 1, found {len(bcg_rows)}')
+    z_bcg = bcg_rows['Spec-z'][0]
+    out['delta_v_BCG'] = calculate_delta_velocity(out['Spec-z'], z_bcg)
     out['delta_v_biweight'].unit = u.km / u.s
     out['delta_v_orig'].unit = u.km / u.s
+    out['delta_v_BCG'].unit = u.km / u.s
     out.write(output_file, overwrite=True)
     print(f'{members_file}: matched {len(keep)}/{len(members)} -> {output_file}')
+    print(f'  delta_v_biweight reference z = {z_biweight}')
+    print(f'  delta_v_orig reference z = {Z_ORIG}')
+    print(f'  delta_v_BCG reference z = {z_bcg} ({bcg_rows["ID"][0]})')
 
 
 if __name__ == '__main__':

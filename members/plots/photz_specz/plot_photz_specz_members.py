@@ -143,11 +143,13 @@ def print_pairs(specz, pairs):
             )
 
 
-def add_scale_bar(ax, pixel_scale):
-    """Draw a SCALE_BAR_ARCSEC-long bar in the lower left corner of the current view."""
+def add_scale_bar(ax, pixel_scale, length_arcsec=SCALE_BAR_ARCSEC):
+    """Draw a bar of length_arcsec (default SCALE_BAR_ARCSEC) in the lower left corner of the current view."""
     (x0, x1), (y0, y1) = ax.get_xlim(), ax.get_ylim()
     # Bar length in pixels: arcsec -> degrees -> pixels (pixel_scale is in deg/pixel)
-    length = SCALE_BAR_ARCSEC / 3600 / pixel_scale
+    length = length_arcsec / 3600 / pixel_scale
+    # Label in arcminutes when the bar is a whole number of arcminutes
+    label = f"{length_arcsec // 60}'" if length_arcsec % 60 == 0 else f'{length_arcsec}"'
     # Anchor the bar 5% in from the left edge and 6% up from the bottom of the view
     x_start = x0 + 0.05 * (x1 - x0)
     y_bar = y0 + 0.06 * (y1 - y0)
@@ -155,7 +157,7 @@ def add_scale_bar(ax, pixel_scale):
     ax.text(
         x_start + length / 2,
         y_bar + 0.015 * (y1 - y0),
-        f'{SCALE_BAR_ARCSEC}"',
+        label,
         color='black',
         ha='center',
         va='bottom',
