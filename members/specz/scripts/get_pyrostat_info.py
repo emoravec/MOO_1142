@@ -3,16 +3,21 @@
 For each source in a pyrostat members.dat file, find the nearest source on the
 sky in the corresponding speczs FITS catalog, check that the Spec-z agrees, and
 save the full catalog row, match details, and velocities relative to three
-reference redshifts (biweight, original, and BCG).
+reference redshifts (biweight, original, and BCG), along with projected
+distances from the new MC1 center at each reference redshift.
 """
+from pathlib import Path
+
 import numpy as np
 from astropy import units as u
 from astropy import constants as const
 from astropy.coordinates import SkyCoord
+from astropy.cosmology import Planck18
 from astropy.table import Table
 
 BASE = '/Users/emoravec/Documents/Research/MOO_1142/members/specz/'
 PYROSTAT = BASE + 'pyrostat/'
+CENTER_FILE = Path(__file__).resolve().parents[3] / 'centers/MC1_centers.csv'
 
 # (members file, speczs catalog, output file, biweight reference redshift)
 JOBS = [
@@ -53,8 +58,9 @@ def match_members(members_file, catalog_file, output_file, z_biweight):
     separations in arcseconds, zero-based row indices in the members table, and
     velocities calculated from the matched FITS redshifts relative to the
     supplied biweight redshift, Z_ORIG, and the redshift of the catalog's single
-    BCG == 1 source (an error is raised otherwise). An existing output file is
-    overwritten.
+    BCG == 1 source (an error is raised otherwise). Projected distances from
+    MC1_new_center use Planck18 at the same three reference redshifts. An
+    existing output file is overwritten.
     """
     members = Table.read(members_file, format='ascii.commented_header')
     catalog = Table.read(catalog_file)
@@ -94,6 +100,20 @@ def match_members(members_file, catalog_file, output_file, z_biweight):
                          f'BCG == 1, found {len(bcg_rows)}')
     z_bcg = bcg_rows['Spec-z'][0]
     out['delta_v_BCG'] = calculate_delta_velocity(out['Spec-z'], z_bcg)
+
+    # Read the new MC1 center and require exactly one reference position.
+    center_table = Table.read(CENTER_FILE, format='ascii.csv')
+    if len(center_table) != 1:
+        raise ValueError(f'{CENTER_FILE}: expected exactly one center, found {len(center_table)}')
+    # The center coordinates are in degrees; measure sky separation from each matched source.
+    center = SkyCoord(center_table['MC1_new_center_ra'][0] * u.deg,
+                      center_table['MC1_new_center_dec'][0] * u.deg)
+    angular_distance = center.separation(cat_coords[idx[keep]]).to(u.arcmin)
+    # Convert angular separation to proper projected Mpc using the same redshift
+    # as each velocity offset and the Planck18 physical scale at that redshift.
+    for suffix, redshift in (('biweight', z_biweight), ('orig', Z_ORIG), ('BCG', z_bcg)):
+        out[f'D_Mpc_{suffix}'] = (angular_distance * Planck18.kpc_proper_per_arcmin(redshift)).to(u.Mpc)
+
     out['delta_v_biweight'].unit = u.km / u.s
     out['delta_v_orig'].unit = u.km / u.s
     out['delta_v_BCG'].unit = u.km / u.s

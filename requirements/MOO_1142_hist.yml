@@ -16,3 +16,4 @@ dependencies:
   - corner
   - palettable
   - pytest
+  - plotly
