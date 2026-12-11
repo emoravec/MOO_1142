@@ -45,7 +45,7 @@ from plot_photz_specz_members import (  # noqa: E402
 RADIUS_ARCMIN, SCALE_BAR_ARCSEC = 2.5, 30
 RADIUS_TAG = f'{RADIUS_ARCMIN:g}'.replace('.', 'p')
 OUTPUT_PATH = BASE / (
-    f'members/plots/velocity/spatial/MOO_1142_galdens_specz_members_velocity_R{RADIUS_TAG}am.pdf'
+    f'members/plots/velocity/spatial/pdfs/MOO_1142_galdens_specz_members_velocity_R{RADIUS_TAG}am.pdf'
 )
 
 # Right-panel marker areas for |delta_v| = 0 up to the colorbar limit (triangles look larger

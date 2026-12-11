@@ -52,6 +52,7 @@ PHOTZ_PATH = BASE / 'members/photz/MC1_cat/catalogs/MOO_1142+1527.fits'
 DENSITY_PATH = BASE / 'members/photz/MC1_cat/galdens/MOO_1142+1527_final_full_IntPzdens.fits'
 SPECZ_PATH = BASE / 'members/specz/pyrostat/MOO_1142+1527.speczs.all.members.fits'
 XMM_PATH = BASE / 'xray/images/XMM/smoothed/XMM_comb-net-center_smoothed_10arcsec.fits'
+XMM_COORDS_PATH = BASE / 'profile_fitting/XMM/XMM_fit_paper_coords.csv'
 # SZ contours of the signal and point source subtracted images, from make_M2_contours.py
 SZ_CONTOURS_DIR = BASE / 'M2/images/minkasi/2025-11_JackOS/cutouts/smoothed/contours'
 BCG_RADIO_PATH = BASE / 'Ruppin+20/bcg_radio_source.csv'
@@ -74,8 +75,13 @@ VERSIONS = {
 }
 
 by_eye_center = SkyCoord('11:42:46.45 15:27:12.38', unit=(u.hourangle, u.deg))
-XRAY_MAIN = SkyCoord('11:42:47.4384 +15:27:12.96', unit=(u.hourangle, u.deg))
-XRAY_WEST = SkyCoord('11:42:45.216 +15:27:20.16', unit=(u.hourangle, u.deg))
+_xmm_coords = Table.read(XMM_COORDS_PATH, format='ascii.csv')[0]
+XRAY_MAIN = SkyCoord(
+    str(_xmm_coords['main_ra']), str(_xmm_coords['main_dec']), unit=(u.hourangle, u.deg)
+)
+XRAY_WEST = SkyCoord(
+    str(_xmm_coords['west_ra']), str(_xmm_coords['west_dec']), unit=(u.hourangle, u.deg)
+)
 RADIUS_ARCMIN = 2
 SCALE_BAR_ARCSEC = 30
 

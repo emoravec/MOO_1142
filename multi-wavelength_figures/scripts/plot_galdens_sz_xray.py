@@ -55,6 +55,7 @@ DENSITY_FLOOR = 0.5
 INT_PZ_OUTLINE = 0.3
 OVERLAY_MIN_SIZE = 10
 XMM_PATH = BASE / 'xray/images/XMM/smoothed/XMM_comb-net-center_smoothed_10arcsec.fits'
+XMM_COORDS_PATH = BASE / 'profile_fitting/XMM/XMM_fit_paper_coords.csv'
 # Contours of the M2 point-source-subtracted image (raw, no extra smoothing), from make_M2_contours.py
 M2_CONTOURS_PATH = BASE / (
     'M2/images/minkasi/2025-11_JackOS/cutouts/smoothed/contours/'
@@ -64,8 +65,13 @@ XMM_VMIN = 1.7e-6
 XMM_VMAX = 1.2e-4
 XRAY_CONTOUR_MIN = 1e-5
 XRAY_CONTOUR_COUNT = 15
-XRAY_MAIN = SkyCoord('11:42:47.4384 +15:27:12.96', unit=(u.hourangle, u.deg))
-XRAY_WEST = SkyCoord('11:42:45.216 +15:27:20.16', unit=(u.hourangle, u.deg))
+_xmm_coords = Table.read(XMM_COORDS_PATH, format='ascii.csv')[0]
+XRAY_MAIN = SkyCoord(
+    str(_xmm_coords['main_ra']), str(_xmm_coords['main_dec']), unit=(u.hourangle, u.deg)
+)
+XRAY_WEST = SkyCoord(
+    str(_xmm_coords['west_ra']), str(_xmm_coords['west_dec']), unit=(u.hourangle, u.deg)
+)
 MC1_cluster_center = SkyCoord(175.68728, 15.45493, unit='deg')
 by_eye_center = SkyCoord('11:42:46.45 15:27:12.38', unit=(u.hourangle, u.deg))
 ds9_a = LinearSegmentedColormap.from_list(

@@ -28,8 +28,10 @@ M2/images/minkasi/all/*.fits
 M2/images/minkasi/good/*.fits
 M2/images/minkasi/remove_no/*.fits
 M2/images/minkasi/remove_no_maybe/*.fits
+members/plots/velocity/spatial/3D/*
 MeerKat/
 
 Profile_fitting/M2/MOO1142_Xray_priors_subcluster/mustang2/
 Profile_fitting/M2/MOO1142_Xray_priors_subcluster/model/
 Profile_fitting/M2/MOO1142_Xray_priors_subcluster/checkpoints/
+

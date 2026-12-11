@@ -38,7 +38,7 @@ from plot_members_galdens_velocity import (
 )
 
 GOODQ_PATH = BASE / 'members/specz/pyrostat/MOO_1142+1527.speczs.goodQ.members.fits'
-OUTPUT_PATH = BASE / 'members/plots/velocity/spatial/MOO_1142_galdens_velocity_goodQ_BCG.pdf'
+OUTPUT_PATH = BASE / 'members/plots/velocity/spatial/pdfs/MOO_1142_galdens_velocity_goodQ_BCG.pdf'
 
 # Figure layout in inches; the panels are square so the fields are not distorted
 PANEL = 4.0

@@ -13,7 +13,7 @@ Plotly has no star or triangle 3D marker, so these shapes are text glyphs (alway
 camera) over invisible markers that provide the hover boxes.
 
 Usage: python members_velocity_3D.py
-Saves an HTML file next to this script and opens it in the browser.
+Saves an HTML file in the 3D folder next to this script and opens it in the browser.
 """
 from pathlib import Path
 import sys
@@ -38,7 +38,7 @@ from plot_galaxies_ICM_centers import (  # noqa: E402
     XRAY_WEST,
 )
 
-OUTPUT_PATH = Path(__file__).resolve().parent / 'MOO_1142_specz_members_velocity_3D.html'
+OUTPUT_PATH = Path(__file__).resolve().parent / '3D' / 'MOO_1142_specz_members_velocity_3D.html'
 
 # Same velocity scale as the 2D right panel
 VELOCITY_RANGE = (-2500, 2500)
@@ -52,7 +52,7 @@ VELOCITY_CMAP = colormaps['RdBu_r']
 STAR_SIZE_RANGE = (22, 44)
 TRIANGLE_SIZE_RANGE = (16, 34)
 # The BCG is a native Plotly square marker (diameter in pixels)
-BCG_SIZE_RANGE = (14, 30)
+BCG_SIZE_RANGE = (18, 36)
 # Plotly draws a cross smaller than an x of the same size, so the sizes differ to look equal
 CENTER_MARKER_SIZES = {'x': 6, 'cross': 10}
 # Plotly 3D symbols of the center markers (the XMM peaks are x's here, unlike the 2D figure)
@@ -182,7 +182,7 @@ def make_bcg_trace(bcg, norm, group='BCG'):
         showlegend=False,
         hoverinfo='skip',
         marker=dict(
-            symbol='square-open', size=sizes, color='black', opacity=1, line=dict(width=3),
+            symbol='square-open', size=sizes, color='black', opacity=1, line=dict(color='black', width=6),
         ),
     )
     return [fill, outline]
@@ -219,8 +219,8 @@ def make_center_traces(bcg):
     return traces
 
 
-def members_velocity_3D():
-    """Build the interactive figure, save it to OUTPUT_PATH and open it in the browser."""
+def build_figure():
+    """The 3D figure (also used by members_velocity_3D_gif.py)."""
     specz = Table.read(SPECZ_PATHS['all'])
     is_bcg = np.asarray(specz['BCG'], dtype=bool)
     if is_bcg.sum() != 1:
@@ -268,7 +268,12 @@ def members_velocity_3D():
             aspectratio=dict(x=1, y=1, z=0.6),
         ),
     )
+    return figure
 
+
+def members_velocity_3D():
+    """Build the interactive figure, save it to OUTPUT_PATH and open it in the browser."""
+    figure = build_figure()
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     figure.write_html(OUTPUT_PATH, auto_open=True)
     print(f'Saved figure to: {OUTPUT_PATH}')
