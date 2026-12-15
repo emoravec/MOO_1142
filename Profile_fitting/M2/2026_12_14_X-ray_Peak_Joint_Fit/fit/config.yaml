@@ -1,0 +1,232 @@
+fit: true
+sub: true
+n_rounds: 40
+model_map: true
+resample: true
+constants:
+  Te: 5.0
+  freq: 90e9
+  z: 1.19
+paths:
+  tods: MOOJ1142
+  glob: Signal_TOD*.fits
+  ndo: false
+  odo: false
+  outroot: ''
+  subdir: joint_gpu_rmap10_xmm_astrometry_sub_free_1gpu
+  maps: MOOJ1142_act36
+coords:
+  r_map: 10.0*60
+  dr: '4.0'
+  dz: 4.0
+  x0: (175.69766238*u.deg).to(u.radian).value
+  y0: (15.45364413*u.deg).to(u.radian).value
+datasets:
+  mustang2:
+    noise:
+      class: jn.NoiseSmoothedSVD
+      args: '[]'
+      kwargs: '{''fwhm'':10}'
+    funcs:
+      get_files: mf.get_files
+      load_tods: mf.load_tods
+      get_info: mf.get_info
+      make_metadata: mf.make_metadata
+      preproc: mf.preproc
+      postproc: mf.postproc
+      postfit: mf.postfit
+      load: mf.load_tods
+    minkasi_noise:
+      class: minkasi.mapmaking.noise.NoiseSmoothedSVD
+      args: '[]'
+      kwargs: '{''fwhm'':10}'
+    beam:
+      fwhm1: '9.735'
+      amp1: 0.9808
+      fwhm2: '32.627'
+      amp2: 0.0192
+    dograd: false
+    npass: 1
+    freq: float(90e9)
+    prefactor: float(wu.get_da(cfg['constants']['z'])*wu.y2K_RJ(90e9, cfg['constants']['Te'])*wu.XMpc/wu.me)
+    mask: 50
+    point_sources:
+    - ps_model
+  act:
+    noise:
+      class: wn.NoiseCMBMap
+      args: '[''self.ivar'', ''self.wcs.cdelt[0]'']'
+      kwargs: '{}'
+    funcs:
+      get_files: amf.get_files
+      load: amf.load_maps
+      get_info: amf.get_info
+      make_metadata: amf.make_metadata
+      preproc: amf.preproc
+      postproc: amf.postproc
+      postfit: amf.postfit
+    beam:
+      fwhm1: 2.1*60
+      amp1: 1.0
+      fwhm2: 2.1*60
+      amp2: 0.0
+    prefactor: float(wu.get_da(cfg['constants']['z'])*wu.y2K_CMB(97e9, cfg['constants']['Te'])*wu.XMpc/wu.me)*1e6
+    point_sources:
+    - ps_act
+fitting:
+  maxiter: 40
+  chitol: 0.0011
+imports:
+  astropy.units: u
+  astropy.coordinates:
+  - Angle
+  witch.external.minkasi.funcs: mf
+  jitkasi.noise: jn
+  jitkasi.solutions.maps: jm
+  witch.external.act_map.funcs: amf
+  witch.utils: wu
+  witch.noise: wn
+name: MOOJ1142
+sim: false
+cluster_model:
+  structures:
+    gnfw_rs:
+      structure: gnfw_rs
+      parameters:
+        dx_1:
+          value: 1.788
+          to_fit: false
+        dy_1:
+          value: -2.385
+          to_fit: false
+        dz_1:
+          value: 0.0
+        P0:
+          value: 0.059535164294723684
+          to_fit: true
+          priors:
+          - 0.01
+          - 4.0
+        r_s:
+          value: 26.90647055868157
+          to_fit: true
+          priors:
+          - 1.0
+          - 50.0
+        gamma:
+          value: 0.465
+          to_fit: false
+        alpha:
+          value: 2.26
+          to_fit: false
+        beta:
+          value: 3.3790340804742
+          to_fit: true
+          priors:
+          - 1.0
+          - 10.0
+        z:
+          value: 1.19
+    sph_isobeta:
+      structure: sph_isobeta
+      parameters:
+        x0:
+          value: -30.343
+          to_fit: true
+          priors:
+          - -60.0
+          - -5.0
+        y0:
+          value: 4.815
+          to_fit: true
+          priors:
+          - -25.0
+          - 35.0
+        z0:
+          value: 0.0
+        r:
+          value: 24.583331073763006
+          to_fit: true
+          priors:
+          - 1.0
+          - 50.0
+        theta:
+          value: 0.0
+        beta:
+          value: 1.0234200830100997
+          to_fit: true
+          priors:
+          - 0.0
+          - 10.0
+        amp:
+          value: 0.0750124937930705
+          to_fit: true
+          priors:
+          - 0.0
+          - 10.0
+ps_model:
+  structures:
+    ps_gauss:
+      structure: gaussian
+      parameters:
+        dx_g:
+          value: 1.536
+          to_fit: false
+        dy_g:
+          value: -3.865
+          to_fit: false
+        sigma:
+          value: 4.841388567265127
+          to_fit: true
+        amp_g:
+          value: 0.0014246690198702768
+          to_fit: true
+metamodel:
+  models:
+  - cluster_model
+  - ps_model
+  - ps_act
+  model_map:
+    mustang2:
+    - cluster_model
+    - ps_model
+    act:
+    - cluster_model
+    - ps_act
+  parameter_map:
+  - - ps_model.ps_gauss.dx_g
+    - ps_act.ps_gauss.dx_g
+  - - ps_model.ps_gauss.dy_g
+    - ps_act.ps_gauss.dy_g
+ps_act:
+  structures:
+    ps_gauss:
+      structure: gaussian
+      parameters:
+        dx_g:
+          value: 1.536
+          to_fit: false
+        dy_g:
+          value: -3.865
+          to_fit: false
+        sigma:
+          value: 120.0/2.3548
+        amp_g:
+          value: 100.0
+          to_fit: true
+          priors:
+          - 0.0
+          - 5000.0
+joint_map: null
+mcmc:
+  run: true
+  method: mh
+  num_steps: 40000
+  num_chains: 4
+  burn_in: 0.2
+  prior_type: uniform
+  proposal: cov
+  chain_mode: vmap
+wnoise: false
+map: true
+mem_starved: false

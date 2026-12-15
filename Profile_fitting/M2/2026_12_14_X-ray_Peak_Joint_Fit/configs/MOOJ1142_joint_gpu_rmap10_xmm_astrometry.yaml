@@ -1,0 +1,64 @@
+# Joint M2 + ACT fit of MOOJ1142 on a 10' grid with every centroid fixed, "hypothesis A": XMM's absolute astrometry is
+# right, so the X-ray (gas) peak is where XMM puts it, ~1.5" north of the BCG (the BCG has no X-ray emission, the XMM
+# peak is the ICM). M2 is put on the sky through the point source, the FIRST radio source hosted by the BCG
+# (11:42:47.421 +15:27:11.48, Ruppin et al. 2020, ApJ 893, 74, used as the BCG position): the M2 pointing offset is
+# delta = M2 point source - FIRST = (+1.796, -2.226)", with the point source from joint_gpu_rmap10_all_centroids_free_1gpu
+# (+1.536, -3.865)". Everything is placed in the M2 frame, offsets from the (unchanged) map centre, x east +:
+# - point source: (+1.536, -3.865)", fixed (ps_act is tied to it, so it matches)
+# - main cluster: XMM main peak (11:42:47.4384 +15:27:12.96) + delta = (+1.788, -2.385)", fixed
+# - subcluster: XMM subcluster (11:42:45.216 +15:27:20.16) + delta = (-30.343, +4.815)", fixed
+# i.e. main - point source = (+0.252, +1.480)" and subcluster - main = XMM's (-32.131, +7.200)". The all-centroids-free
+# fit measures main - point source = (-0.90 +- 0.87, +2.01 +- 0.50)" and subcluster - main = (-31.43 +- 0.70, +4.33 +-
+# 0.83)". Companion of MOOJ1142_joint_gpu_rmap10_ps_anchored.yaml (hypothesis B: gas peak on the BCG).
+# Shapes and amplitudes free, noise re-estimated every LM round as usual.
+# Run on the GPU login node with:
+#   CONFIG_FILE=$PWD/configs/MOOJ1142_Joint/MOOJ1142_joint_gpu_rmap10_xmm_astrometry.yaml bash scripts/moo1142_joint_gpu.sh 1
+# Output subdir: joint_gpu_rmap10_xmm_astrometry_1gpu.
+base: MOOJ1142_joint_trillium_mcmc_rmap10.yaml
+
+paths:
+  subdir: joint_gpu_rmap10_xmm_astrometry
+
+mcmc:
+  chain_mode: vmap
+
+cluster_model:
+  structures:
+    gnfw_rs:
+      parameters:
+        dx_1:
+          value: 1.788
+          to_fit: False
+        dy_1:
+          value: -2.385
+          to_fit: False
+    sph_isobeta:
+      parameters:
+        x0:
+          value: -30.343
+          to_fit: False
+        y0:
+          value: 4.815
+          to_fit: False
+
+ps_model:
+  structures:
+    ps_gauss:
+      parameters:
+        dx_g:
+          value: 1.536
+          to_fit: False
+        dy_g:
+          value: -3.865
+          to_fit: False
+
+ps_act:
+  structures:
+    ps_gauss:
+      parameters:
+        dx_g:
+          value: 1.536
+          to_fit: False
+        dy_g:
+          value: -3.865
+          to_fit: False

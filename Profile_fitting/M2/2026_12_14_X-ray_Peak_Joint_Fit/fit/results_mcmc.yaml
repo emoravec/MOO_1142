@@ -1,0 +1,153 @@
+metamodel:
+  models:
+  - cluster_model
+  - ps_model
+  - ps_act
+  model_map:
+    mustang2:
+    - cluster_model
+    - ps_model
+    act:
+    - cluster_model
+    - ps_act
+  parameter_map:
+  - - ps_model.ps_gauss.dx_g
+    - ps_act.ps_gauss.dx_g
+  - - ps_model.ps_gauss.dy_g
+    - ps_act.ps_gauss.dy_g
+cluster_model:
+  structures:
+    gnfw_rs:
+      structure: gnfw_rs
+      parameters:
+        dx_1:
+          value:
+          - 1.788
+          to_fit: false
+        dy_1:
+          value:
+          - -2.385
+          to_fit: false
+        dz_1:
+          value:
+          - 0.0
+        P0:
+          value:
+          - 0.14045421475578726
+          to_fit: true
+          priors:
+          - 0.01
+          - 4.0
+        r_s:
+          value:
+          - 14.236669004729546
+          to_fit: true
+          priors:
+          - 1.0
+          - 50.0
+        gamma:
+          value:
+          - 0.465
+          to_fit: false
+        alpha:
+          value:
+          - 2.26
+          to_fit: false
+        beta:
+          value:
+          - 2.8316025987374713
+          to_fit: true
+          priors:
+          - 1.0
+          - 10.0
+        z:
+          value:
+          - 1.19
+    sph_isobeta:
+      structure: sph_isobeta
+      parameters:
+        x0:
+          value:
+          - -29.52256924751326
+          to_fit: true
+          priors:
+          - -60.0
+          - -5.0
+        y0:
+          value:
+          - 2.4679518508113034
+          to_fit: true
+          priors:
+          - -25.0
+          - 35.0
+        z0:
+          value:
+          - 0.0
+        r:
+          value:
+          - 18.668550787813725
+          to_fit: true
+          priors:
+          - 1.0
+          - 50.0
+        theta:
+          value:
+          - 0.0
+        beta:
+          value:
+          - 0.8593978048098849
+          to_fit: true
+          priors:
+          - 0.0
+          - 10.0
+        amp:
+          value:
+          - 0.11142658569830942
+          to_fit: true
+          priors:
+          - 0.0
+          - 10.0
+ps_model:
+  structures:
+    ps_gauss:
+      structure: gaussian
+      parameters:
+        dx_g:
+          value:
+          - 1.536
+          to_fit: false
+        dy_g:
+          value:
+          - -3.865
+          to_fit: false
+        sigma:
+          value:
+          - 5.080945942343153
+          to_fit: true
+        amp_g:
+          value:
+          - 0.0015245467305951344
+          to_fit: true
+ps_act:
+  structures:
+    ps_gauss:
+      structure: gaussian
+      parameters:
+        dx_g:
+          value:
+          - 1.536
+          to_fit: false
+        dy_g:
+          value:
+          - -3.865
+          to_fit: false
+        sigma:
+          value:
+          - 50.95974180397486
+        amp_g:
+          value:
+          - 26.45885214502533
+          to_fit: true
+          priors:
+          - 0.0
+          - 5000.0

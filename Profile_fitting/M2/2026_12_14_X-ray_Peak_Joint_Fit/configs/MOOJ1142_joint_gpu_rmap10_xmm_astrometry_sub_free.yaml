@@ -1,0 +1,25 @@
+# Joint M2 + ACT fit of MOOJ1142 on a 10' grid: hypothesis A (MOOJ1142_joint_gpu_rmap10_xmm_astrometry.yaml) with the
+# subcluster position freed. Main cluster and point source stay fixed where XMM's astrometry plus the M2 pointing
+# offset puts them, (+1.788, -2.385)" and (+1.536, -3.865)" from the map centre. The subcluster (x0, y0) is free,
+# starting at the hypothesis-A value (XMM subcluster + M2 offset, (-30.343, +4.815)"), with the
+# MOOJ1142_joint_gpu_rmap10_sub_pos_free.yaml priors. Shapes and amplitudes free, noise re-estimated every LM round.
+# Run on the GPU login node with:
+#   CONFIG_FILE=$PWD/configs/MOOJ1142_Joint/MOOJ1142_joint_gpu_rmap10_xmm_astrometry_sub_free.yaml bash scripts/moo1142_joint_gpu.sh 1
+# Output subdir: joint_gpu_rmap10_xmm_astrometry_sub_free_1gpu.
+base: MOOJ1142_joint_gpu_rmap10_xmm_astrometry.yaml
+
+paths:
+  subdir: joint_gpu_rmap10_xmm_astrometry_sub_free
+
+cluster_model:
+  structures:
+    sph_isobeta:
+      parameters:
+        x0:
+          value: -30.343
+          to_fit: True
+          priors: [-60.0, -5.0]
+        y0:
+          value: 4.815
+          to_fit: True
+          priors: [-25.0, 35.0]

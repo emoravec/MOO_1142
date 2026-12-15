@@ -1,0 +1,1726 @@
+The following modules were not unloaded:
+  (Use "module --force purge" to unload all):
+
+  1) gentoo/2023
+Thu Dec 10 12:28:25 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 595.91.07              Driver Version: 595.91.07      CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA H100 80GB HBM3          On  |   00000000:46:00.0 Off |                    0 |
+| N/A   41C    P0             70W /  700W |       0MiB /  81559MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+env smoke test Thu Dec 10 12:28:25 EST 2026
+rank 1/2 on trig0049: CUDA_VISIBLE_DEVICES=0, backend gpu, 1 device(s), NVIDIA H100 80GB HBM3, jax 0.12.1
+rank 0/2 on trig0049: CUDA_VISIBLE_DEVICES=0, backend gpu, 1 device(s), NVIDIA H100 80GB HBM3, jax 0.12.1
+rank 0: 100x131072 FFT filter 1.65 ms
+rank 1: 100x131072 FFT filter 1.71 ms
+/home/jorlo/venvs/witch_gpu/lib/python3.12/site-packages/mpi4jax/_src/decorators.py:60: UserWarning: Not using CUDA-enabled MPI. If you are sure that your MPI library is built with CUDA support, set MPI4JAX_USE_CUDA_MPI=1. To silence this warning, set MPI4JAX_USE_CUDA_MPI=0.
+  warnings.warn(warn_msg)
+/home/jorlo/venvs/witch_gpu/lib/python3.12/site-packages/mpi4jax/_src/decorators.py:60: UserWarning: Not using CUDA-enabled MPI. If you are sure that your MPI library is built with CUDA support, set MPI4JAX_USE_CUDA_MPI=1. To silence this warning, set MPI4JAX_USE_CUDA_MPI=0.
+  warnings.warn(warn_msg)
+GPU smoke test passed
+witcher start Thu Dec 10 12:28:38 EST 2026, 1 GPU(s), 2 ranks
+Can't find pip installed version of libfftw, checking for a manually compiled one
+Warning: Can't find any version of libfftw, if you need it install it following the instructions on the readme. This is only a problem if you explicitly need FFTW functions.
+mpi4py imported
+nproc:,  2
+Can't import pyregion
+deleted  32  bad files.
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  168 24708 168  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT18B_215_04-s34.fits with lims  175.60196 175.78468 15.3667 15.544408
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  167 24708 167  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT18B_215_04-s35.fits with lims  175.6016 175.78424 15.367318 15.544452
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  169 24708 169  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT18B_215_04-s36.fits with lims  175.60185 175.78346 15.366087 15.544695
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  166 24708 166  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT18B_215_04-s37.fits with lims  175.60141 175.78348 15.366519 15.544646
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  161 24708 161  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT18B_215_04-s39.fits with lims  175.60959 175.77505 15.375106 15.535556
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  163 24709 163  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT18B_215_04-s40.fits with lims  175.60973 175.77484 15.374498 15.535713
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  163 24709 163  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT18B_215_04-s41.fits with lims  175.60957 175.77435 15.3742485 15.535007
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  156 24708 156  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT18B_215_04-s42.fits with lims  175.60924 175.7741 15.374216 15.534398
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  168 24708 168  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT18B_215_04-s44.fits with lims  175.60025 175.78305 15.365482 15.542079
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  171 24708 171  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT18B_215_04-s45.fits with lims  175.60054 175.78148 15.364698 15.542161
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  168 24709 168  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT18B_215_04-s46.fits with lims  175.60052 175.78224 15.364653 15.542142
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  168 24708 168  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT18B_215_04-s48.fits with lims  175.60045 175.78188 15.364448 15.543603
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  168 24709 168  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT18B_215_04-s49.fits with lims  175.60011 175.78313 15.364673 15.542779
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  166 24708 166  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT18B_215_04-s50.fits with lims  175.60002 175.78308 15.365035 15.543226
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  161 24708 161  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT18B_215_04-s52.fits with lims  175.60709 175.77528 15.373404 15.535055
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  165 24709 165  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT18B_215_04-s53.fits with lims  175.60689 175.77534 15.373375 15.535217
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  166 24708 166  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT18B_215_04-s54.fits with lims  175.60655 175.77536 15.374583 15.535995
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  169 24709 169  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT18B_215_04-s82.fits with lims  175.59909 175.78468 15.366806 15.54292
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  170 24709 170  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT18B_215_04-s83.fits with lims  175.59932 175.78474 15.366548 15.5433235
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  167 24709 167  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT18B_215_04-s84.fits with lims  175.59883 175.78488 15.366133 15.54325
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  184 24709 184  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT20A_091_02-s26.fits with lims  175.57622 175.75833 15.365014 15.543233
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  182 24709 182  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT20A_091_02-s27.fits with lims  175.6016 175.78418 15.389253 15.567502
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  181 24708 181  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT20A_091_02-s28.fits with lims  175.60208 175.78506 15.338822 15.517541
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  182 24708 182  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT20A_091_02-s29.fits with lims  175.62773 175.80998 15.363888 15.542335
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  180 24709 180  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT20A_091_02-s31.fits with lims  175.62668 175.81047 15.363558 15.541982
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  181 24708 181  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT20A_091_02-s40.fits with lims  175.62424 175.81015 15.366995 15.544067
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  187 24709 187  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT20A_091_02-s41.fits with lims  175.57358 175.758 15.36666 15.543989
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  185 24709 185  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT20A_091_02-s42.fits with lims  175.59969 175.78325 15.3912735 15.568966
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  187 24709 187  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT20A_091_02-s43.fits with lims  175.59947 175.78218 15.341442 15.518914
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  179 24708 179  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_01-s10.fits with lims  175.5991 175.78304 15.388753 15.566677
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  178 24708 178  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_01-s11.fits with lims  175.59766 175.78253 15.338018 15.516307
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  174 24709 174  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_01-s18.fits with lims  175.57137 175.75768 15.364861 15.540762
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  177 24709 177  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_01-s19.fits with lims  175.59816 175.78238 15.388939 15.565731
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  175 24709 175  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_01-s20.fits with lims  175.59976 175.78226 15.3399105 15.515772
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  185 24709 185  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_01-s21.fits with lims  175.59775 175.77957 15.364726 15.541397
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  179 24709 179  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_01-s22.fits with lims  175.59737 175.77907 15.365298 15.540822
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  177 24708 177  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_01-s7.fits with lims  175.59901 175.78108 15.364541 15.542324
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  175 24709 175  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_01-s8.fits with lims  175.62627 175.80814 15.363959 15.542527
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  174 24708 174  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_01-s9.fits with lims  175.57385 175.75676 15.363659 15.541833
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  173 24709 173  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_02-s10.fits with lims  175.60313 175.78459 15.337986 15.516472
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  173 24708 173  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_02-s12.fits with lims  175.62874 175.8104 15.364246 15.540745
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  167 24708 167  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_02-s13.fits with lims  175.5765 175.75804 15.364612 15.540865
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  168 24709 168  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_02-s14.fits with lims  175.60283 175.78387 15.390138 15.565486
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  169 24708 169  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_02-s15.fits with lims  175.60304 175.78331 15.338524 15.515946
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  175 24708 175  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_02-s17.fits with lims  175.62828 175.8098 15.363514 15.541116
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  168 24709 168  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_02-s28.fits with lims  175.57297 175.75916 15.363774 15.54128
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  167 24708 167  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_02-s29.fits with lims  175.59877 175.78552 15.3890295 15.564726
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  164 24709 164  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_02-s30.fits with lims  175.60022 175.7851 15.338703 15.515566
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  172 24709 172  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_02-s32.fits with lims  175.62639 175.8103 15.364019 15.5415325
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  170 24709 170  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_02-s33.fits with lims  175.5744 175.75749 15.364635 15.540991
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  161 24708 161  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_02-s34.fits with lims  175.60143 175.78285 15.38904 15.5652895
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  169 24708 169  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_02-s8.fits with lims  175.5769 175.758 15.364068 15.541749
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  176 24709 176  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_02-s9.fits with lims  175.60298 175.78426 15.387997 15.566377
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  189 24708 189  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_03-s10.fits with lims  175.60054 175.7867 15.3371935 15.513757
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  179 24708 179  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_03-s12.fits with lims  175.59671 175.7823 15.36561 15.541378
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  182 24709 182  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_03-s13.fits with lims  175.59686 175.78165 15.36551 15.542193
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  180 24709 180  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_03-s15.fits with lims  175.59607 175.78247 15.366277 15.5419
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  182 24708 182  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_03-s16.fits with lims  175.59554 175.78197 15.365722 15.542002
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  181 24709 181  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_03-s18.fits with lims  175.59543 175.7818 15.363954 15.54149
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  186 24709 186  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_03-s7.fits with lims  175.6275 175.81465 15.360006 15.536636
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  182 24708 182  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_03-s8.fits with lims  175.57503 175.76154 15.360384 15.537042
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  185 24708 185  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_03-s9.fits with lims  175.60114 175.78683 15.386685 15.563179
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  159 24708 159  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_05-s10.fits with lims  175.59795 175.7839 15.339941 15.516279
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  164 24709 164  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_05-s21.fits with lims  175.62328 175.80768 15.36531 15.542968
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  165 24709 165  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_05-s22.fits with lims  175.57164 175.75552 15.36497 15.541624
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  163 24708 163  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_05-s23.fits with lims  175.59714 175.782 15.38971 15.562002
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  168 24708 168  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_05-s7.fits with lims  175.62125 175.80998 15.364523 15.540687
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  167 24708 167  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_05-s8.fits with lims  175.57379 175.7571 15.36469 15.54123
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  166 24708 166  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_05-s9.fits with lims  175.59726 175.78343 15.389511 15.565974
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  179 24708 179  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_07-s16.fits with lims  175.62262 175.8088 15.364678 15.541505
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  184 24709 184  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_07-s17.fits with lims  175.56987 175.75703 15.364785 15.542625
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  176 24708 176  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_07-s18.fits with lims  175.59598 175.78365 15.390028 15.566676
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  178 24708 178  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_07-s19.fits with lims  175.5971 175.78348 15.339144 15.516421
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  186 24503 186  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_07-s26.fits with lims  175.62393 175.80481 15.365537 15.540472
+truncating from  2450  to  2431
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  181 23998 181  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_07-s27.fits with lims  175.57037 175.75583 15.365463 15.540392
+truncating from  2399  to  2377
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  182 24490 182  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_07-s28.fits with lims  175.59578 175.78246 15.388801 15.565742
+truncating from  2449  to  2431
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  183 24709 183  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_07-s29.fits with lims  175.59557 175.78177 15.339423 15.516457
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  171 24194 171  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_07-s31.fits with lims  175.62193 175.80835 15.364504 15.541044
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  178 24708 178  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_07-s32.fits with lims  175.57027 175.75597 15.364603 15.5417185
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  180 24708 180  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_07-s33.fits with lims  175.59683 175.78178 15.388747 15.566229
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  180 24708 180  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_07-s34.fits with lims  175.59651 175.78134 15.337727 15.515886
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  175 24709 175  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_07-s36.fits with lims  175.59616 175.78177 15.363563 15.540708
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  173 24687 173  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_08-s11.fits with lims  175.6243 175.80882 15.365154 15.53793
+truncating from  2468  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  169 24686 169  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_08-s12.fits with lims  175.57364 175.7567 15.365199 15.541286
+truncating from  2468  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  174 24686 174  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_08-s13.fits with lims  175.59828 175.78235 15.389829 15.566379
+truncating from  2468  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  177 24686 177  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_08-s14.fits with lims  175.60074 175.78157 15.339948 15.515819
+truncating from  2468  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  175 24686 175  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_08-s16.fits with lims  175.6269 175.80739 15.365128 15.539796
+truncating from  2468  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  177 24686 177  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_08-s17.fits with lims  175.5731 175.75693 15.364184 15.539699
+truncating from  2468  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  176 24687 176  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_08-s18.fits with lims  175.59853 175.78311 15.388087 15.565595
+truncating from  2468  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+/home/jorlo/venvs/witch_gpu/lib/python3.12/site-packages/mpi4jax/_src/decorators.py:60: UserWarning: Not using CUDA-enabled MPI. If you are sure that your MPI library is built with CUDA support, set MPI4JAX_USE_CUDA_MPI=1. To silence this warning, set MPI4JAX_USE_CUDA_MPI=0.
+  warnings.warn(warn_msg)
+ndata and ndet are  170 24687 170  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_08-s19.fits with lims  175.59703 175.78348 15.338322 15.516603
+truncating from  2468  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  167 24686 167  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_08-s21.fits with lims  175.62228 175.80957 15.363944 15.542071
+truncating from  2468  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  170 24686 170  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_08-s22.fits with lims  175.57175 175.75648 15.363599 15.5422
+truncating from  2468  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  176 24686 176  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_08-s23.fits with lims  175.59819 175.78157 15.388372 15.567615
+truncating from  2468  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  172 24708 172  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_08-s24.fits with lims  175.59828 175.77997 15.338455 15.517936
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  174 24687 174  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_08-s26.fits with lims  175.62186 175.80693 15.364796 15.542415
+truncating from  2468  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  176 24686 176  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_08-s27.fits with lims  175.57227 175.75586 15.364383 15.542779
+truncating from  2468  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  176 24686 176  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_08-s28.fits with lims  175.59744 175.78297 15.39081 15.56745
+truncating from  2468  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  170 24686 170  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_08-s29.fits with lims  175.59691 175.78448 15.340643 15.516696
+truncating from  2468  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  163 24687 163  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_08-s31.fits with lims  175.62434 175.80896 15.36661 15.542152
+truncating from  2468  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  173 24708 173  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_08-s32.fits with lims  175.57216 175.75633 15.367122 15.5428095
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  171 24687 171  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_08-s33.fits with lims  175.59737 175.78227 15.39212 15.567538
+truncating from  2468  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  169 24709 169  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_08-s34.fits with lims  175.59651 175.781 15.342259 15.518173
+truncating from  2470  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  172 24687 172  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_08-s36.fits with lims  175.62314 175.80688 15.366798 15.542726
+truncating from  2468  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  166 24686 166  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_08-s37.fits with lims  175.57117 175.75545 15.366312 15.541406
+truncating from  2468  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  169 24687 169  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_08-s38.fits with lims  175.59645 175.78094 15.390877 15.566302
+truncating from  2468  to  2465
+WARNING - calinfo information not found in fits file header - to track JytoK etc you may need to reprocess the fits files using mustangidl > revision 932
+ndata and ndet are  166 24708 166  on  /scratch/jorlo/MUSTANG/M2-TODs/MOOJ1142/mustang2/Signal_TOD-AGBT23B_005_08-s39.fits with lims  175.59775 175.77916 15.34137 15.5191
+truncating from  2470  to  2465
+Outputs can be found in /scratch/jorlo/MUSTANG/Reductions/MOOJ1142/mustang2+act/cluster_model_sph_isobeta-gnfw_rs+ps_model_ps_gauss+ps_act_ps_gauss/joint_gpu_rmap10_xmm_astrometry_sub_free_1gpu/x0-y0-r-beta-amp-P0-r_s-beta-sigma-amp_g-amp_g
+Making signal map
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+reducing hits
+starting with total hitcount np.float64(45235884.0)
+ending with total hitcount np.float64(45235884.0)
+reducing hits
+starting with total hitcount np.float64(3629939513186.1084)
+ending with total hitcount np.float64(3629939513186.1084)
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+reducing hits
+starting with total hitcount np.float64(45235884.0)
+ending with total hitcount np.float64(45235884.0)
+reducing hits
+starting with total hitcount np.float64(3647032713405.615)
+ending with total hitcount np.float64(3647032713405.615)
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+[resume] Not resuming from previous checkpoint
+Compiling objective function
+/home/jorlo/venvs/witch_gpu/lib/python3.12/site-packages/mpi4jax/_src/decorators.py:60: UserWarning: Not using CUDA-enabled MPI. If you are sure that your MPI library is built with CUDA support, set MPI4JAX_USE_CUDA_MPI=1. To silence this warning, set MPI4JAX_USE_CUDA_MPI=0.
+  warnings.warn(warn_msg)
+Took 24.717996835708618 s to compile
+cluster_model:
+Starting pars:
+	sph_isobeta:
+		x0* [-60.0, -5.0] = [-30.343] ± [0.] ([inf] σ)
+		y0* [-25.0, 35.0] = [4.815] ± [0.] ([inf] σ)
+		z0 [-inf, inf] = [0.] ± [0.] ([nan] σ)
+		r* [1.0, 50.0] = [24.58333107] ± [0.] ([inf] σ)
+		theta [-inf, inf] = [0.] ± [0.] ([nan] σ)
+		beta* [0.0, 10.0] = [1.02342008] ± [0.] ([inf] σ)
+		amp* [0.0, 10.0] = [0.07501249] ± [0.] ([inf] σ)
+	gnfw_rs:
+		dx_1 [-inf, inf] = [1.788] ± [0.] ([inf] σ)
+		dy_1 [-inf, inf] = [-2.385] ± [0.] ([inf] σ)
+		dz_1 [-inf, inf] = [0.] ± [0.] ([nan] σ)
+		P0* [0.01, 4.0] = [0.05953516] ± [0.] ([inf] σ)
+		r_s* [1.0, 50.0] = [26.90647056] ± [0.] ([inf] σ)
+		gamma [-inf, inf] = [0.465] ± [0.] ([inf] σ)
+		alpha [-inf, inf] = [2.26] ± [0.] ([inf] σ)
+		beta* [1.0, 10.0] = [3.37903408] ± [0.] ([inf] σ)
+		z [-inf, inf] = [1.19] ± [0.] ([inf] σ)
+ps_model:
+Starting pars:
+	ps_gauss:
+		dx_g [-inf, inf] = [1.536] ± [0.] ([inf] σ)
+		dy_g [-inf, inf] = [-3.865] ± [0.] ([inf] σ)
+		sigma* [-inf, inf] = [4.84138857] ± [0.] ([inf] σ)
+		amp_g* [-inf, inf] = [0.00142467] ± [0.] ([inf] σ)
+ps_act:
+Starting pars:
+	ps_gauss:
+		dx_g [-inf, inf] = [1.536] ± [0.] ([inf] σ)
+		dy_g [-inf, inf] = [-3.865] ± [0.] ([inf] σ)
+		sigma [-inf, inf] = [50.9597418] ± [0.] ([inf] σ)
+		amp_g* [0.0, 5000.0] = [100.] ± [0.] ([inf] σ)
+chisq is 43149316.70798401
+Starting round 1 of fitting with 11 pars free
+Took 177.10713720321655 s to fit with 7 iterations and final delta chisq of 0.00034990906715393066, final lambda: 0.0
+cluster_model:
+Round 1 out of 40
+	sph_isobeta:
+		x0* [-60.0, -5.0] = [-30.36895507] ± [0.64441309] ([47.12653323] σ)
+		y0* [-25.0, 35.0] = [2.53562809] ± [0.45535243] ([5.56849573] σ)
+		z0 [-inf, inf] = [0.] ± [0.] ([nan] σ)
+		r* [1.0, 50.0] = [20.39644593] ± [2.43576548] ([8.37373141] σ)
+		theta [-inf, inf] = [0.] ± [0.] ([nan] σ)
+		beta* [0.0, 10.0] = [0.94384397] ± [0.08978999] ([10.51168305] σ)
+		amp* [0.0, 10.0] = [0.10380142] ± [0.00878396] ([11.81715672] σ)
+	gnfw_rs:
+		dx_1 [-inf, inf] = [1.788] ± [0.] ([inf] σ)
+		dy_1 [-inf, inf] = [-2.385] ± [0.] ([inf] σ)
+		dz_1 [-inf, inf] = [0.] ± [0.] ([nan] σ)
+		P0* [0.01, 4.0] = [0.10617097] ± [0.04111577] ([2.58224421] σ)
+		r_s* [1.0, 50.0] = [17.97344019] ± [5.16153854] ([3.48218657] σ)
+		gamma [-inf, inf] = [0.465] ± [0.] ([inf] σ)
+		alpha [-inf, inf] = [2.26] ± [0.] ([inf] σ)
+		beta* [1.0, 10.0] = [3.25657389] ± [0.56259718] ([5.78846468] σ)
+		z [-inf, inf] = [1.19] ± [0.] ([inf] σ)
+ps_model:
+Round 1 out of 40
+	ps_gauss:
+		dx_g [-inf, inf] = [1.536] ± [0.] ([inf] σ)
+		dy_g [-inf, inf] = [-3.865] ± [0.] ([inf] σ)
+		sigma* [-inf, inf] = [5.13236925] ± [0.14875862] ([34.50132348] σ)
+		amp_g* [-inf, inf] = [0.00144817] ± [5.97345888e-05] ([24.2433837] σ)
+ps_act:
+Round 1 out of 40
+	ps_gauss:
+		dx_g [-inf, inf] = [1.536] ± [0.] ([inf] σ)
+		dy_g [-inf, inf] = [-3.865] ± [0.] ([inf] σ)
+		sigma [-inf, inf] = [50.9597418] ± [0.] ([inf] σ)
+		amp_g* [0.0, 5000.0] = [14.31821941] ± [12.44333996] ([1.15067333] σ)
+chisq is 43149166.06432391
+Saving results to /scratch/jorlo/MUSTANG/Reductions/MOOJ1142/mustang2+act/cluster_model_sph_isobeta-gnfw_rs+ps_model_ps_gauss+ps_act_ps_gauss/joint_gpu_rmap10_xmm_astrometry_sub_free_1gpu/x0-y0-r-beta-amp-P0-r_s-beta-sigma-amp_g-amp_g/results_fit0.dill
+Largest parameter shift this round: 6.89 sigma (0/2 converged rounds)
+[checkpoint] Saved LM state after round 0 -> /scratch/jorlo/MUSTANG/Reductions/MOOJ1142/mustang2+act/cluster_model_sph_isobeta-gnfw_rs+ps_model_ps_gauss+ps_act_ps_gauss/joint_gpu_rmap10_xmm_astrometry_sub_free_1gpu/x0-y0-r-beta-amp-P0-r_s-beta-sigma-amp_g-amp_g/checkpoints/round_0.pkl
+Starting round 2 of fitting with 11 pars free
+Took 116.42950010299683 s to fit with 5 iterations and final delta chisq of 0.0009734183549880981, final lambda: 0.0
+cluster_model:
+Round 2 out of 40
+	sph_isobeta:
+		x0* [-60.0, -5.0] = [-29.76977958] ± [0.63243243] ([47.07187402] σ)
+		y0* [-25.0, 35.0] = [2.47553419] ± [0.44394916] ([5.57616591] σ)
+		z0 [-inf, inf] = [0.] ± [0.] ([nan] σ)
+		r* [1.0, 50.0] = [18.77367659] ± [2.17480463] ([8.63235084] σ)
+		theta [-inf, inf] = [0.] ± [0.] ([nan] σ)
+		beta* [0.0, 10.0] = [0.87585293] ± [0.07558232] ([11.58806642] σ)
+		amp* [0.0, 10.0] = [0.11080508] ± [0.00937386] ([11.82064685] σ)
+	gnfw_rs:
+		dx_1 [-inf, inf] = [1.788] ± [0.] ([inf] σ)
+		dy_1 [-inf, inf] = [-2.385] ± [0.] ([inf] σ)
+		dz_1 [-inf, inf] = [0.] ± [0.] ([nan] σ)
+		P0* [0.01, 4.0] = [0.12671081] ± [0.054788] ([2.3127476] σ)
+		r_s* [1.0, 50.0] = [15.49250537] ± [4.59080068] ([3.37468482] σ)
+		gamma [-inf, inf] = [0.465] ± [0.] ([inf] σ)
+		alpha [-inf, inf] = [2.26] ± [0.] ([inf] σ)
+		beta* [1.0, 10.0] = [2.98283668] ± [0.44347508] ([6.72605256] σ)
+		z [-inf, inf] = [1.19] ± [0.] ([inf] σ)
+ps_model:
+Round 2 out of 40
+	ps_gauss:
+		dx_g [-inf, inf] = [1.536] ± [0.] ([inf] σ)
+		dy_g [-inf, inf] = [-3.865] ± [0.] ([inf] σ)
+		sigma* [-inf, inf] = [5.09593679] ± [0.14344267] ([35.52594723] σ)
+		amp_g* [-inf, inf] = [0.0015013] ± [6.74182554e-05] ([22.268511] σ)
+ps_act:
+Round 2 out of 40
+	ps_gauss:
+		dx_g [-inf, inf] = [1.536] ± [0.] ([inf] σ)
+		dy_g [-inf, inf] = [-3.865] ± [0.] ([inf] σ)
+		sigma [-inf, inf] = [50.9597418] ± [0.] ([inf] σ)
+		amp_g* [0.0, 5000.0] = [21.57473079] ± [12.44674403] ([1.73336342] σ)
+chisq is 42974103.36900242
+Saving results to /scratch/jorlo/MUSTANG/Reductions/MOOJ1142/mustang2+act/cluster_model_sph_isobeta-gnfw_rs+ps_model_ps_gauss+ps_act_ps_gauss/joint_gpu_rmap10_xmm_astrometry_sub_free_1gpu/x0-y0-r-beta-amp-P0-r_s-beta-sigma-amp_g-amp_g/results_fit1.dill
+Largest parameter shift this round: 0.947 sigma (0/2 converged rounds)
+[checkpoint] Saved LM state after round 1 -> /scratch/jorlo/MUSTANG/Reductions/MOOJ1142/mustang2+act/cluster_model_sph_isobeta-gnfw_rs+ps_model_ps_gauss+ps_act_ps_gauss/joint_gpu_rmap10_xmm_astrometry_sub_free_1gpu/x0-y0-r-beta-amp-P0-r_s-beta-sigma-amp_g-amp_g/checkpoints/round_1.pkl
+Starting round 3 of fitting with 11 pars free
+Took 58.55754637718201 s to fit with 3 iterations and final delta chisq of 0.000469207763671875, final lambda: 0.0
+cluster_model:
+Round 3 out of 40
+	sph_isobeta:
+		x0* [-60.0, -5.0] = [-29.60442793] ± [0.62953448] ([47.02590394] σ)
+		y0* [-25.0, 35.0] = [2.46059594] ± [0.44086455] ([5.58129691] σ)
+		z0 [-inf, inf] = [0.] ± [0.] ([nan] σ)
+		r* [1.0, 50.0] = [18.37056694] ± [2.10339074] ([8.73378713] σ)
+		theta [-inf, inf] = [0.] ± [0.] ([nan] σ)
+		beta* [0.0, 10.0] = [0.85792851] ± [0.07177442] ([11.9531238] σ)
+		amp* [0.0, 10.0] = [0.11261722] ± [0.00951613] ([11.83435095] σ)
+	gnfw_rs:
+		dx_1 [-inf, inf] = [1.788] ± [0.] ([inf] σ)
+		dy_1 [-inf, inf] = [-2.385] ± [0.] ([inf] σ)
+		dz_1 [-inf, inf] = [0.] ± [0.] ([nan] σ)
+		P0* [0.01, 4.0] = [0.13581113] ± [0.06035459] ([2.25022033] σ)
+		r_s* [1.0, 50.0] = [14.58437405] ± [4.41624765] ([3.30243573] σ)
+		gamma [-inf, inf] = [0.465] ± [0.] ([inf] σ)
+		alpha [-inf, inf] = [2.26] ± [0.] ([inf] σ)
+		beta* [1.0, 10.0] = [2.87678908] ± [0.40725706] ([7.06381641] σ)
+		z [-inf, inf] = [1.19] ± [0.] ([inf] σ)
+ps_model:
+Round 3 out of 40
+	ps_gauss:
+		dx_g [-inf, inf] = [1.536] ± [0.] ([inf] σ)
+		dy_g [-inf, inf] = [-3.865] ± [0.] ([inf] σ)
+		sigma* [-inf, inf] = [5.08742607] ± [0.14137432] ([35.98550459] σ)
+		amp_g* [-inf, inf] = [0.00151663] ± [6.99145736e-05] ([21.69262104] σ)
+ps_act:
+Round 3 out of 40
+	ps_gauss:
+		dx_g [-inf, inf] = [1.536] ± [0.] ([inf] σ)
+		dy_g [-inf, inf] = [-3.865] ± [0.] ([inf] σ)
+		sigma [-inf, inf] = [50.9597418] ± [0.] ([inf] σ)
+		amp_g* [0.0, 5000.0] = [24.37730479] ± [12.44555208] ([1.95871623] σ)
+chisq is 42974105.65471576
+Saving results to /scratch/jorlo/MUSTANG/Reductions/MOOJ1142/mustang2+act/cluster_model_sph_isobeta-gnfw_rs+ps_model_ps_gauss+ps_act_ps_gauss/joint_gpu_rmap10_xmm_astrometry_sub_free_1gpu/x0-y0-r-beta-amp-P0-r_s-beta-sigma-amp_g-amp_g/results_fit2.dill
+Largest parameter shift this round: 0.263 sigma (0/2 converged rounds)
+[checkpoint] Saved LM state after round 2 -> /scratch/jorlo/MUSTANG/Reductions/MOOJ1142/mustang2+act/cluster_model_sph_isobeta-gnfw_rs+ps_model_ps_gauss+ps_act_ps_gauss/joint_gpu_rmap10_xmm_astrometry_sub_free_1gpu/x0-y0-r-beta-amp-P0-r_s-beta-sigma-amp_g-amp_g/checkpoints/round_2.pkl
+Starting round 4 of fitting with 11 pars free
+Took 58.780903577804565 s to fit with 3 iterations and final delta chisq of 2.3148953914642334e-05, final lambda: 0.0
+cluster_model:
+Round 4 out of 40
+	sph_isobeta:
+		x0* [-60.0, -5.0] = [-29.55914814] ± [0.62878075] ([47.01026263] σ)
+		y0* [-25.0, 35.0] = [2.4589229] ± [0.44002911] ([5.58809144] σ)
+		z0 [-inf, inf] = [0.] ± [0.] ([nan] σ)
+		r* [1.0, 50.0] = [18.27403201] ± [2.07725346] ([8.79720861] σ)
+		theta [-inf, inf] = [0.] ± [0.] ([nan] σ)
+		beta* [0.0, 10.0] = [0.85293771] ± [0.07036137] ([12.12224455] σ)
+		amp* [0.0, 10.0] = [0.11301353] ± [0.00956269] ([11.81817012] σ)
+	gnfw_rs:
+		dx_1 [-inf, inf] = [1.788] ± [0.] ([inf] σ)
+		dy_1 [-inf, inf] = [-2.385] ± [0.] ([inf] σ)
+		dz_1 [-inf, inf] = [0.] ± [0.] ([nan] σ)
+		P0* [0.01, 4.0] = [0.1392539] ± [0.06219913] ([2.23883991] σ)
+		r_s* [1.0, 50.0] = [14.25107332] ± [4.366049] ([3.26406628] σ)
+		gamma [-inf, inf] = [0.465] ± [0.] ([inf] σ)
+		alpha [-inf, inf] = [2.26] ± [0.] ([inf] σ)
+		beta* [1.0, 10.0] = [2.83465766] ± [0.39570444] ([7.16357302] σ)
+		z [-inf, inf] = [1.19] ± [0.] ([inf] σ)
+ps_model:
+Round 4 out of 40
+	ps_gauss:
+		dx_g [-inf, inf] = [1.536] ± [0.] ([inf] σ)
+		dy_g [-inf, inf] = [-3.865] ± [0.] ([inf] σ)
+		sigma* [-inf, inf] = [5.08496405] ± [0.14074569] ([36.12873666] σ)
+		amp_g* [-inf, inf] = [0.00152099] ± [7.06422195e-05] ([21.5308706] σ)
+ps_act:
+Round 4 out of 40
+	ps_gauss:
+		dx_g [-inf, inf] = [1.536] ± [0.] ([inf] σ)
+		dy_g [-inf, inf] = [-3.865] ± [0.] ([inf] σ)
+		sigma [-inf, inf] = [50.9597418] ± [0.] ([inf] σ)
+		amp_g* [0.0, 5000.0] = [25.45627091] ± [12.44484899] ([2.0455267] σ)
+chisq is 42974111.91766406
+Saving results to /scratch/jorlo/MUSTANG/Reductions/MOOJ1142/mustang2+act/cluster_model_sph_isobeta-gnfw_rs+ps_model_ps_gauss+ps_act_ps_gauss/joint_gpu_rmap10_xmm_astrometry_sub_free_1gpu/x0-y0-r-beta-amp-P0-r_s-beta-sigma-amp_g-amp_g/results_fit3.dill
+Largest parameter shift this round: 0.106 sigma (0/2 converged rounds)
+[checkpoint] Saved LM state after round 3 -> /scratch/jorlo/MUSTANG/Reductions/MOOJ1142/mustang2+act/cluster_model_sph_isobeta-gnfw_rs+ps_model_ps_gauss+ps_act_ps_gauss/joint_gpu_rmap10_xmm_astrometry_sub_free_1gpu/x0-y0-r-beta-amp-P0-r_s-beta-sigma-amp_g-amp_g/checkpoints/round_3.pkl
+Starting round 5 of fitting with 11 pars free
+Took 58.53189826011658 s to fit with 2 iterations and final delta chisq of 0.00014857202768325806, final lambda: 0.0
+cluster_model:
+Round 5 out of 40
+	sph_isobeta:
+		x0* [-60.0, -5.0] = [-29.54700262] ± [0.62866123] ([46.99988018] σ)
+		y0* [-25.0, 35.0] = [2.45926375] ± [0.43984534] ([5.5912011] σ)
+		z0 [-inf, inf] = [0.] ± [0.] ([nan] σ)
+		r* [1.0, 50.0] = [18.24665607] ± [2.07143001] ([8.8087244] σ)
+		theta [-inf, inf] = [0.] ± [0.] ([nan] σ)
+		beta* [0.0, 10.0] = [0.85124879] ± [0.07002943] ([12.15558684] σ)
+		amp* [0.0, 10.0] = [0.11309503] ± [0.00957653] ([11.80960072] σ)
+	gnfw_rs:
+		dx_1 [-inf, inf] = [1.788] ± [0.] ([inf] σ)
+		dy_1 [-inf, inf] = [-2.385] ± [0.] ([inf] σ)
+		dz_1 [-inf, inf] = [0.] ± [0.] ([nan] σ)
+		P0* [0.01, 4.0] = [0.14027249] ± [0.06325612] ([2.21753216] σ)
+		r_s* [1.0, 50.0] = [14.14537754] ± [4.33751166] ([3.26117337] σ)
+		gamma [-inf, inf] = [0.465] ± [0.] ([inf] σ)
+		alpha [-inf, inf] = [2.26] ± [0.] ([inf] σ)
+		beta* [1.0, 10.0] = [2.81969193] ± [0.38955851] ([7.23817308] σ)
+		z [-inf, inf] = [1.19] ± [0.] ([inf] σ)
+ps_model:
+Round 5 out of 40
+	ps_gauss:
+		dx_g [-inf, inf] = [1.536] ± [0.] ([inf] σ)
+		dy_g [-inf, inf] = [-3.865] ± [0.] ([inf] σ)
+		sigma* [-inf, inf] = [5.08399638] ± [0.14042002] ([36.20563795] σ)
+		amp_g* [-inf, inf] = [0.00152205] ± [7.10697052e-05] ([21.41623637] σ)
+ps_act:
+Round 5 out of 40
+	ps_gauss:
+		dx_g [-inf, inf] = [1.536] ± [0.] ([inf] σ)
+		dy_g [-inf, inf] = [-3.865] ± [0.] ([inf] σ)
+		sigma [-inf, inf] = [50.9597418] ± [0.] ([inf] σ)
+		amp_g* [0.0, 5000.0] = [25.86490233] ± [12.44451739] ([2.07841747] σ)
+chisq is 42974111.22476698
+Saving results to /scratch/jorlo/MUSTANG/Reductions/MOOJ1142/mustang2+act/cluster_model_sph_isobeta-gnfw_rs+ps_model_ps_gauss+ps_act_ps_gauss/joint_gpu_rmap10_xmm_astrometry_sub_free_1gpu/x0-y0-r-beta-amp-P0-r_s-beta-sigma-amp_g-amp_g/results_fit4.dill
+Largest parameter shift this round: 0.0384 sigma (1/2 converged rounds)
+[checkpoint] Saved LM state after round 4 -> /scratch/jorlo/MUSTANG/Reductions/MOOJ1142/mustang2+act/cluster_model_sph_isobeta-gnfw_rs+ps_model_ps_gauss+ps_act_ps_gauss/joint_gpu_rmap10_xmm_astrometry_sub_free_1gpu/x0-y0-r-beta-amp-P0-r_s-beta-sigma-amp_g-amp_g/checkpoints/round_4.pkl
+Starting round 6 of fitting with 11 pars free
+Took 58.57564640045166 s to fit with 2 iterations and final delta chisq of 1.9975006580352783e-05, final lambda: 0.0
+cluster_model:
+Round 6 out of 40
+	sph_isobeta:
+		x0* [-60.0, -5.0] = [-29.54409716] ± [0.62872733] ([46.99031769] σ)
+		y0* [-25.0, 35.0] = [2.45976979] ± [0.43981514] ([5.59273558] σ)
+		z0 [-inf, inf] = [0.] ± [0.] ([nan] σ)
+		r* [1.0, 50.0] = [18.2371672] ± [2.07074209] ([8.80706839] σ)
+		theta [-inf, inf] = [0.] ± [0.] ([nan] σ)
+		beta* [0.0, 10.0] = [0.85061257] ± [0.06997845] ([12.1553508] σ)
+		amp* [0.0, 10.0] = [0.11311283] ± [0.0095744] ([11.8140924] σ)
+	gnfw_rs:
+		dx_1 [-inf, inf] = [1.788] ± [0.] ([inf] σ)
+		dy_1 [-inf, inf] = [-2.385] ± [0.] ([inf] σ)
+		dz_1 [-inf, inf] = [0.] ± [0.] ([nan] σ)
+		P0* [0.01, 4.0] = [0.14063522] ± [0.06336599] ([2.21941188] σ)
+		r_s* [1.0, 50.0] = [14.10670923] ± [4.33493796] ([3.25418942] σ)
+		gamma [-inf, inf] = [0.465] ± [0.] ([inf] σ)
+		alpha [-inf, inf] = [2.26] ± [0.] ([inf] σ)
+		beta* [1.0, 10.0] = [2.81392101] ± [0.3883853] ([7.24517907] σ)
+		z [-inf, inf] = [1.19] ± [0.] ([inf] σ)
+ps_model:
+Round 6 out of 40
+	ps_gauss:
+		dx_g [-inf, inf] = [1.536] ± [0.] ([inf] σ)
+		dy_g [-inf, inf] = [-3.865] ± [0.] ([inf] σ)
+		sigma* [-inf, inf] = [5.08367897] ± [0.1403874] ([36.21178992] σ)
+		amp_g* [-inf, inf] = [0.00152236] ± [7.10855941e-05] ([21.4158219] σ)
+ps_act:
+Round 6 out of 40
+	ps_gauss:
+		dx_g [-inf, inf] = [1.536] ± [0.] ([inf] σ)
+		dy_g [-inf, inf] = [-3.865] ± [0.] ([inf] σ)
+		sigma [-inf, inf] = [50.9597418] ± [0.] ([inf] σ)
+		amp_g* [0.0, 5000.0] = [26.02416843] ± [12.44439654] ([2.09123587] σ)
+chisq is 42974110.80242293
+Saving results to /scratch/jorlo/MUSTANG/Reductions/MOOJ1142/mustang2+act/cluster_model_sph_isobeta-gnfw_rs+ps_model_ps_gauss+ps_act_ps_gauss/joint_gpu_rmap10_xmm_astrometry_sub_free_1gpu/x0-y0-r-beta-amp-P0-r_s-beta-sigma-amp_g-amp_g/results_fit5.dill
+Largest parameter shift this round: 0.0149 sigma (2/2 converged rounds)
+[checkpoint] Saved LM state after round 5 -> /scratch/jorlo/MUSTANG/Reductions/MOOJ1142/mustang2+act/cluster_model_sph_isobeta-gnfw_rs+ps_model_ps_gauss+ps_act_ps_gauss/joint_gpu_rmap10_xmm_astrometry_sub_free_1gpu/x0-y0-r-beta-amp-P0-r_s-beta-sigma-amp_g-amp_g/checkpoints/round_5.pkl
+Stopping fitting after 2 consecutive converged rounds
+Running MCMC
+4 chains:   0%|          | 0/40000 [00:00<?, ?step/s]4 chains:   0%|          | 64/40000 [00:27<4:50:49,  2.29step/s]4 chains:   0%|          | 128/40000 [00:29<2:11:18,  5.06step/s]4 chains:   0%|          | 192/40000 [00:31<1:20:20,  8.26step/s]4 chains:   1%|          | 256/40000 [00:33<56:24, 11.74step/s]  4 chains:   1%|          | 320/40000 [00:35<43:11, 15.31step/s]4 chains:   1%|          | 384/40000 [00:37<35:12, 18.75step/s]4 chains:   1%|          | 448/40000 [00:39<30:08, 21.87step/s]4 chains:   1%|▏         | 512/40000 [00:41<26:48, 24.55step/s]4 chains:   1%|▏         | 576/40000 [00:43<24:34, 26.73step/s]4 chains:   2%|▏         | 640/40000 [00:45<23:03, 28.45step/s]4 chains:   2%|▏         | 704/40000 [00:47<22:00, 29.76step/s]4 chains:   2%|▏         | 768/40000 [00:49<21:16, 30.74step/s]4 chains:   2%|▏         | 832/40000 [00:51<20:45, 31.46step/s]4 chains:   2%|▏         | 896/40000 [00:52<20:22, 31.98step/s]4 chains:   2%|▏         | 960/40000 [00:54<20:06, 32.35step/s]4 chains:   3%|▎         | 1024/40000 [00:56<19:54, 32.63step/s]4 chains:   3%|▎         | 1088/40000 [00:58<19:46, 32.81step/s]4 chains:   3%|▎         | 1152/40000 [01:00<19:39, 32.93step/s]4 chains:   3%|▎         | 1216/40000 [01:02<19:34, 33.02step/s]4 chains:   3%|▎         | 1280/40000 [01:04<19:30, 33.09step/s]4 chains:   3%|▎         | 1344/40000 [01:06<19:26, 33.15step/s]4 chains:   4%|▎         | 1408/40000 [01:08<19:23, 33.18step/s]4 chains:   4%|▎         | 1472/40000 [01:10<19:20, 33.20step/s]4 chains:   4%|▍         | 1536/40000 [01:12<19:17, 33.22step/s]4 chains:   4%|▍         | 1600/40000 [01:14<19:14, 33.25step/s]4 chains:   4%|▍         | 1664/40000 [01:16<19:12, 33.26step/s]4 chains:   4%|▍         | 1728/40000 [01:17<19:10, 33.28step/s]4 chains:   4%|▍         | 1792/40000 [01:19<19:07, 33.29step/s]4 chains:   5%|▍         | 1856/40000 [01:21<19:05, 33.29step/s]4 chains:   5%|▍         | 1920/40000 [01:23<19:03, 33.30step/s]4 chains:   5%|▍         | 1984/40000 [01:25<19:01, 33.30step/s]4 chains:   5%|▌         | 2048/40000 [01:27<18:59, 33.31step/s]4 chains:   5%|▌         | 2112/40000 [01:29<18:57, 33.30step/s]4 chains:   5%|▌         | 2176/40000 [01:31<18:55, 33.30step/s]4 chains:   6%|▌         | 2240/40000 [01:33<18:53, 33.31step/s]4 chains:   6%|▌         | 2304/40000 [01:35<18:51, 33.31step/s]4 chains:   6%|▌         | 2368/40000 [01:37<18:49, 33.32step/s]4 chains:   6%|▌         | 2432/40000 [01:39<18:47, 33.32step/s]4 chains:   6%|▌         | 2496/40000 [01:41<18:45, 33.32step/s]4 chains:   6%|▋         | 2560/40000 [01:42<18:43, 33.32step/s]4 chains:   7%|▋         | 2624/40000 [01:44<18:41, 33.32step/s]4 chains:   7%|▋         | 2688/40000 [01:46<18:39, 33.33step/s]4 chains:   7%|▋         | 2752/40000 [01:48<18:37, 33.33step/s]4 chains:   7%|▋         | 2816/40000 [01:50<18:35, 33.32step/s]4 chains:   7%|▋         | 2880/40000 [01:52<18:34, 33.32step/s]4 chains:   7%|▋         | 2944/40000 [01:54<18:32, 33.31step/s]4 chains:   8%|▊         | 3008/40000 [01:56<18:30, 33.31step/s]4 chains:   8%|▊         | 3072/40000 [01:58<18:28, 33.32step/s]4 chains:   8%|▊         | 3136/40000 [02:00<18:26, 33.32step/s]4 chains:   8%|▊         | 3200/40000 [02:02<18:24, 33.32step/s]4 chains:   8%|▊         | 3264/40000 [02:04<18:22, 33.32step/s]4 chains:   8%|▊         | 3328/40000 [02:06<18:20, 33.32step/s]4 chains:   8%|▊         | 3392/40000 [02:07<18:18, 33.32step/s]4 chains:   9%|▊         | 3456/40000 [02:09<18:16, 33.32step/s]4 chains:   9%|▉         | 3520/40000 [02:11<18:15, 33.30step/s]4 chains:   9%|▉         | 3584/40000 [02:13<18:13, 33.31step/s]4 chains:   9%|▉         | 3648/40000 [02:15<18:11, 33.31step/s]4 chains:   9%|▉         | 3712/40000 [02:17<18:09, 33.32step/s]4 chains:   9%|▉         | 3776/40000 [02:19<18:07, 33.31step/s]4 chains:  10%|▉         | 3840/40000 [02:21<18:05, 33.32step/s]4 chains:  10%|▉         | 3904/40000 [02:23<18:03, 33.32step/s]4 chains:  10%|▉         | 3968/40000 [02:25<18:01, 33.31step/s]4 chains:  10%|█         | 4032/40000 [02:27<17:59, 33.31step/s]4 chains:  10%|█         | 4096/40000 [02:29<17:57, 33.32step/s]4 chains:  10%|█         | 4160/40000 [02:30<17:55, 33.32step/s]4 chains:  11%|█         | 4224/40000 [02:32<17:53, 33.32step/s]4 chains:  11%|█         | 4288/40000 [02:34<17:51, 33.32step/s]4 chains:  11%|█         | 4352/40000 [02:36<17:49, 33.33step/s]4 chains:  11%|█         | 4416/40000 [02:38<17:47, 33.33step/s]4 chains:  11%|█         | 4480/40000 [02:40<17:45, 33.33step/s]4 chains:  11%|█▏        | 4544/40000 [02:42<17:43, 33.33step/s]4 chains:  12%|█▏        | 4608/40000 [02:44<17:41, 33.33step/s]4 chains:  12%|█▏        | 4672/40000 [02:46<17:39, 33.33step/s]4 chains:  12%|█▏        | 4736/40000 [02:48<17:38, 33.33step/s]4 chains:  12%|█▏        | 4800/40000 [02:50<17:36, 33.32step/s]4 chains:  12%|█▏        | 4864/40000 [02:52<17:34, 33.32step/s]4 chains:  12%|█▏        | 4928/40000 [02:54<17:32, 33.32step/s]4 chains:  12%|█▏        | 4992/40000 [02:55<17:30, 33.33step/s]4 chains:  13%|█▎        | 5056/40000 [02:57<17:28, 33.33step/s]4 chains:  13%|█▎        | 5120/40000 [02:59<17:26, 33.33step/s]4 chains:  13%|█▎        | 5184/40000 [03:01<17:24, 33.33step/s]4 chains:  13%|█▎        | 5248/40000 [03:03<17:22, 33.33step/s]4 chains:  13%|█▎        | 5312/40000 [03:05<17:20, 33.33step/s]4 chains:  13%|█▎        | 5376/40000 [03:07<17:18, 33.33step/s]4 chains:  14%|█▎        | 5440/40000 [03:09<17:17, 33.32step/s]4 chains:  14%|█▍        | 5504/40000 [03:11<17:15, 33.32step/s]4 chains:  14%|█▍        | 5568/40000 [03:13<17:13, 33.32step/s]4 chains:  14%|█▍        | 5632/40000 [03:15<17:11, 33.33step/s]4 chains:  14%|█▍        | 5696/40000 [03:17<17:09, 33.33step/s]4 chains:  14%|█▍        | 5760/40000 [03:19<17:07, 33.33step/s]4 chains:  15%|█▍        | 5824/40000 [03:20<17:05, 33.33step/s]4 chains:  15%|█▍        | 5888/40000 [03:22<17:03, 33.33step/s]4 chains:  15%|█▍        | 5952/40000 [03:24<17:01, 33.33step/s]4 chains:  15%|█▌        | 6016/40000 [03:26<16:59, 33.33step/s]4 chains:  15%|█▌        | 6080/40000 [03:28<16:57, 33.32step/s]4 chains:  15%|█▌        | 6144/40000 [03:30<16:56, 33.31step/s]4 chains:  16%|█▌        | 6208/40000 [03:32<16:54, 33.31step/s]4 chains:  16%|█▌        | 6272/40000 [03:34<16:52, 33.30step/s]4 chains:  16%|█▌        | 6336/40000 [03:36<16:51, 33.29step/s]4 chains:  16%|█▌        | 6400/40000 [03:38<16:49, 33.29step/s]4 chains:  16%|█▌        | 6464/40000 [03:40<16:47, 33.30step/s]4 chains:  16%|█▋        | 6528/40000 [03:42<16:44, 33.31step/s]4 chains:  16%|█▋        | 6592/40000 [03:43<16:42, 33.32step/s]4 chains:  17%|█▋        | 6656/40000 [03:45<16:40, 33.32step/s]4 chains:  17%|█▋        | 6720/40000 [03:47<16:38, 33.31step/s]4 chains:  17%|█▋        | 6784/40000 [03:49<16:36, 33.32step/s]4 chains:  17%|█▋        | 6848/40000 [03:51<16:34, 33.32step/s]4 chains:  17%|█▋        | 6912/40000 [03:53<16:33, 33.32step/s]4 chains:  17%|█▋        | 6976/40000 [03:55<16:31, 33.31step/s]4 chains:  18%|█▊        | 7040/40000 [03:57<16:29, 33.31step/s]4 chains:  18%|█▊        | 7104/40000 [03:59<16:27, 33.31step/s]4 chains:  18%|█▊        | 7168/40000 [04:01<16:25, 33.32step/s]4 chains:  18%|█▊        | 7232/40000 [04:03<16:23, 33.31step/s]4 chains:  18%|█▊        | 7296/40000 [04:05<16:21, 33.32step/s]4 chains:  18%|█▊        | 7360/40000 [04:07<16:19, 33.32step/s]4 chains:  19%|█▊        | 7424/40000 [04:08<16:17, 33.32step/s]4 chains:  19%|█▊        | 7488/40000 [04:10<16:15, 33.32step/s]4 chains:  19%|█▉        | 7552/40000 [04:12<16:13, 33.32step/s]4 chains:  19%|█▉        | 7616/40000 [04:14<16:11, 33.32step/s]4 chains:  19%|█▉        | 7680/40000 [04:16<16:10, 33.32step/s]4 chains:  19%|█▉        | 7744/40000 [04:18<16:08, 33.31step/s]4 chains:  20%|█▉        | 7808/40000 [04:20<16:06, 33.30step/s]4 chains:  20%|█▉        | 7872/40000 [04:22<16:04, 33.30step/s]4 chains:  20%|█▉        | 7936/40000 [04:24<16:02, 33.31step/s]4 chains:  20%|██        | 8000/40000 [04:26<16:00, 33.31step/s]4 chains:  20%|██        | 8064/40000 [04:28<15:58, 33.31step/s]4 chains:  20%|██        | 8128/40000 [04:30<15:56, 33.33step/s]4 chains:  20%|██        | 8192/40000 [04:32<15:54, 33.32step/s]4 chains:  21%|██        | 8256/40000 [04:33<15:52, 33.32step/s]4 chains:  21%|██        | 8320/40000 [04:35<15:50, 33.32step/s]4 chains:  21%|██        | 8384/40000 [04:37<15:48, 33.32step/s]4 chains:  21%|██        | 8448/40000 [04:39<15:46, 33.32step/s]4 chains:  21%|██▏       | 8512/40000 [04:41<15:45, 33.32step/s]4 chains:  21%|██▏       | 8576/40000 [04:43<15:43, 33.32step/s]4 chains:  22%|██▏       | 8640/40000 [04:45<15:41, 33.31step/s]4 chains:  22%|██▏       | 8704/40000 [04:47<15:39, 33.31step/s]4 chains:  22%|██▏       | 8768/40000 [04:49<15:37, 33.31step/s]4 chains:  22%|██▏       | 8832/40000 [04:51<15:35, 33.31step/s]4 chains:  22%|██▏       | 8896/40000 [04:53<15:33, 33.32step/s]4 chains:  22%|██▏       | 8960/40000 [04:55<15:31, 33.32step/s]4 chains:  23%|██▎       | 9024/40000 [04:56<15:29, 33.32step/s]4 chains:  23%|██▎       | 9088/40000 [04:58<15:27, 33.32step/s]4 chains:  23%|██▎       | 9152/40000 [05:00<15:25, 33.32step/s]4 chains:  23%|██▎       | 9216/40000 [05:02<15:23, 33.32step/s]4 chains:  23%|██▎       | 9280/40000 [05:04<15:21, 33.34step/s]4 chains:  23%|██▎       | 9344/40000 [05:06<15:19, 33.34step/s]4 chains:  24%|██▎       | 9408/40000 [05:08<15:17, 33.34step/s]4 chains:  24%|██▎       | 9472/40000 [05:10<15:15, 33.34step/s]4 chains:  24%|██▍       | 9536/40000 [05:12<15:13, 33.34step/s]4 chains:  24%|██▍       | 9600/40000 [05:14<15:11, 33.34step/s]4 chains:  24%|██▍       | 9664/40000 [05:16<15:09, 33.34step/s]4 chains:  24%|██▍       | 9728/40000 [05:18<15:07, 33.34step/s]4 chains:  24%|██▍       | 9792/40000 [05:20<15:06, 33.33step/s]4 chains:  25%|██▍       | 9856/40000 [05:21<15:04, 33.32step/s]4 chains:  25%|██▍       | 9920/40000 [05:23<15:03, 33.30step/s]4 chains:  25%|██▍       | 9984/40000 [05:25<15:01, 33.30step/s]4 chains:  25%|██▌       | 10048/40000 [05:27<14:59, 33.30step/s]4 chains:  25%|██▌       | 10112/40000 [05:29<14:57, 33.30step/s]4 chains:  25%|██▌       | 10176/40000 [05:31<14:55, 33.29step/s]4 chains:  26%|██▌       | 10240/40000 [05:33<14:53, 33.30step/s]4 chains:  26%|██▌       | 10304/40000 [05:35<14:51, 33.30step/s]4 chains:  26%|██▌       | 10368/40000 [05:37<14:49, 33.31step/s]4 chains:  26%|██▌       | 10432/40000 [05:39<14:47, 33.31step/s]4 chains:  26%|██▌       | 10496/40000 [05:41<14:45, 33.31step/s]4 chains:  26%|██▋       | 10560/40000 [05:43<14:43, 33.31step/s]4 chains:  27%|██▋       | 10624/40000 [05:45<14:41, 33.32step/s]4 chains:  27%|██▋       | 10688/40000 [05:46<14:39, 33.33step/s]4 chains:  27%|██▋       | 10752/40000 [05:48<14:37, 33.33step/s]4 chains:  27%|██▋       | 10816/40000 [05:50<14:35, 33.33step/s]4 chains:  27%|██▋       | 10880/40000 [05:52<14:34, 33.32step/s]4 chains:  27%|██▋       | 10944/40000 [05:54<14:32, 33.31step/s]4 chains:  28%|██▊       | 11008/40000 [05:56<14:30, 33.32step/s]4 chains:  28%|██▊       | 11072/40000 [05:58<14:28, 33.31step/s]4 chains:  28%|██▊       | 11136/40000 [06:00<14:26, 33.31step/s]4 chains:  28%|██▊       | 11200/40000 [06:02<14:24, 33.30step/s]4 chains:  28%|██▊       | 11264/40000 [06:04<14:22, 33.31step/s]4 chains:  28%|██▊       | 11328/40000 [06:06<14:20, 33.31step/s]4 chains:  28%|██▊       | 11392/40000 [06:08<14:19, 33.30step/s]4 chains:  29%|██▊       | 11456/40000 [06:09<14:17, 33.28step/s]4 chains:  29%|██▉       | 11520/40000 [06:11<14:15, 33.29step/s]4 chains:  29%|██▉       | 11584/40000 [06:13<14:13, 33.30step/s]4 chains:  29%|██▉       | 11648/40000 [06:15<14:11, 33.31step/s]4 chains:  29%|██▉       | 11712/40000 [06:17<14:09, 33.31step/s]4 chains:  29%|██▉       | 11776/40000 [06:19<14:07, 33.31step/s]4 chains:  30%|██▉       | 11840/40000 [06:21<14:05, 33.32step/s]4 chains:  30%|██▉       | 11904/40000 [06:23<14:03, 33.31step/s]4 chains:  30%|██▉       | 11968/40000 [06:25<14:01, 33.31step/s]4 chains:  30%|███       | 12032/40000 [06:27<13:59, 33.32step/s]4 chains:  30%|███       | 12096/40000 [06:29<13:57, 33.32step/s]4 chains:  30%|███       | 12160/40000 [06:31<13:55, 33.32step/s]4 chains:  31%|███       | 12224/40000 [06:33<13:53, 33.32step/s]4 chains:  31%|███       | 12288/40000 [06:34<13:51, 33.31step/s]4 chains:  31%|███       | 12352/40000 [06:36<13:50, 33.30step/s]4 chains:  31%|███       | 12416/40000 [06:38<13:48, 33.31step/s]4 chains:  31%|███       | 12480/40000 [06:40<13:46, 33.32step/s]4 chains:  31%|███▏      | 12544/40000 [06:42<13:44, 33.32step/s]4 chains:  32%|███▏      | 12608/40000 [06:44<13:42, 33.32step/s]4 chains:  32%|███▏      | 12672/40000 [06:46<13:40, 33.31step/s]4 chains:  32%|███▏      | 12736/40000 [06:48<13:38, 33.30step/s]4 chains:  32%|███▏      | 12800/40000 [06:50<13:36, 33.31step/s]4 chains:  32%|███▏      | 12864/40000 [06:52<13:34, 33.31step/s]4 chains:  32%|███▏      | 12928/40000 [06:54<13:32, 33.30step/s]4 chains:  32%|███▏      | 12992/40000 [06:56<13:30, 33.31step/s]4 chains:  33%|███▎      | 13056/40000 [06:58<13:28, 33.31step/s]4 chains:  33%|███▎      | 13120/40000 [06:59<13:26, 33.32step/s]4 chains:  33%|███▎      | 13184/40000 [07:01<13:24, 33.33step/s]4 chains:  33%|███▎      | 13248/40000 [07:03<13:22, 33.32step/s]4 chains:  33%|███▎      | 13312/40000 [07:05<13:20, 33.32step/s]4 chains:  33%|███▎      | 13376/40000 [07:07<13:19, 33.32step/s]4 chains:  34%|███▎      | 13440/40000 [07:09<13:17, 33.32step/s]4 chains:  34%|███▍      | 13504/40000 [07:11<13:15, 33.32step/s]4 chains:  34%|███▍      | 13568/40000 [07:13<13:13, 33.32step/s]4 chains:  34%|███▍      | 13632/40000 [07:15<13:11, 33.32step/s]4 chains:  34%|███▍      | 13696/40000 [07:17<13:09, 33.32step/s]4 chains:  34%|███▍      | 13760/40000 [07:19<13:07, 33.32step/s]4 chains:  35%|███▍      | 13824/40000 [07:21<13:05, 33.33step/s]4 chains:  35%|███▍      | 13888/40000 [07:22<13:03, 33.33step/s]4 chains:  35%|███▍      | 13952/40000 [07:24<13:01, 33.32step/s]4 chains:  35%|███▌      | 14016/40000 [07:26<12:59, 33.33step/s]4 chains:  35%|███▌      | 14080/40000 [07:28<12:57, 33.33step/s]4 chains:  35%|███▌      | 14144/40000 [07:30<12:55, 33.33step/s]4 chains:  36%|███▌      | 14208/40000 [07:32<12:53, 33.32step/s]4 chains:  36%|███▌      | 14272/40000 [07:34<12:52, 33.32step/s]4 chains:  36%|███▌      | 14336/40000 [07:36<12:49, 33.33step/s]4 chains:  36%|███▌      | 14400/40000 [07:38<12:48, 33.33step/s]4 chains:  36%|███▌      | 14464/40000 [07:40<12:46, 33.33step/s]4 chains:  36%|███▋      | 14528/40000 [07:42<12:44, 33.32step/s]4 chains:  36%|███▋      | 14592/40000 [07:44<12:42, 33.32step/s]4 chains:  37%|███▋      | 14656/40000 [07:46<12:40, 33.32step/s]4 chains:  37%|███▋      | 14720/40000 [07:47<12:38, 33.31step/s]4 chains:  37%|███▋      | 14784/40000 [07:49<12:36, 33.31step/s]4 chains:  37%|███▋      | 14848/40000 [07:51<12:34, 33.32step/s]4 chains:  37%|███▋      | 14912/40000 [07:53<12:33, 33.31step/s]4 chains:  37%|███▋      | 14976/40000 [07:55<12:31, 33.32step/s]4 chains:  38%|███▊      | 15040/40000 [07:57<12:28, 33.33step/s]4 chains:  38%|███▊      | 15104/40000 [07:59<12:27, 33.33step/s]4 chains:  38%|███▊      | 15168/40000 [08:01<12:25, 33.32step/s]4 chains:  38%|███▊      | 15232/40000 [08:03<12:23, 33.32step/s]4 chains:  38%|███▊      | 15296/40000 [08:05<12:21, 33.32step/s]4 chains:  38%|███▊      | 15360/40000 [08:07<12:19, 33.32step/s]4 chains:  39%|███▊      | 15424/40000 [08:09<12:17, 33.33step/s]4 chains:  39%|███▊      | 15488/40000 [08:10<12:15, 33.32step/s]4 chains:  39%|███▉      | 15552/40000 [08:12<12:13, 33.33step/s]4 chains:  39%|███▉      | 15616/40000 [08:14<12:11, 33.33step/s]4 chains:  39%|███▉      | 15680/40000 [08:16<12:09, 33.33step/s]4 chains:  39%|███▉      | 15744/40000 [08:18<12:07, 33.33step/s]4 chains:  40%|███▉      | 15808/40000 [08:20<12:05, 33.33step/s]4 chains:  40%|███▉      | 15872/40000 [08:22<12:03, 33.33step/s]4 chains:  40%|███▉      | 15936/40000 [08:24<12:01, 33.34step/s]4 chains:  40%|████      | 16000/40000 [08:26<11:59, 33.34step/s]4 chains:  40%|████      | 16064/40000 [08:28<11:58, 33.34step/s]4 chains:  40%|████      | 16128/40000 [08:30<11:56, 33.33step/s]4 chains:  40%|████      | 16192/40000 [08:32<11:54, 33.32step/s]4 chains:  41%|████      | 16256/40000 [08:34<11:52, 33.32step/s]4 chains:  41%|████      | 16320/40000 [08:35<11:50, 33.32step/s]4 chains:  41%|████      | 16384/40000 [08:37<11:48, 33.31step/s]4 chains:  41%|████      | 16448/40000 [08:39<11:47, 33.31step/s]4 chains:  41%|████▏     | 16512/40000 [08:41<11:45, 33.31step/s]4 chains:  41%|████▏     | 16576/40000 [08:43<11:43, 33.32step/s]4 chains:  42%|████▏     | 16640/40000 [08:45<11:40, 33.33step/s]4 chains:  42%|████▏     | 16704/40000 [08:47<11:38, 33.33step/s]4 chains:  42%|████▏     | 16768/40000 [08:49<11:36, 33.34step/s]4 chains:  42%|████▏     | 16832/40000 [08:51<11:34, 33.34step/s]4 chains:  42%|████▏     | 16896/40000 [08:53<11:33, 33.33step/s]4 chains:  42%|████▏     | 16960/40000 [08:55<11:31, 33.33step/s]4 chains:  43%|████▎     | 17024/40000 [08:57<11:29, 33.32step/s]4 chains:  43%|████▎     | 17088/40000 [08:59<11:27, 33.32step/s]4 chains:  43%|████▎     | 17152/40000 [09:00<11:25, 33.32step/s]4 chains:  43%|████▎     | 17216/40000 [09:02<11:23, 33.32step/s]4 chains:  43%|████▎     | 17280/40000 [09:04<11:21, 33.31step/s]4 chains:  43%|████▎     | 17344/40000 [09:06<11:20, 33.32step/s]4 chains:  44%|████▎     | 17408/40000 [09:08<11:18, 33.32step/s]4 chains:  44%|████▎     | 17472/40000 [09:10<11:16, 33.32step/s]4 chains:  44%|████▍     | 17536/40000 [09:12<11:14, 33.32step/s]4 chains:  44%|████▍     | 17600/40000 [09:14<11:12, 33.32step/s]4 chains:  44%|████▍     | 17664/40000 [09:16<11:10, 33.32step/s]4 chains:  44%|████▍     | 17728/40000 [09:18<11:08, 33.32step/s]4 chains:  44%|████▍     | 17792/40000 [09:20<11:06, 33.31step/s]4 chains:  45%|████▍     | 17856/40000 [09:22<11:04, 33.31step/s]4 chains:  45%|████▍     | 17920/40000 [09:23<11:02, 33.31step/s]4 chains:  45%|████▍     | 17984/40000 [09:25<11:01, 33.30step/s]4 chains:  45%|████▌     | 18048/40000 [09:27<10:59, 33.30step/s]4 chains:  45%|████▌     | 18112/40000 [09:29<10:57, 33.31step/s]4 chains:  45%|████▌     | 18176/40000 [09:31<10:55, 33.30step/s]4 chains:  46%|████▌     | 18240/40000 [09:33<10:53, 33.31step/s]4 chains:  46%|████▌     | 18304/40000 [09:35<10:51, 33.31step/s]4 chains:  46%|████▌     | 18368/40000 [09:37<10:49, 33.32step/s]4 chains:  46%|████▌     | 18432/40000 [09:39<10:47, 33.32step/s]4 chains:  46%|████▌     | 18496/40000 [09:41<10:45, 33.32step/s]4 chains:  46%|████▋     | 18560/40000 [09:43<10:43, 33.31step/s]4 chains:  47%|████▋     | 18624/40000 [09:45<10:41, 33.30step/s]4 chains:  47%|████▋     | 18688/40000 [09:47<10:40, 33.30step/s]4 chains:  47%|████▋     | 18752/40000 [09:48<10:38, 33.30step/s]4 chains:  47%|████▋     | 18816/40000 [09:50<10:36, 33.30step/s]4 chains:  47%|████▋     | 18880/40000 [09:52<10:34, 33.30step/s]4 chains:  47%|████▋     | 18944/40000 [09:54<10:32, 33.31step/s]4 chains:  48%|████▊     | 19008/40000 [09:56<10:30, 33.31step/s]4 chains:  48%|████▊     | 19072/40000 [09:58<10:28, 33.31step/s]4 chains:  48%|████▊     | 19136/40000 [10:00<10:26, 33.31step/s]4 chains:  48%|████▊     | 19200/40000 [10:02<10:24, 33.31step/s]4 chains:  48%|████▊     | 19264/40000 [10:04<10:22, 33.32step/s]4 chains:  48%|████▊     | 19328/40000 [10:06<10:20, 33.31step/s]4 chains:  48%|████▊     | 19392/40000 [10:08<10:18, 33.31step/s]4 chains:  49%|████▊     | 19456/40000 [10:10<10:16, 33.31step/s]4 chains:  49%|████▉     | 19520/40000 [10:12<10:14, 33.31step/s]4 chains:  49%|████▉     | 19584/40000 [10:13<10:13, 33.30step/s]4 chains:  49%|████▉     | 19648/40000 [10:15<10:11, 33.30step/s]4 chains:  49%|████▉     | 19712/40000 [10:17<10:09, 33.30step/s]4 chains:  49%|████▉     | 19776/40000 [10:19<10:07, 33.31step/s]4 chains:  50%|████▉     | 19840/40000 [10:21<10:05, 33.31step/s]4 chains:  50%|████▉     | 19904/40000 [10:23<10:03, 33.31step/s]4 chains:  50%|████▉     | 19968/40000 [10:25<10:01, 33.32step/s]4 chains:  50%|█████     | 20032/40000 [10:27<09:59, 33.32step/s]4 chains:  50%|█████     | 20096/40000 [10:29<09:57, 33.31step/s]4 chains:  50%|█████     | 20160/40000 [10:31<09:55, 33.31step/s]4 chains:  51%|█████     | 20224/40000 [10:33<09:53, 33.31step/s]4 chains:  51%|█████     | 20288/40000 [10:35<09:51, 33.30step/s]4 chains:  51%|█████     | 20352/40000 [10:36<09:50, 33.30step/s]4 chains:  51%|█████     | 20416/40000 [10:38<09:47, 33.31step/s]4 chains:  51%|█████     | 20480/40000 [10:40<09:45, 33.32step/s]4 chains:  51%|█████▏    | 20544/40000 [10:42<09:44, 33.31step/s]4 chains:  52%|█████▏    | 20608/40000 [10:44<09:41, 33.32step/s]4 chains:  52%|█████▏    | 20672/40000 [10:46<09:39, 33.32step/s]4 chains:  52%|█████▏    | 20736/40000 [10:48<09:38, 33.32step/s]4 chains:  52%|█████▏    | 20800/40000 [10:50<09:36, 33.32step/s]4 chains:  52%|█████▏    | 20864/40000 [10:52<09:34, 33.33step/s]4 chains:  52%|█████▏    | 20928/40000 [10:54<09:32, 33.32step/s]4 chains:  52%|█████▏    | 20992/40000 [10:56<09:30, 33.32step/s]4 chains:  53%|█████▎    | 21056/40000 [10:58<09:28, 33.33step/s]4 chains:  53%|█████▎    | 21120/40000 [11:00<09:26, 33.33step/s]4 chains:  53%|█████▎    | 21184/40000 [11:01<09:24, 33.32step/s]4 chains:  53%|█████▎    | 21248/40000 [11:03<09:22, 33.31step/s]4 chains:  53%|█████▎    | 21312/40000 [11:05<09:21, 33.31step/s]4 chains:  53%|█████▎    | 21376/40000 [11:07<09:19, 33.30step/s]4 chains:  54%|█████▎    | 21440/40000 [11:09<09:17, 33.30step/s]4 chains:  54%|█████▍    | 21504/40000 [11:11<09:15, 33.30step/s]4 chains:  54%|█████▍    | 21568/40000 [11:13<09:13, 33.31step/s]4 chains:  54%|█████▍    | 21632/40000 [11:15<09:11, 33.31step/s]4 chains:  54%|█████▍    | 21696/40000 [11:17<09:09, 33.32step/s]4 chains:  54%|█████▍    | 21760/40000 [11:19<09:07, 33.32step/s]4 chains:  55%|█████▍    | 21824/40000 [11:21<09:05, 33.33step/s]4 chains:  55%|█████▍    | 21888/40000 [11:23<09:03, 33.33step/s]4 chains:  55%|█████▍    | 21952/40000 [11:25<09:01, 33.34step/s]4 chains:  55%|█████▌    | 22016/40000 [11:26<08:59, 33.34step/s]4 chains:  55%|█████▌    | 22080/40000 [11:28<08:57, 33.34step/s]4 chains:  55%|█████▌    | 22144/40000 [11:30<08:55, 33.33step/s]4 chains:  56%|█████▌    | 22208/40000 [11:32<08:53, 33.33step/s]4 chains:  56%|█████▌    | 22272/40000 [11:34<08:51, 33.33step/s]4 chains:  56%|█████▌    | 22336/40000 [11:36<08:50, 33.32step/s]4 chains:  56%|█████▌    | 22400/40000 [11:38<08:48, 33.33step/s]4 chains:  56%|█████▌    | 22464/40000 [11:40<08:46, 33.32step/s]4 chains:  56%|█████▋    | 22528/40000 [11:42<08:44, 33.32step/s]4 chains:  56%|█████▋    | 22592/40000 [11:44<08:42, 33.32step/s]4 chains:  57%|█████▋    | 22656/40000 [11:46<08:40, 33.31step/s]4 chains:  57%|█████▋    | 22720/40000 [11:48<08:38, 33.31step/s]4 chains:  57%|█████▋    | 22784/40000 [11:49<08:36, 33.31step/s]4 chains:  57%|█████▋    | 22848/40000 [11:51<08:34, 33.31step/s]4 chains:  57%|█████▋    | 22912/40000 [11:53<08:32, 33.31step/s]4 chains:  57%|█████▋    | 22976/40000 [11:55<08:31, 33.31step/s]4 chains:  58%|█████▊    | 23040/40000 [11:57<08:29, 33.30step/s]4 chains:  58%|█████▊    | 23104/40000 [11:59<08:27, 33.31step/s]4 chains:  58%|█████▊    | 23168/40000 [12:01<08:25, 33.32step/s]4 chains:  58%|█████▊    | 23232/40000 [12:03<08:23, 33.32step/s]4 chains:  58%|█████▊    | 23296/40000 [12:05<08:21, 33.32step/s]4 chains:  58%|█████▊    | 23360/40000 [12:07<08:19, 33.32step/s]4 chains:  59%|█████▊    | 23424/40000 [12:09<08:17, 33.30step/s]4 chains:  59%|█████▊    | 23488/40000 [12:11<08:15, 33.30step/s]4 chains:  59%|█████▉    | 23552/40000 [12:13<08:13, 33.30step/s]4 chains:  59%|█████▉    | 23616/40000 [12:14<08:12, 33.29step/s]4 chains:  59%|█████▉    | 23680/40000 [12:16<08:10, 33.29step/s]4 chains:  59%|█████▉    | 23744/40000 [12:18<08:08, 33.29step/s]4 chains:  60%|█████▉    | 23808/40000 [12:20<08:06, 33.29step/s]4 chains:  60%|█████▉    | 23872/40000 [12:22<08:04, 33.29step/s]4 chains:  60%|█████▉    | 23936/40000 [12:24<08:02, 33.28step/s]4 chains:  60%|██████    | 24000/40000 [12:26<08:00, 33.29step/s]4 chains:  60%|██████    | 24064/40000 [12:28<07:58, 33.29step/s]4 chains:  60%|██████    | 24128/40000 [12:30<07:56, 33.29step/s]4 chains:  60%|██████    | 24192/40000 [12:32<07:54, 33.29step/s]4 chains:  61%|██████    | 24256/40000 [12:34<07:52, 33.29step/s]4 chains:  61%|██████    | 24320/40000 [12:36<07:50, 33.29step/s]4 chains:  61%|██████    | 24384/40000 [12:38<07:48, 33.30step/s]4 chains:  61%|██████    | 24448/40000 [12:39<07:46, 33.31step/s]4 chains:  61%|██████▏   | 24512/40000 [12:41<07:44, 33.31step/s]4 chains:  61%|██████▏   | 24576/40000 [12:43<07:43, 33.31step/s]4 chains:  62%|██████▏   | 24640/40000 [12:45<07:41, 33.31step/s]4 chains:  62%|██████▏   | 24704/40000 [12:47<07:39, 33.30step/s]4 chains:  62%|██████▏   | 24768/40000 [12:49<07:37, 33.29step/s]4 chains:  62%|██████▏   | 24832/40000 [12:51<07:35, 33.29step/s]4 chains:  62%|██████▏   | 24896/40000 [12:53<07:33, 33.29step/s]4 chains:  62%|██████▏   | 24960/40000 [12:55<07:31, 33.30step/s]4 chains:  63%|██████▎   | 25024/40000 [12:57<07:29, 33.30step/s]4 chains:  63%|██████▎   | 25088/40000 [12:59<07:27, 33.30step/s]4 chains:  63%|██████▎   | 25152/40000 [13:01<07:25, 33.30step/s]4 chains:  63%|██████▎   | 25216/40000 [13:03<07:23, 33.30step/s]4 chains:  63%|██████▎   | 25280/40000 [13:04<07:22, 33.29step/s]4 chains:  63%|██████▎   | 25344/40000 [13:06<07:20, 33.28step/s]4 chains:  64%|██████▎   | 25408/40000 [13:08<07:18, 33.29step/s]4 chains:  64%|██████▎   | 25472/40000 [13:10<07:16, 33.32step/s]4 chains:  64%|██████▍   | 25536/40000 [13:12<07:14, 33.32step/s]4 chains:  64%|██████▍   | 25600/40000 [13:14<07:12, 33.32step/s]4 chains:  64%|██████▍   | 25664/40000 [13:16<07:10, 33.33step/s]4 chains:  64%|██████▍   | 25728/40000 [13:18<07:08, 33.32step/s]4 chains:  64%|██████▍   | 25792/40000 [13:20<07:06, 33.33step/s]4 chains:  65%|██████▍   | 25856/40000 [13:22<07:04, 33.33step/s]4 chains:  65%|██████▍   | 25920/40000 [13:24<07:02, 33.32step/s]4 chains:  65%|██████▍   | 25984/40000 [13:26<07:00, 33.32step/s]4 chains:  65%|██████▌   | 26048/40000 [13:27<06:58, 33.32step/s]4 chains:  65%|██████▌   | 26112/40000 [13:29<06:56, 33.32step/s]4 chains:  65%|██████▌   | 26176/40000 [13:31<06:54, 33.32step/s]4 chains:  66%|██████▌   | 26240/40000 [13:33<06:53, 33.31step/s]4 chains:  66%|██████▌   | 26304/40000 [13:35<06:51, 33.32step/s]4 chains:  66%|██████▌   | 26368/40000 [13:37<06:49, 33.32step/s]4 chains:  66%|██████▌   | 26432/40000 [13:39<06:47, 33.31step/s]4 chains:  66%|██████▌   | 26496/40000 [13:41<06:45, 33.31step/s]4 chains:  66%|██████▋   | 26560/40000 [13:43<06:43, 33.31step/s]4 chains:  67%|██████▋   | 26624/40000 [13:45<06:41, 33.31step/s]4 chains:  67%|██████▋   | 26688/40000 [13:47<06:39, 33.31step/s]4 chains:  67%|██████▋   | 26752/40000 [13:49<06:37, 33.32step/s]4 chains:  67%|██████▋   | 26816/40000 [13:51<06:35, 33.32step/s]4 chains:  67%|██████▋   | 26880/40000 [13:52<06:33, 33.32step/s]4 chains:  67%|██████▋   | 26944/40000 [13:54<06:31, 33.32step/s]4 chains:  68%|██████▊   | 27008/40000 [13:56<06:29, 33.32step/s]4 chains:  68%|██████▊   | 27072/40000 [13:58<06:27, 33.32step/s]4 chains:  68%|██████▊   | 27136/40000 [14:00<06:25, 33.33step/s]4 chains:  68%|██████▊   | 27200/40000 [14:02<06:24, 33.32step/s]4 chains:  68%|██████▊   | 27264/40000 [14:04<06:22, 33.32step/s]4 chains:  68%|██████▊   | 27328/40000 [14:06<06:20, 33.32step/s]4 chains:  68%|██████▊   | 27392/40000 [14:08<06:18, 33.32step/s]4 chains:  69%|██████▊   | 27456/40000 [14:10<06:16, 33.32step/s]4 chains:  69%|██████▉   | 27520/40000 [14:12<06:14, 33.32step/s]4 chains:  69%|██████▉   | 27584/40000 [14:14<06:12, 33.31step/s]4 chains:  69%|██████▉   | 27648/40000 [14:16<06:10, 33.32step/s]4 chains:  69%|██████▉   | 27712/40000 [14:17<06:08, 33.31step/s]4 chains:  69%|██████▉   | 27776/40000 [14:19<06:07, 33.31step/s]4 chains:  70%|██████▉   | 27840/40000 [14:21<06:05, 33.31step/s]4 chains:  70%|██████▉   | 27904/40000 [14:23<06:03, 33.32step/s]4 chains:  70%|██████▉   | 27968/40000 [14:25<06:01, 33.33step/s]4 chains:  70%|███████   | 28032/40000 [14:27<05:59, 33.33step/s]4 chains:  70%|███████   | 28096/40000 [14:29<05:57, 33.32step/s]4 chains:  70%|███████   | 28160/40000 [14:31<05:55, 33.32step/s]4 chains:  71%|███████   | 28224/40000 [14:33<05:53, 33.32step/s]4 chains:  71%|███████   | 28288/40000 [14:35<05:51, 33.32step/s]4 chains:  71%|███████   | 28352/40000 [14:37<05:49, 33.34step/s]4 chains:  71%|███████   | 28416/40000 [14:39<05:47, 33.35step/s]4 chains:  71%|███████   | 28480/40000 [14:40<05:45, 33.34step/s]4 chains:  71%|███████▏  | 28544/40000 [14:42<05:43, 33.35step/s]4 chains:  72%|███████▏  | 28608/40000 [14:44<05:41, 33.35step/s]4 chains:  72%|███████▏  | 28672/40000 [14:46<05:39, 33.35step/s]4 chains:  72%|███████▏  | 28736/40000 [14:48<05:37, 33.34step/s]4 chains:  72%|███████▏  | 28800/40000 [14:50<05:36, 33.33step/s]4 chains:  72%|███████▏  | 28864/40000 [14:52<05:34, 33.33step/s]4 chains:  72%|███████▏  | 28928/40000 [14:54<05:32, 33.33step/s]4 chains:  72%|███████▏  | 28992/40000 [14:56<05:30, 33.33step/s]4 chains:  73%|███████▎  | 29056/40000 [14:58<05:28, 33.33step/s]4 chains:  73%|███████▎  | 29120/40000 [15:00<05:26, 33.32step/s]4 chains:  73%|███████▎  | 29184/40000 [15:02<05:24, 33.32step/s]4 chains:  73%|███████▎  | 29248/40000 [15:04<05:22, 33.31step/s]4 chains:  73%|███████▎  | 29312/40000 [15:05<05:20, 33.31step/s]4 chains:  73%|███████▎  | 29376/40000 [15:07<05:19, 33.30step/s]4 chains:  74%|███████▎  | 29440/40000 [15:09<05:17, 33.31step/s]4 chains:  74%|███████▍  | 29504/40000 [15:11<05:15, 33.31step/s]4 chains:  74%|███████▍  | 29568/40000 [15:13<05:13, 33.30step/s]4 chains:  74%|███████▍  | 29632/40000 [15:15<05:11, 33.29step/s]4 chains:  74%|███████▍  | 29696/40000 [15:17<05:09, 33.30step/s]4 chains:  74%|███████▍  | 29760/40000 [15:19<05:07, 33.30step/s]4 chains:  75%|███████▍  | 29824/40000 [15:21<05:05, 33.30step/s]4 chains:  75%|███████▍  | 29888/40000 [15:23<05:03, 33.30step/s]4 chains:  75%|███████▍  | 29952/40000 [15:25<05:01, 33.30step/s]4 chains:  75%|███████▌  | 30016/40000 [15:27<04:59, 33.29step/s]4 chains:  75%|███████▌  | 30080/40000 [15:29<04:57, 33.29step/s]4 chains:  75%|███████▌  | 30144/40000 [15:30<04:56, 33.29step/s]4 chains:  76%|███████▌  | 30208/40000 [15:32<04:54, 33.29step/s]4 chains:  76%|███████▌  | 30272/40000 [15:34<04:52, 33.28step/s]4 chains:  76%|███████▌  | 30336/40000 [15:36<04:50, 33.29step/s]4 chains:  76%|███████▌  | 30400/40000 [15:38<04:48, 33.28step/s]4 chains:  76%|███████▌  | 30464/40000 [15:40<04:46, 33.29step/s]4 chains:  76%|███████▋  | 30528/40000 [15:42<04:44, 33.28step/s]4 chains:  76%|███████▋  | 30592/40000 [15:44<04:42, 33.28step/s]4 chains:  77%|███████▋  | 30656/40000 [15:46<04:40, 33.28step/s]4 chains:  77%|███████▋  | 30720/40000 [15:48<04:38, 33.29step/s]4 chains:  77%|███████▋  | 30784/40000 [15:50<04:36, 33.30step/s]4 chains:  77%|███████▋  | 30848/40000 [15:52<04:34, 33.31step/s]4 chains:  77%|███████▋  | 30912/40000 [15:53<04:32, 33.31step/s]4 chains:  77%|███████▋  | 30976/40000 [15:55<04:30, 33.30step/s]4 chains:  78%|███████▊  | 31040/40000 [15:57<04:29, 33.30step/s]4 chains:  78%|███████▊  | 31104/40000 [15:59<04:27, 33.30step/s]4 chains:  78%|███████▊  | 31168/40000 [16:01<04:25, 33.31step/s]4 chains:  78%|███████▊  | 31232/40000 [16:03<04:23, 33.32step/s]4 chains:  78%|███████▊  | 31296/40000 [16:05<04:21, 33.31step/s]4 chains:  78%|███████▊  | 31360/40000 [16:07<04:19, 33.30step/s]4 chains:  79%|███████▊  | 31424/40000 [16:09<04:17, 33.29step/s]4 chains:  79%|███████▊  | 31488/40000 [16:11<04:15, 33.30step/s]4 chains:  79%|███████▉  | 31552/40000 [16:13<04:13, 33.30step/s]4 chains:  79%|███████▉  | 31616/40000 [16:15<04:11, 33.31step/s]4 chains:  79%|███████▉  | 31680/40000 [16:17<04:09, 33.31step/s]4 chains:  79%|███████▉  | 31744/40000 [16:18<04:07, 33.30step/s]4 chains:  80%|███████▉  | 31808/40000 [16:20<04:06, 33.30step/s]4 chains:  80%|███████▉  | 31872/40000 [16:22<04:04, 33.29step/s]4 chains:  80%|███████▉  | 31936/40000 [16:24<04:02, 33.30step/s]4 chains:  80%|████████  | 32000/40000 [16:26<04:00, 33.31step/s]4 chains:  80%|████████  | 32064/40000 [16:28<03:58, 33.31step/s]4 chains:  80%|████████  | 32128/40000 [16:30<03:56, 33.30step/s]4 chains:  80%|████████  | 32192/40000 [16:32<03:54, 33.30step/s]4 chains:  81%|████████  | 32256/40000 [16:34<03:52, 33.30step/s]4 chains:  81%|████████  | 32320/40000 [16:36<03:50, 33.30step/s]4 chains:  81%|████████  | 32384/40000 [16:38<03:48, 33.31step/s]4 chains:  81%|████████  | 32448/40000 [16:40<03:46, 33.31step/s]4 chains:  81%|████████▏ | 32512/40000 [16:42<03:44, 33.32step/s]4 chains:  81%|████████▏ | 32576/40000 [16:43<03:42, 33.32step/s]4 chains:  82%|████████▏ | 32640/40000 [16:45<03:40, 33.31step/s]4 chains:  82%|████████▏ | 32704/40000 [16:47<03:39, 33.31step/s]4 chains:  82%|████████▏ | 32768/40000 [16:49<03:37, 33.31step/s]4 chains:  82%|████████▏ | 32832/40000 [16:51<03:35, 33.31step/s]4 chains:  82%|████████▏ | 32896/40000 [16:53<03:33, 33.31step/s]4 chains:  82%|████████▏ | 32960/40000 [16:55<03:31, 33.32step/s]4 chains:  83%|████████▎ | 33024/40000 [16:57<03:29, 33.32step/s]4 chains:  83%|████████▎ | 33088/40000 [16:59<03:27, 33.32step/s]4 chains:  83%|████████▎ | 33152/40000 [17:01<03:25, 33.32step/s]4 chains:  83%|████████▎ | 33216/40000 [17:03<03:23, 33.32step/s]4 chains:  83%|████████▎ | 33280/40000 [17:05<03:21, 33.31step/s]4 chains:  83%|████████▎ | 33344/40000 [17:07<03:19, 33.30step/s]4 chains:  84%|████████▎ | 33408/40000 [17:08<03:17, 33.31step/s]4 chains:  84%|████████▎ | 33472/40000 [17:10<03:15, 33.31step/s]4 chains:  84%|████████▍ | 33536/40000 [17:12<03:14, 33.31step/s]4 chains:  84%|████████▍ | 33600/40000 [17:14<03:12, 33.31step/s]4 chains:  84%|████████▍ | 33664/40000 [17:16<03:10, 33.31step/s]4 chains:  84%|████████▍ | 33728/40000 [17:18<03:08, 33.32step/s]4 chains:  84%|████████▍ | 33792/40000 [17:20<03:06, 33.31step/s]4 chains:  85%|████████▍ | 33856/40000 [17:22<03:04, 33.32step/s]4 chains:  85%|████████▍ | 33920/40000 [17:24<03:02, 33.32step/s]4 chains:  85%|████████▍ | 33984/40000 [17:26<03:00, 33.31step/s]4 chains:  85%|████████▌ | 34048/40000 [17:28<02:58, 33.31step/s]4 chains:  85%|████████▌ | 34112/40000 [17:30<02:56, 33.30step/s]4 chains:  85%|████████▌ | 34176/40000 [17:31<02:54, 33.30step/s]4 chains:  86%|████████▌ | 34240/40000 [17:33<02:52, 33.31step/s]4 chains:  86%|████████▌ | 34304/40000 [17:35<02:50, 33.32step/s]4 chains:  86%|████████▌ | 34368/40000 [17:37<02:49, 33.32step/s]4 chains:  86%|████████▌ | 34432/40000 [17:39<02:47, 33.31step/s]4 chains:  86%|████████▌ | 34496/40000 [17:41<02:45, 33.30step/s]4 chains:  86%|████████▋ | 34560/40000 [17:43<02:43, 33.30step/s]4 chains:  87%|████████▋ | 34624/40000 [17:45<02:41, 33.30step/s]4 chains:  87%|████████▋ | 34688/40000 [17:47<02:39, 33.29step/s]4 chains:  87%|████████▋ | 34752/40000 [17:49<02:37, 33.29step/s]4 chains:  87%|████████▋ | 34816/40000 [17:51<02:35, 33.30step/s]4 chains:  87%|████████▋ | 34880/40000 [17:53<02:33, 33.29step/s]4 chains:  87%|████████▋ | 34944/40000 [17:55<02:31, 33.30step/s]4 chains:  88%|████████▊ | 35008/40000 [17:56<02:29, 33.31step/s]4 chains:  88%|████████▊ | 35072/40000 [17:58<02:27, 33.30step/s]4 chains:  88%|████████▊ | 35136/40000 [18:00<02:26, 33.30step/s]4 chains:  88%|████████▊ | 35200/40000 [18:02<02:24, 33.29step/s]4 chains:  88%|████████▊ | 35264/40000 [18:04<02:22, 33.29step/s]4 chains:  88%|████████▊ | 35328/40000 [18:06<02:20, 33.29step/s]4 chains:  88%|████████▊ | 35392/40000 [18:08<02:18, 33.29step/s]4 chains:  89%|████████▊ | 35456/40000 [18:10<02:16, 33.29step/s]4 chains:  89%|████████▉ | 35520/40000 [18:12<02:14, 33.29step/s]4 chains:  89%|████████▉ | 35584/40000 [18:14<02:12, 33.29step/s]4 chains:  89%|████████▉ | 35648/40000 [18:16<02:10, 33.30step/s]4 chains:  89%|████████▉ | 35712/40000 [18:18<02:08, 33.29step/s]4 chains:  89%|████████▉ | 35776/40000 [18:20<02:06, 33.30step/s]4 chains:  90%|████████▉ | 35840/40000 [18:21<02:04, 33.31step/s]4 chains:  90%|████████▉ | 35904/40000 [18:23<02:03, 33.29step/s]4 chains:  90%|████████▉ | 35968/40000 [18:25<02:01, 33.30step/s]4 chains:  90%|█████████ | 36032/40000 [18:27<01:59, 33.30step/s]4 chains:  90%|█████████ | 36096/40000 [18:29<01:57, 33.30step/s]4 chains:  90%|█████████ | 36160/40000 [18:31<01:55, 33.30step/s]4 chains:  91%|█████████ | 36224/40000 [18:33<01:53, 33.30step/s]4 chains:  91%|█████████ | 36288/40000 [18:35<01:51, 33.30step/s]4 chains:  91%|█████████ | 36352/40000 [18:37<01:49, 33.29step/s]4 chains:  91%|█████████ | 36416/40000 [18:39<01:47, 33.29step/s]4 chains:  91%|█████████ | 36480/40000 [18:41<01:45, 33.30step/s]4 chains:  91%|█████████▏| 36544/40000 [18:43<01:43, 33.30step/s]4 chains:  92%|█████████▏| 36608/40000 [18:45<01:41, 33.31step/s]4 chains:  92%|█████████▏| 36672/40000 [18:46<01:39, 33.30step/s]4 chains:  92%|█████████▏| 36736/40000 [18:48<01:37, 33.31step/s]4 chains:  92%|█████████▏| 36800/40000 [18:50<01:36, 33.32step/s]4 chains:  92%|█████████▏| 36864/40000 [18:52<01:34, 33.32step/s]4 chains:  92%|█████████▏| 36928/40000 [18:54<01:32, 33.32step/s]4 chains:  92%|█████████▏| 36992/40000 [18:56<01:30, 33.32step/s]4 chains:  93%|█████████▎| 37056/40000 [18:58<01:28, 33.33step/s]4 chains:  93%|█████████▎| 37120/40000 [19:00<01:26, 33.32step/s]4 chains:  93%|█████████▎| 37184/40000 [19:02<01:24, 33.32step/s]4 chains:  93%|█████████▎| 37248/40000 [19:04<01:22, 33.31step/s]4 chains:  93%|█████████▎| 37312/40000 [19:06<01:20, 33.31step/s]4 chains:  93%|█████████▎| 37376/40000 [19:08<01:18, 33.32step/s]4 chains:  94%|█████████▎| 37440/40000 [19:09<01:16, 33.32step/s]4 chains:  94%|█████████▍| 37504/40000 [19:11<01:14, 33.31step/s]4 chains:  94%|█████████▍| 37568/40000 [19:13<01:13, 33.31step/s]4 chains:  94%|█████████▍| 37632/40000 [19:15<01:11, 33.31step/s]4 chains:  94%|█████████▍| 37696/40000 [19:17<01:09, 33.31step/s]4 chains:  94%|█████████▍| 37760/40000 [19:19<01:07, 33.31step/s]4 chains:  95%|█████████▍| 37824/40000 [19:21<01:05, 33.31step/s]4 chains:  95%|█████████▍| 37888/40000 [19:23<01:03, 33.32step/s]4 chains:  95%|█████████▍| 37952/40000 [19:25<01:01, 33.32step/s]4 chains:  95%|█████████▌| 38016/40000 [19:27<00:59, 33.32step/s]4 chains:  95%|█████████▌| 38080/40000 [19:29<00:57, 33.32step/s]4 chains:  95%|█████████▌| 38144/40000 [19:31<00:55, 33.32step/s]4 chains:  96%|█████████▌| 38208/40000 [19:33<00:53, 33.32step/s]4 chains:  96%|█████████▌| 38272/40000 [19:34<00:51, 33.31step/s]4 chains:  96%|█████████▌| 38336/40000 [19:36<00:49, 33.31step/s]4 chains:  96%|█████████▌| 38400/40000 [19:38<00:48, 33.32step/s]4 chains:  96%|█████████▌| 38464/40000 [19:40<00:46, 33.33step/s]4 chains:  96%|█████████▋| 38528/40000 [19:42<00:44, 33.34step/s]4 chains:  96%|█████████▋| 38592/40000 [19:44<00:42, 33.33step/s]4 chains:  97%|█████████▋| 38656/40000 [19:46<00:40, 33.33step/s]4 chains:  97%|█████████▋| 38720/40000 [19:48<00:38, 33.32step/s]4 chains:  97%|█████████▋| 38784/40000 [19:50<00:36, 33.31step/s]4 chains:  97%|█████████▋| 38848/40000 [19:52<00:34, 33.31step/s]4 chains:  97%|█████████▋| 38912/40000 [19:54<00:32, 33.32step/s]4 chains:  97%|█████████▋| 38976/40000 [19:56<00:30, 33.32step/s]4 chains:  98%|█████████▊| 39040/40000 [19:58<00:28, 33.33step/s]4 chains:  98%|█████████▊| 39104/40000 [19:59<00:26, 33.32step/s]4 chains:  98%|█████████▊| 39168/40000 [20:01<00:24, 33.32step/s]4 chains:  98%|█████████▊| 39232/40000 [20:03<00:23, 33.32step/s]4 chains:  98%|█████████▊| 39296/40000 [20:05<00:21, 33.32step/s]4 chains:  98%|█████████▊| 39360/40000 [20:07<00:19, 33.32step/s]4 chains:  99%|█████████▊| 39424/40000 [20:09<00:17, 33.31step/s]4 chains:  99%|█████████▊| 39488/40000 [20:11<00:15, 33.31step/s]4 chains:  99%|█████████▉| 39552/40000 [20:13<00:13, 33.31step/s]4 chains:  99%|█████████▉| 39616/40000 [20:15<00:11, 33.31step/s]4 chains:  99%|█████████▉| 39680/40000 [20:17<00:09, 33.31step/s]4 chains:  99%|█████████▉| 39744/40000 [20:19<00:07, 33.31step/s]4 chains: 100%|█████████▉| 39808/40000 [20:21<00:05, 33.31step/s]4 chains: 100%|█████████▉| 39872/40000 [20:22<00:03, 33.31step/s]4 chains: 100%|█████████▉| 39936/40000 [20:24<00:01, 33.32step/s]4 chains: 100%|██████████| 40000/40000 [20:26<00:00, 33.31step/s]4 chains: 100%|██████████| 40000/40000 [20:26<00:00, 32.60step/s]
+MH acceptance rates: [0.10215  0.099975 0.0921   0.09355 ]
+Took 1278.426724910736 s to run mcmc
+cluster_model:
+MH MCMC estimated pars:
+	sph_isobeta:
+		x0* [-60.0, -5.0] = [-29.52256925] ± [0.66192175] ([44.60129784] σ)
+		y0* [-25.0, 35.0] = [2.46795185] ± [0.42185224] ([5.85027559] σ)
+		z0 [-inf, inf] = [0.] ± [0.] ([nan] σ)
+		r* [1.0, 50.0] = [18.66855079] ± [1.83035754] ([10.19940115] σ)
+		theta [-inf, inf] = [0.] ± [0.] ([nan] σ)
+		beta* [0.0, 10.0] = [0.8593978] ± [0.05908932] ([14.54404603] σ)
+		amp* [0.0, 10.0] = [0.11142659] ± [0.00884186] ([12.6021651] σ)
+	gnfw_rs:
+		dx_1 [-inf, inf] = [1.788] ± [0.] ([inf] σ)
+		dy_1 [-inf, inf] = [-2.385] ± [0.] ([inf] σ)
+		dz_1 [-inf, inf] = [0.] ± [0.] ([nan] σ)
+		P0* [0.01, 4.0] = [0.14045421] ± [0.03806196] ([3.69014662] σ)
+		r_s* [1.0, 50.0] = [14.236669] ± [2.57827619] ([5.5217781] σ)
+		gamma [-inf, inf] = [0.465] ± [0.] ([inf] σ)
+		alpha [-inf, inf] = [2.26] ± [0.] ([inf] σ)
+		beta* [1.0, 10.0] = [2.8316026] ± [0.2821145] ([10.03706861] σ)
+		z [-inf, inf] = [1.19] ± [0.] ([inf] σ)
+ps_model:
+Round 6 out of 40
+	ps_gauss:
+		dx_g [-inf, inf] = [1.536] ± [0.] ([inf] σ)
+		dy_g [-inf, inf] = [-3.865] ± [0.] ([inf] σ)
+		sigma* [-inf, inf] = [5.08094594] ± [0.12270812] ([41.40676321] σ)
+		amp_g* [-inf, inf] = [0.00152455] ± [4.99878272e-05] ([30.49835965] σ)
+ps_act:
+Round 6 out of 40
+	ps_gauss:
+		dx_g [-inf, inf] = [1.536] ± [0.] ([inf] σ)
+		dy_g [-inf, inf] = [-3.865] ± [0.] ([inf] σ)
+		sigma [-inf, inf] = [50.9597418] ± [0.] ([inf] σ)
+		amp_g* [0.0, 5000.0] = [26.45885215] ± [11.62320328] ([2.27638212] σ)
+chisq is 42974111.23236316
+Saving results to /scratch/jorlo/MUSTANG/Reductions/MOOJ1142/mustang2+act/cluster_model_sph_isobeta-gnfw_rs+ps_model_ps_gauss+ps_act_ps_gauss/joint_gpu_rmap10_xmm_astrometry_sub_free_1gpu/x0-y0-r-beta-amp-P0-r_s-beta-sigma-amp_g-amp_g/results_mcmc.dill
+Saving samples to /scratch/jorlo/MUSTANG/Reductions/MOOJ1142/mustang2+act/cluster_model_sph_isobeta-gnfw_rs+ps_model_ps_gauss+ps_act_ps_gauss/joint_gpu_rmap10_xmm_astrometry_sub_free_1gpu/x0-y0-r-beta-amp-P0-r_s-beta-sigma-amp_g-amp_g/samples_mcmc.npz
+Refitting under the initial noise model for the AIC
+AIC chisq: 42970385.18 at the start, 42969504.66 after 10 LM iterations (lambda 0), saved to /scratch/jorlo/MUSTANG/Reductions/MOOJ1142/mustang2+act/cluster_model_sph_isobeta-gnfw_rs+ps_model_ps_gauss+ps_act_ps_gauss/joint_gpu_rmap10_xmm_astrometry_sub_free_1gpu/x0-y0-r-beta-amp-P0-r_s-beta-sigma-amp_g-amp_g/aic.yaml
+Saving results to /scratch/jorlo/MUSTANG/Reductions/MOOJ1142/mustang2+act/cluster_model_sph_isobeta-gnfw_rs+ps_model_ps_gauss+ps_act_ps_gauss/joint_gpu_rmap10_xmm_astrometry_sub_free_1gpu/x0-y0-r-beta-amp-P0-r_s-beta-sigma-amp_g-amp_g/results_final_fit.dill
+Can't find pip installed version of libfftw, checking for a manually compiled one
+Warning: Can't find any version of libfftw, if you need it install it following the instructions on the readme. This is only a problem if you explicitly need FFTW functions.
+mpi4py imported
+nproc:,  2
+Can't import pyregion
+deleted  32  bad files.
+Map scale:  56.726987065114045
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+Making signal map with residual noise
+reducing hits
+starting with total hitcount np.float64(45235884.0)
+ending with total hitcount np.float64(45235884.0)
+reducing hits
+starting with total hitcount np.float64(3630577316927.1064)
+ending with total hitcount np.float64(3630577316927.1064)
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+Making residual map
+reducing hits
+starting with total hitcount np.float64(45235884.0)
+ending with total hitcount np.float64(45235884.0)
+reducing hits
+starting with total hitcount np.float64(3630577316927.1064)
+ending with total hitcount np.float64(3630577316927.1064)
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+Making model map
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+reducing hits
+starting with total hitcount np.float64(45235884.0)
+ending with total hitcount np.float64(45235884.0)
+reducing hits
+starting with total hitcount np.float64(3629939513186.1084)
+ending with total hitcount np.float64(3629939513186.1084)
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+got svd
+Outputs can be found in /scratch/jorlo/MUSTANG/Reductions/MOOJ1142/mustang2+act/cluster_model_sph_isobeta-gnfw_rs+ps_model_ps_gauss+ps_act_ps_gauss/joint_gpu_rmap10_xmm_astrometry_sub_free_1gpu/x0-y0-r-beta-amp-P0-r_s-beta-sigma-amp_g-amp_g
+witcher end Thu Dec 10 13:23:18 EST 2026, exit 0
+
+scontrol show job 1529366
+JobId=1529366 JobName=moo1142_joint_gpu
+   UserId=jorlo(3099854) GroupId=jorlo(3099854) MCS_label=N/A
+   Priority=1422967 Nice=0 Account=def-rbond QOS=normal
+   JobState=COMPLETING Reason=None Dependency=(null)
+   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0
+   RunTime=00:55:06 TimeLimit=04:00:00 TimeMin=N/A
+   SubmitTime=2026-12-10T12:27:43 EligibleTime=2026-12-10T12:27:43
+   AccrueTime=2026-12-10T12:27:43
+   StartTime=2026-12-10T12:28:12 EndTime=2026-12-10T13:23:18 Deadline=N/A
+   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-12-10T12:28:12 Scheduler=Backfill
+   Partition=compute AllocNode:Sid=trig-login01:1473269
+   ReqNodeList=(null) ExcNodeList=(null)
+   NodeList=trig0049
+   BatchHost=trig0049
+   NumNodes=1 NumCPUs=16 NumTasks=2 CPUs/Task=8 ReqB:S:C:T=0:0:*:*
+   ReqTRES=cpu=16,mem=187.50G,node=1,billing=1,gres/gpu=1
+   AllocTRES=cpu=16,mem=187.50G,node=1,billing=1,gres/gpu=1
+   Socks/Node=* NtasksPerN:B:S:C=2:0:*:* CoreSpec=*
+   MinCPUsNode=16 MinMemoryNode=187.50G MinTmpDiskNode=0
+   Features=(null) DelayBoot=00:00:00
+   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)
+   Command=/home/jorlo/dev/WITCH/scripts/moo1142_joint_gpu.sbatch
+   SubmitLine=SBATCH --comment /opt/slurm/bin/sbatch --export=NONE --get-user-env --gpus-per-node=1 --ntasks-per-node=2 --export=ALL,NGPU=1 scripts/moo1142_joint_gpu.sbatch --export=NONE --get-user-env --gpus-per-node=1 --ntasks-per-node=2 --export=ALL,NGPU=1 scripts/moo1142_joint_gpu.sbatch
+   WorkDir=/home/jorlo/dev/WITCH
+   Comment=/opt/slurm/bin/sbatch --export=NONE --get-user-env --gpus-per-node=1 --ntasks-per-node=2 --export=ALL,NGPU=1 scripts/moo1142_joint_gpu.sbatch
+   StdErr=
+   StdIn=/dev/null
+   StdOut=/scratch/jorlo/moo1142_joint_gpu_1529366.txt
+   TresPerNode=gres/gpu:1
+   TresPerTask=cpu=8
+   MailUser=jorlo@scinet.local MailType=END,FAIL
+
+sacct -j 1529366
+JobID           JobName    Account    Elapsed  MaxVMSize     MaxRSS  SystemCPU    UserCPU ExitCode 
+------------ ---------- ---------- ---------- ---------- ---------- ---------- ---------- -------- 
+1529366      moo1142_j+  def-rbond   00:55:06                        00:05.206  00:04.973      0:0 
+1529366.bat+      batch  def-rbond   00:55:06                         00:00:00   00:00:00      0:0 
+1529366.ext+     extern  def-rbond   00:55:06                         00:00:00   00:00:00      0:0 
+1529366.0          bash  def-rbond   00:00:13          0   1673848K  00:05.206  00:04.973      0:0 
+1529366.1          bash  def-rbond   00:54:40                         00:00:00   00:00:00      0:0 
+

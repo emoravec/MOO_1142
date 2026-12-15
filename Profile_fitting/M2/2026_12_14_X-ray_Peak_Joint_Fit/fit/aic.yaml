@@ -1,0 +1,66 @@
+noise: 'initial: estimated from the data with no model subtracted'
+start: mcmc_median
+k: 11
+chisq_start: 42970385.17683945
+chisq_refit: 42969504.663099356
+aic: 42969526.663099356
+lm:
+  iterations: 10
+  delta_chisq: 0.0
+  lambda: 0.0
+parameters:
+- index: 0
+  name: x0
+  start: -29.52256924751326
+  refit: -29.483966880366488
+  err: 0.26388723662062785
+- index: 1
+  name: y0
+  start: 2.4679518508113034
+  refit: 2.3935937665842495
+  err: 0.25992878746368436
+- index: 3
+  name: r
+  start: 18.668550787813725
+  refit: 20.75328643333527
+  err: 0.13309108585983148
+- index: 5
+  name: beta
+  start: 0.8593978048098849
+  refit: 1.033185510314404
+  err: 0.007607069898556608
+- index: 6
+  name: amp
+  start: 0.11142658569830942
+  refit: 0.08307810734020918
+  err: 0.0008842983759680313
+- index: 10
+  name: P0
+  start: 0.14045421475578726
+  refit: 0.07938771738816323
+  err: 0.0009173393664749376
+- index: 11
+  name: r_s
+  start: 14.236669004729546
+  refit: 19.363350193799484
+  err: 0.11792457039947464
+- index: 14
+  name: beta
+  start: 2.8316025987374713
+  refit: 3.7392940912370167
+  err: 0.034756080458315367
+- index: 18
+  name: sigma
+  start: 5.080945942343153
+  refit: 5.051240375142753
+  err: 0.030595982297083598
+- index: 19
+  name: amp_g
+  start: 0.0015245467305951344
+  refit: 0.0011555925190285703
+  err: 9.498565293466593e-06
+- index: 21
+  name: amp_g
+  start: 26.45885214502533
+  refit: 0.0
+  err: 0.0
