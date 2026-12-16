@@ -1,24 +1,52 @@
 """
 Combines the Xray (density - n_e) and SZ (pressure - P_e) profiles to calculate the temperature and entropy profiles of MOO 1142.
 
-Created in 2026-02
+The SZ pressure profile comes from the M2 + ACT joint fit samples and the X-ray density profile from the XMM posterior
+(main cluster divided by XRAY_RENORM_CORRECTION). The temperature and entropy are computed for each pair of posterior
+samples and shown as the median with 90% confidence intervals.
+
+Created in 2026-02, updated in 2026-12
 """
 from astropy.coordinates import SkyCoord
 from astropy.cosmology import Planck18
-from astropy.io import fits
-from astropy.table import Table,vstack
 from astropy import units as u
 
+from datetime import date
 import matplotlib.pyplot as plt
 from matplotlib.ticker import FuncFormatter
 import numpy as np
-import pandas as pd
 from pathlib import Path
 
 try:
-    from .profile_models import gNFW, iso_beta
+    from .compare_xray_SZ_pressure_profiles_errors import (
+        ALPHA_MAIN,
+        F_S_MAIN,
+        GAMMA_MAIN,
+        PROFILE_SAMPLE_COUNT,
+        XMM_PIXEL_SCALE_ARCSEC,
+        XRAY_RENORM_CORRECTION,
+        get_M2_posterior_samples,
+        get_xmm_posterior_samples,
+        m2_samples_path,
+        report_M2_fit_parameters,
+        xmm_state_path,
+    )
+    from .profile_models import gNFW
 except ImportError:
-    from profile_models import gNFW, iso_beta
+    from compare_xray_SZ_pressure_profiles_errors import (
+        ALPHA_MAIN,
+        F_S_MAIN,
+        GAMMA_MAIN,
+        PROFILE_SAMPLE_COUNT,
+        XMM_PIXEL_SCALE_ARCSEC,
+        XRAY_RENORM_CORRECTION,
+        get_M2_posterior_samples,
+        get_xmm_posterior_samples,
+        m2_samples_path,
+        report_M2_fit_parameters,
+        xmm_state_path,
+    )
+    from profile_models import gNFW
 
 # -------------------------------------------------------------------------------------------- #
 location = Path(__file__).resolve().parent
@@ -31,7 +59,7 @@ def entropy_profile(pressure_profile, density_profile):
     """Calculate the entropy profile from the pressure and density profiles."""
     return pressure_profile / (density_profile ** (5/3))
 
-r = np.arange(0, 100, 0.1)  # radius in arcsec
+r = np.arange(0.1, 100, 0.1)  # radius in arcsec; starts above 0 because the profiles diverge at the center
 main_avg_spec_temp_keV = 6.76
 pos_avg_spec_temp_keV = main_avg_spec_temp_keV + 0.75
 neg_avg_spec_temp_keV = main_avg_spec_temp_keV - 0.54
@@ -43,43 +71,29 @@ binned_temp_kt_lower = np.array([-0.96, -1.45, -1.33, -0.85])
 binned_temp_kt_upper = np.array([1.12, 1.90, 1.93, 1.35])
 # -------------------------------------------------------------------------------------------- #
 ### MAIN CLUSTER ###
-# Create SZ pressure profile
-main_sz_params = pd.read_csv(location / 'parameter_files/main_cluster_gNFW_sz.csv')
-main_cluster_sz_profile = gNFW(r = r,
-                               p_0= main_sz_params['P_0'].values[0],
-                               r_s = main_sz_params['r_s_arcsec'].values[0], 
-                               alpha = main_sz_params['alpha'].values[0], 
-                               beta = main_sz_params['beta'].values[0], 
-                               gamma = main_sz_params['gamma'].values[0])
-# Create X-ray density profile
-main_xray_params = pd.read_csv(location / 'parameter_files/main_cluster_gNFW_xray.csv')
-main_cluster_xray_profile = gNFW(r = r,
-                                 p_0= main_xray_params['n_s'].values[0],
-                                 r_s = main_xray_params['r_s_arcsec'].values[0], 
-                                 alpha = main_xray_params['alpha'].values[0], 
-                                 beta = main_xray_params['beta'].values[0], 
-                                 gamma = main_xray_params['gamma'].values[0])
-# Thermodynamic profiles for main cluster
-main_cluster_temperature_profile = kb_temperature_profile(main_cluster_sz_profile, main_cluster_xray_profile)
-main_cluster_entropy_profile = entropy_profile(main_cluster_sz_profile, main_cluster_xray_profile)
+# SZ pressure samples (M2 + ACT joint fit) and X-ray density samples (XMM posterior, renorm-corrected).
+# The two posteriors are independent, so the i-th samples are paired to propagate the errors.
+m2_samples = get_M2_posterior_samples(m2_samples_path, PROFILE_SAMPLE_COUNT)
+report_M2_fit_parameters(m2_samples)
+pressure_samples_main = np.array([
+    gNFW(r, p_0=m2_samples["P0_main"][i], r_s=m2_samples["r_s_main"][i], alpha=ALPHA_MAIN,
+         beta=m2_samples["beta_main"][i], gamma=GAMMA_MAIN)
+    for i in range(PROFILE_SAMPLE_COUNT)
+])
 
-### Subcluster ###
-# Create SZ pressure profile
-sub_sz_params = pd.read_csv(location / 'parameter_files/subcluster_sph_isobeta_sz.csv')
-subcluster_sz_profile = iso_beta(r = r,
-                                                                 p_0= sub_sz_params['P_0'].values[0],
-                                 r_c = sub_sz_params['r_c_arcsec'].values[0], 
-                                 beta = sub_sz_params['beta'].values[0])
-# Create X-ray density profile
-sub_xray_params = pd.read_csv(location / 'parameter_files/subcluster_sph_isobeta_xray.csv')
-subcluster_xray_profile = iso_beta(r = r,
-                                                                     p_0= sub_xray_params['n_0'].values[0],
-                                                                     r_c = sub_xray_params['r_c_arcsec'].values[0], 
-                                                                     beta = sub_xray_params['beta'].values[0])
+xmm_samples = get_xmm_posterior_samples(xmm_state_path, PROFILE_SAMPLE_COUNT)
+# Posterior columns: x, y, x_sub, y_sub, rs_main, rc_sub, beta_main, beta_sub, a_main, a_sub, a_bkg
+density_samples_main = np.array([
+    gNFW(r, p_0=np.sqrt(sample[8] / F_S_MAIN), r_s=sample[4] * XMM_PIXEL_SCALE_ARCSEC, alpha=ALPHA_MAIN,
+         beta=sample[6] / 2.0, gamma=GAMMA_MAIN) / XRAY_RENORM_CORRECTION
+    for sample in xmm_samples
+])
 
-# Thermodynamic profiles for subcluster
-subcluster_temperature_profile = kb_temperature_profile(subcluster_sz_profile, subcluster_xray_profile)
-subcluster_entropy_profile = entropy_profile(subcluster_sz_profile, subcluster_xray_profile)
+# Thermodynamic profiles for main cluster: median and 90% interval
+temperature_p5, temperature_p50, temperature_p95 = np.percentile(
+    kb_temperature_profile(pressure_samples_main, density_samples_main), [5, 50, 95], axis=0)
+entropy_p5, entropy_p50, entropy_p95 = np.percentile(
+    entropy_profile(pressure_samples_main, density_samples_main), [5, 50, 95], axis=0)
 
 # -------------------------------------------------------------------------------------------- #
 # Create figure with 2 horizontal subplots
@@ -90,7 +104,8 @@ z = 1.189  # MOO 1142 biweight redshift
 kpc_per_arcsec = Planck18.kpc_proper_per_arcmin(z).to(u.kpc / u.arcsec).value
 
 # Plot kB Temperature profile
-ax1.loglog(r, main_cluster_temperature_profile, c='k')
+ax1.loglog(r, temperature_p50, c='k')
+ax1.fill_between(r, temperature_p5, temperature_p95, color='k', alpha=0.25)
 # add average spectral temperature
 ax1.axhline(y=main_avg_spec_temp_keV, color='red', linestyle='--')
 ax1.axhspan(neg_avg_spec_temp_keV, pos_avg_spec_temp_keV, color='red', alpha=0.3)
@@ -105,8 +120,8 @@ ax1.errorbar(binned_temp_radii, binned_temp_kt_deproj,
 # Format x-axis
 ax1.set_xlim(5, 9e1)
 ax1.set_xlabel('r (")')
-ax1.set_ylim(10**0, 10**1)
-ax1.set_yticks(np.arange(1, 11, 1))
+ax1.set_ylim(2, 12)
+ax1.set_yticks(np.arange(2, 13, 1))
 ax1.yaxis.set_major_formatter(FuncFormatter(lambda value, _: f'{value:g}'))
 ax1.set_ylabel('k$_{B}$ T$_{e}$ (keV)')
 ax1.tick_params(axis='y', which='both', right=True, labelright=False)
@@ -127,7 +142,8 @@ ax1_top.set_xticks([100, 200, 300, 400, 500, 600, 700])
 ax1_top.set_xticklabels(['100', '200', '300', '400', '500', '600', '700'])
 
 # Plot entropy profile
-ax2.loglog(r, main_cluster_entropy_profile, c='k')
+ax2.loglog(r, entropy_p50, c='k')
+ax2.fill_between(r, entropy_p5, entropy_p95, color='k', alpha=0.25)
 
 # Format x-axis
 ax2.set_xlim(5, 9e1)
@@ -152,5 +168,5 @@ ax2_top.set_xticks([100, 200, 300, 400, 500, 600, 700])
 ax2_top.set_xticklabels(['100', '200', '300', '400', '500', '600', '700'])
 
 plt.tight_layout()
-plt.savefig(location / 'plots/MOO_1142_temp_entropy_profiles_main.png', dpi=300)
+plt.savefig(location / f'plots/{date.today().isoformat()}_MOO_1142_temp_entropy_profiles_main.png', dpi=300)
 #plt.show()

@@ -3,11 +3,14 @@ Compare the XMM number-density and SZ pressure profiles of MOO 1142.
 
 The left-hand panel shows the XMM number-density profiles for the main cluster and west subcluster,
 including the 90% confidence intervals from the saved XMM posterior.
-The right-hand panel shows the SZ pressure profiles for the same two subclusters.
+The main cluster XMM profile is divided by XRAY_RENORM_CORRECTION, as in compare_xray_SZ_pressure_profiles_errors.py.
+The right-hand panel shows the SZ pressure profiles for the same two subclusters from the M2 + ACT joint fit
+(median and 90% confidence intervals from the MCMC chains).
 
-Created in 2026-04.
+Created in 2026-04, updated in 2026-12.
 """
 import builtins
+from datetime import date
 import sys
 from pathlib import Path
 from typing import Dict, List
@@ -18,14 +21,25 @@ from astropy.cosmology import Planck18
 import dill
 import matplotlib.pyplot as plt
 import numpy as np
-import pandas as pd
 import scipy.special
 import numpy.random._pickle as numpy_random_pickle
 
 try:
 	from .profile_models import gNFW, iso_beta
+	from .compare_xray_SZ_pressure_profiles_errors import (
+		compute_M2_pressure_profiles,
+		get_M2_posterior_samples,
+		m2_samples_path,
+		M2_LABEL,
+	)
 except ImportError:
 	from profile_models import gNFW, iso_beta
+	from compare_xray_SZ_pressure_profiles_errors import (
+		compute_M2_pressure_profiles,
+		get_M2_posterior_samples,
+		m2_samples_path,
+		M2_LABEL,
+	)
 
 # -------------------------------------------------------------------------------------------- #
 location = Path(__file__).resolve().parent
@@ -43,6 +57,7 @@ F_S_SUB = 2.597e5
 KT_MAIN_KEV = 6.76
 KT_SUB_KEV = 7.13
 XMM_PIXEL_SCALE_ARCSEC = 2.5
+XRAY_RENORM_CORRECTION = 2.3
 # -------------------------------------------------------------------------------------------- #
 def load_xmm_state(state_path: Path) -> Dict:
 	"""Load the saved pocoMC state with compatibility shims for this environment."""
@@ -124,6 +139,8 @@ def compute_xmm_density_profiles(samples: np.ndarray, r_vals: np.ndarray) -> Dic
 			beta=beta_sub_mcmc,
 		)
 
+		main_profile_density = main_profile_density / XRAY_RENORM_CORRECTION
+
 		n_profiles_main.append(main_profile_density)
 		n_profiles_sub.append(sub_profile_density)
 
@@ -146,23 +163,11 @@ def format_radius_axes(axis: plt.Axes, kpc_per_arcsec: float) -> None:
 	axis_top.set_xticklabels(["100", "200", "300", "400", "500", "600", "700"])
 # -------------------------------------------------------------------------------------------- #
 def main() -> None:
-	main_sz_params = pd.read_csv(location / "parameter_files/main_cluster_gNFW_sz.csv")
-	main_cluster_sz_profile = gNFW(
-		r=R_SZ,
-		p_0=main_sz_params["P_0"].values[0],
-		r_s=main_sz_params["r_s_arcsec"].values[0],
-		alpha=main_sz_params["alpha"].values[0],
-		beta=main_sz_params["beta"].values[0],
-		gamma=main_sz_params["gamma"].values[0],
-	)
+	output_date = date.today().isoformat()
 
-	sub_sz_params = pd.read_csv(location / "parameter_files/subcluster_sph_isobeta_sz.csv")
-	subcluster_sz_profile = iso_beta(
-		r=R_SZ,
-		p_0=sub_sz_params["P_0"].values[0],
-		r_c=sub_sz_params["r_c_arcsec"].values[0],
-		beta=sub_sz_params["beta"].values[0],
-	)
+	# M2 + ACT joint fit: median and 90% interval pressure profiles from the MCMC chains.
+	m2_samples = get_M2_posterior_samples(m2_samples_path, PROFILE_SAMPLE_COUNT)
+	sz_profiles = compute_M2_pressure_profiles(m2_samples, R_SZ)
 
 	xmm_samples = get_xmm_posterior_samples(xmm_state_path, PROFILE_SAMPLE_COUNT)
 	xmm_profiles = compute_xmm_density_profiles(xmm_samples, R_XMM)
@@ -182,14 +187,16 @@ def main() -> None:
 	format_radius_axes(ax1, kpc_per_arcsec)
 
 	ax2.set_title("SZ inferred $P_e$ profiles")
-	ax2.loglog(R_SZ, main_cluster_sz_profile, c="navy", label="Main")
-	ax2.loglog(R_SZ, subcluster_sz_profile, c="darkorange", label="West")
+	ax2.loglog(R_SZ, sz_profiles["P_p50_main"], c="navy", label="Main")
+	ax2.fill_between(R_SZ, sz_profiles["P_p5_main"], sz_profiles["P_p95_main"], color="navy", alpha=0.25)
+	ax2.loglog(R_SZ, sz_profiles["P_p50_sub"], c="darkorange", label="West")
+	ax2.fill_between(R_SZ, sz_profiles["P_p5_sub"], sz_profiles["P_p95_sub"], color="darkorange", alpha=0.25)
 	ax2.set_ylabel("$P_e$ (keV cm$^{-3}$)")
 	ax2.legend()
 	format_radius_axes(ax2, kpc_per_arcsec)
 
 	plt.tight_layout()
-	plt.savefig(location / "plots/MOO_1142_density_pressure_profiles_90CL.png", dpi=300)
+	plt.savefig(location / f"plots/{output_date}_MOO_1142_density_pressure_profiles.png", dpi=300)
 	# plt.show()
 
 
