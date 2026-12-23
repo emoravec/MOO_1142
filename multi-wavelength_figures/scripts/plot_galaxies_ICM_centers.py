@@ -8,7 +8,8 @@ centroid and SZ peaks, and the MC1 center. The density colorbar is on the right 
 followed by the legend of all marked points.
 
 Two figures are made: one with the signal SZ contours and one with only the negative contours of
-the point source subtracted SZ image.
+the point source subtracted SZ image. Each is made with the original and the astrometry-corrected
+M2 contours (output names ending in _corrected).
 
 Usage: python plot_galaxies_ICM_centers.py
 """
@@ -71,6 +72,17 @@ VERSIONS = {
         'M2_PS_sub_4p5_by_eye_ctr_smoothed_10arcsec_contours.ecsv',
         True,
         'MOO_1142_galaxies_ICM_centers.pdf',
+    ),
+    # Same, with the M2 astrometry correction (see apply_astrometry_corrections.py)
+    'signal_corrected': (
+        'M2_signal_4p5_by_eye_ctr_smoothed_10arcsec_corrected_contours.ecsv',
+        False,
+        'MOO_1142_galaxies_ICM_PS_centers_corrected.pdf',
+    ),
+    'PS_sub_corrected': (
+        'M2_PS_sub_4p5_by_eye_ctr_smoothed_10arcsec_corrected_contours.ecsv',
+        True,
+        'MOO_1142_galaxies_ICM_centers_corrected.pdf',
     ),
 }
 

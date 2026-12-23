@@ -27,6 +27,9 @@ contour_dir = smoothed_dir / "contours"
 IMAGES = {
 	"MOO_1142_signal_4p5_by_eye_ctr_smoothed_10arcsec": "M2_signal_4p5_by_eye_ctr_smoothed_10arcsec",
 	"MOO_1142_PS_sub_4p5_by_eye_ctr_smoothed_10arcsec": "M2_PS_sub_4p5_by_eye_ctr_smoothed_10arcsec",
+	# Astrometry-corrected versions, from apply_astrometry_corrections.py
+	"MOO_1142_signal_4p5_by_eye_ctr_smoothed_10arcsec_corrected": "M2_signal_4p5_by_eye_ctr_smoothed_10arcsec_corrected",
+	"MOO_1142_PS_sub_4p5_by_eye_ctr_smoothed_10arcsec_corrected": "M2_PS_sub_4p5_by_eye_ctr_smoothed_10arcsec_corrected",
 }
 # Contour levels (Compton y): multiples of SZ_STEP, so negative and positive levels share one interval.
 # 12 negative levels reach -5.4e-4, just above the data minimum of about -5.4e-4
