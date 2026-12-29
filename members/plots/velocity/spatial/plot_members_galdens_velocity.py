@@ -3,7 +3,7 @@ Two-panel (2.5' radius) IntPz galaxy density map with INT_PZ >= 0.2 photz source
 
 Left panel: spec-z members as open stars, good quality (Q != 1) in violet and poor quality (Q == 1)
 in salmon, as in plot_photz_specz_members.py.
-Right panel: the same members filled and colored by delta_v_biweight; good quality as stars and
+Right panel: the same members filled and colored by delta_v_pec_nonrel_biweight; good quality as stars and
 poor quality as triangles.
 
 Usage: python plot_members_galdens_velocity.py
@@ -52,9 +52,9 @@ OUTPUT_PATH = BASE / (
 # than stars at equal area, so their range is smaller)
 STAR_SIZE_RANGE = (100, 300)
 TRIANGLE_SIZE_RANGE = (50, 150)
-VELOCITY_RANGE = (-2500, 2500)
-VELOCITY_LINTHRESH = 200
-VELOCITY_TICKS = [-2000, -500, 0, 500, 2000]
+VELOCITY_RANGE = (-4500, 4500)
+VELOCITY_LINTHRESH = 350
+VELOCITY_TICKS = [-4000, -1000, 0, 1000, 4000]
 VELOCITY_CMAP = plt.get_cmap('RdBu_r')
 
 # Figure layout in inches; the panels are square so the fields are not distorted
@@ -140,7 +140,7 @@ def plot_members_galdens_velocity():
             linewidth=1,
         )
 
-    # Right panel: filled markers colored by delta_v_biweight (stars good, triangles poor)
+    # Right panel: filled markers colored by delta_v_pec_nonrel_biweight (stars good, triangles poor)
     norm = SymLogNorm(
         linthresh=VELOCITY_LINTHRESH, linscale=1, vmin=VELOCITY_RANGE[0], vmax=VELOCITY_RANGE[1]
     )
@@ -148,7 +148,7 @@ def plot_members_galdens_velocity():
         (good, '*', STAR_SIZE_RANGE),
         (poor, '^', TRIANGLE_SIZE_RANGE),
     ):
-        delta_v = np.asarray(sources['delta_v_biweight'], dtype=float)
+        delta_v = np.asarray(sources['delta_v_pec_nonrel_biweight'], dtype=float)
         # Marker area grows linearly with |delta_v|, reaching the maximum at the colorbar limit
         fraction = np.clip(np.abs(delta_v) / VELOCITY_RANGE[1], 0, 1)
         right_img.show_markers(

@@ -4,7 +4,7 @@ the XMM main and west subcluster centers. One output also includes the north and
 regions. Running the script also writes spec-z member catalogs for all four circles.
 
 Shows INT_PZ >= 0.2 photz sources and the spec-z members as filled markers colored by
-delta_v_biweight (good quality, Q != 1, as stars; poor quality, Q == 1, as triangles, with sizes
+delta_v_pec_nonrel_biweight (good quality, Q != 1, as stars; poor quality, Q == 1, as triangles, with sizes
 growing with |delta_v|). The X-ray contours are drawn above the density map and photz dots but
 below the member markers.
 The XMM centers (read from XMM_fit_paper_coords.csv) are marked with an X and enclosed by a circle
@@ -111,9 +111,9 @@ XRAY_CONTOUR_COUNT = 16
 # equal area, so their range is smaller)
 STAR_SIZE_RANGE = (100, 300)
 TRIANGLE_SIZE_RANGE = (50, 150)
-VELOCITY_RANGE = (-2500, 2500)
-VELOCITY_LINTHRESH = 200
-VELOCITY_TICKS = [-2000, -500, 0, 500, 2000]
+VELOCITY_RANGE = (-4500, 4500)
+VELOCITY_LINTHRESH = 350
+VELOCITY_TICKS = [-4000, -1000, 0, 1000, 4000]
 VELOCITY_CMAP = plt.get_cmap('RdBu_r')
 
 # Figure layout in inches; the panel is square so the field is not distorted. The figure is wider
@@ -336,7 +336,7 @@ def write_subgroup_catalogs():
         if len(subgroup_specz):
             mean_redshift = f'{np.mean(np.asarray(subgroup_specz["Spec-z"], dtype=float)):.5f}'
             mean_velocity = (
-                f'{np.mean(np.asarray(subgroup_specz["delta_v_biweight"], dtype=float)):.1f}'
+                f'{np.mean(np.asarray(subgroup_specz["delta_v_pec_nonrel_biweight"], dtype=float)):.1f}'
             )
         else:
             mean_redshift = mean_velocity = 'n/a'
@@ -345,12 +345,12 @@ def write_subgroup_catalogs():
     print('\nSubgroup spec-z summary:')
     print(
         f'{"Subgroup":<14} {"Radius (arcsec)":>15} {"N spec-z":>8} '
-        f'{"Mean Spec-z":>12} {"Mean delta_v_biweight (km/s)":>29}'
+        f'{"Mean Spec-z":>12} {"Mean delta_v_pec_nonrel_biweight (km/s)":>40}'
     )
     for direction, radius_arcsec, count, mean_redshift, mean_velocity in summary_rows:
         print(
             f'{direction:<14} {radius_arcsec:>15.1f} {count:>8d} '
-            f'{mean_redshift:>12} {mean_velocity:>29}'
+            f'{mean_redshift:>12} {mean_velocity:>40}'
         )
 
 
@@ -383,7 +383,7 @@ def plot_velocity_subclusters(include_subgroups=False):
     )
     draw_xray_contours(img.ax, img._wcs, density_data.shape)
 
-    # Filled markers colored by delta_v_biweight (stars good quality, triangles poor quality),
+    # Filled markers colored by delta_v_pec_nonrel_biweight (stars good quality, triangles poor quality),
     # drawn above the X-ray contours
     norm = SymLogNorm(
         linthresh=VELOCITY_LINTHRESH, linscale=1, vmin=VELOCITY_RANGE[0], vmax=VELOCITY_RANGE[1]
@@ -393,7 +393,7 @@ def plot_velocity_subclusters(include_subgroups=False):
         (good, '*', STAR_SIZE_RANGE),
         (poor, '^', TRIANGLE_SIZE_RANGE),
     ):
-        delta_v = np.asarray(sources['delta_v_biweight'], dtype=float)
+        delta_v = np.asarray(sources['delta_v_pec_nonrel_biweight'], dtype=float)
         # Marker area grows linearly with |delta_v|, reaching the maximum at the colorbar limit
         fraction = np.clip(np.abs(delta_v) / VELOCITY_RANGE[1], 0, 1)
         img.show_markers(

@@ -47,7 +47,7 @@ def main():
     ordered_paths = [CATALOG_DIR / name for name in SUBGROUP_STYLES if (CATALOG_DIR / name) in paths]
     ordered_paths.extend(path for path in paths if path.name not in SUBGROUP_STYLES)
     members_catalog = Table.read(SPECZ_PATH)
-    members = read_column(members_catalog, SPECZ_PATH, 'delta_v_biweight')
+    members = read_column(members_catalog, SPECZ_PATH, 'delta_v_pec_nonrel_biweight')
     member_redshifts = read_column(members_catalog, SPECZ_PATH, 'Spec-z')
     if not len(members):
         raise ValueError(f'{SPECZ_PATH}: no members; mean velocity is undefined')
@@ -61,19 +61,19 @@ def main():
             color = EXTRA_COLORS[extra_index % len(EXTRA_COLORS)]
             extra_index += 1
         catalog = Table.read(path)
-        velocities = read_column(catalog, path, 'delta_v_biweight')
+        velocities = read_column(catalog, path, 'delta_v_pec_nonrel_biweight')
         redshifts = read_column(catalog, path, 'Spec-z')
         subgroups.append((label, color, velocities, redshifts))
 
     print('\nSpec-z summary:')
     print(f'{"Group":<14} {"N spec-z":>8} {"Mean Spec-z":>12} '
-          f'{"Mean delta_v_biweight (km/s)":>29}')
+          f'{"Mean delta_v_pec_nonrel_biweight (km/s)":>40}')
     print(f'{"All members":<14} {len(members):>8d} {np.mean(member_redshifts):>12.5f} '
-          f'{np.mean(members):>29.1f}')
+          f'{np.mean(members):>40.1f}')
     for label, _, velocities, redshifts in subgroups:
         mean_redshift = f'{np.mean(redshifts):.5f}' if len(redshifts) else 'n/a'
         mean_velocity = f'{np.mean(velocities):.1f}' if len(velocities) else 'n/a'
-        print(f'{label:<14} {len(velocities):>8d} {mean_redshift:>12} {mean_velocity:>29}')
+        print(f'{label:<14} {len(velocities):>8d} {mean_redshift:>12} {mean_velocity:>40}')
 
     all_velocities = np.concatenate([members, *(velocities for _, _, velocities, _ in subgroups)])
     if not len(all_velocities):

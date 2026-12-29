@@ -2,7 +2,7 @@
 One-panel (2' radius) IntPz galaxy density map of MOO J1142+1527 with XMM X-ray contours.
 
 Shows INT_PZ >= 0.2 photz sources and the spec-z members as filled markers colored by
-delta_v_biweight (good quality, Q != 1, as stars; poor quality, Q == 1, as triangles, with sizes
+delta_v_pec_nonrel_biweight (good quality, Q != 1, as stars; poor quality, Q == 1, as triangles, with sizes
 growing with |delta_v|). The X-ray contours are drawn above the density map and photz dots but
 below the member markers. The velocity colorbar is on top and the density colorbar on the right.
 
@@ -71,9 +71,9 @@ XRAY_CONTOUR_COUNT = 16
 # equal area, so their range is smaller)
 STAR_SIZE_RANGE = (100, 300)
 TRIANGLE_SIZE_RANGE = (50, 150)
-VELOCITY_RANGE = (-2500, 2500)
-VELOCITY_LINTHRESH = 200
-VELOCITY_TICKS = [-2000, -500, 0, 500, 2000]
+VELOCITY_RANGE = (-4500, 4500)
+VELOCITY_LINTHRESH = 350
+VELOCITY_TICKS = [-4000, -1000, 0, 1000, 4000]
 VELOCITY_CMAP = plt.get_cmap('RdBu_r')
 
 # Figure layout in inches; the panel is square so the field is not distorted
@@ -190,7 +190,7 @@ def plot_galdens_member_velocity_xray():
     )
     draw_xray_contours(img.ax, img._wcs, density_data.shape)
 
-    # Filled markers colored by delta_v_biweight (stars good quality, triangles poor quality),
+    # Filled markers colored by delta_v_pec_nonrel_biweight (stars good quality, triangles poor quality),
     # drawn above the X-ray contours
     norm = SymLogNorm(
         linthresh=VELOCITY_LINTHRESH, linscale=1, vmin=VELOCITY_RANGE[0], vmax=VELOCITY_RANGE[1]
@@ -200,7 +200,7 @@ def plot_galdens_member_velocity_xray():
         (good, '*', STAR_SIZE_RANGE),
         (poor, '^', TRIANGLE_SIZE_RANGE),
     ):
-        delta_v = np.asarray(sources['delta_v_biweight'], dtype=float)
+        delta_v = np.asarray(sources['delta_v_pec_nonrel_biweight'], dtype=float)
         # Marker area grows linearly with |delta_v|, reaching the maximum at the colorbar limit
         fraction = np.clip(np.abs(delta_v) / VELOCITY_RANGE[1], 0, 1)
         img.show_markers(

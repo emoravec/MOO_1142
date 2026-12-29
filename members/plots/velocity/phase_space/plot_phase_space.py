@@ -17,7 +17,7 @@ def plot_phase_space():
     low_q = np.isin(q, ('1', '1.0'))
     bcg = np.asarray(members['BCG'], dtype=bool)
     distance = np.asarray(members['D_Mpc_biweight'], dtype=float)
-    velocity = np.asarray(members['delta_v_biweight'], dtype=float)
+    velocity = np.asarray(members['delta_v_pec_nonrel_biweight'], dtype=float)
 
     fig, ax = plt.subplots(figsize=(7, 6))
     for mask, marker, label, color, size in (

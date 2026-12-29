@@ -5,6 +5,18 @@ sky in the corresponding speczs FITS catalog, check that the Spec-z agrees, and
 save the full catalog row, match details, and velocities relative to three
 reference redshifts (biweight, original, and BCG), along with projected
 distances from the new MC1 center at each reference redshift.
+
+Each velocity is calculated with three methods, giving nine columns named
+delta_v_<method>_<reference>, where <reference> is biweight, orig, or BCG:
+
+  literal_rel  Difference of two relativistic velocities, one per redshift.
+               Kept for comparison only: at z ~ 1.19 it is too small by a factor
+               of about 0.57. POSITIVE = moving toward us.
+  pec_nonrel   c * (z_gal - z_ref) / (1 + z_ref), the standard cluster formula.
+               POSITIVE = moving away from us.
+  pec_rel      Relativistic version of pec_nonrel. POSITIVE = moving away from us.
+
+NOTE: the sign of literal_rel is opposite to that of the other two methods.
 """
 from pathlib import Path
 
@@ -41,10 +53,64 @@ def calculate_velocity(z):
     return c * (((1 + z)**2 - 1) / ((1 + z)**2 + 1))
 
 
-def calculate_delta_velocity(z_galaxy, z_reference):
-    """Return reference minus galaxy velocity, rounded to integer km/s."""
+def calculate_delta_velocity_literal_relativistic(z_galaxy, z_reference):
+    """Return v(z_reference) - v(z_galaxy), rounded to integer km/s.
+
+    This is the original calculation: each redshift is converted to a
+    relativistic velocity and the two are subtracted. Relativistic velocities do
+    not subtract linearly, so the result is too small by a factor of about 0.57
+    at z ~ 1.19. Kept for comparison only.
+
+    Sign (reference minus galaxy, OPPOSITE to the two pec functions):
+        positive = galaxy moving toward us relative to the reference (blueshifted)
+        negative = galaxy moving away from us relative to the reference (redshifted)
+    """
     delta_velocity = calculate_velocity(z_reference) - calculate_velocity(z_galaxy)
     return np.rint(delta_velocity).astype(int)
+
+
+def calculate_delta_velocity_pec_nonrel(z_galaxy, z_reference):
+    """Return c * z_pec, rounded to integer km/s.
+
+    z_pec = (z_galaxy - z_reference) / (1 + z_reference) is the redshift of the
+    galaxy as seen from the reference frame. Assumes |delta_v| << c, with no
+    limit on z_reference. This is Eq. 4 of arXiv:2610.40534 and Eq. 16 of Davis &
+    Scrimgeour 2014 (arXiv:1405.0105).
+
+    Sign (galaxy minus reference):
+        positive = galaxy moving away from us relative to the reference (redshifted)
+        negative = galaxy moving toward us relative to the reference (blueshifted)
+    """
+    c = const.c.to('km/s').value
+    z_pec = (z_galaxy - z_reference) / (1 + z_reference)
+    return np.rint(c * z_pec).astype(int)
+
+
+def calculate_delta_velocity_pec_rel(z_galaxy, z_reference):
+    """Return the relativistic Doppler velocity of z_pec, rounded to integer km/s.
+
+    Same z_pec as calculate_delta_velocity_pec_nonrel, converted to a velocity
+    with the relativistic Doppler formula for line-of-sight motion (Eq. 8 of
+    Davis & Scrimgeour 2014, arXiv:1405.0105). Equivalent to
+    c * [(1+z_gal)^2 - (1+z_ref)^2] / [(1+z_gal)^2 + (1+z_ref)^2].
+
+    Sign (galaxy minus reference):
+        positive = galaxy moving away from us relative to the reference (redshifted)
+        negative = galaxy moving toward us relative to the reference (blueshifted)
+    """
+    z_pec = (z_galaxy - z_reference) / (1 + z_reference)
+    return np.rint(calculate_velocity(z_pec)).astype(int)
+
+
+# Output column method name -> (function, short description for the FITS file)
+VELOCITY_METHODS = {
+    'literal_rel': (calculate_delta_velocity_literal_relativistic,
+                    'v_rel(z_ref)-v_rel(z_gal); positive = toward us'),
+    'pec_nonrel': (calculate_delta_velocity_pec_nonrel,
+                   'c(z_gal-z_ref)/(1+z_ref); positive = away from us'),
+    'pec_rel': (calculate_delta_velocity_pec_rel,
+                'relativistic Doppler of z_pec; positive = away from us'),
+}
 
 
 def match_members(members_file, catalog_file, output_file, z_biweight):
@@ -58,7 +124,9 @@ def match_members(members_file, catalog_file, output_file, z_biweight):
     separations in arcseconds, zero-based row indices in the members table, and
     velocities calculated from the matched FITS redshifts relative to the
     supplied biweight redshift, Z_ORIG, and the redshift of the catalog's single
-    BCG == 1 source (an error is raised otherwise). Projected distances from
+    BCG == 1 source (an error is raised otherwise). Every method in
+    VELOCITY_METHODS is applied at each of the three reference redshifts, which
+    are saved in the FITS header as Z_BIWT, Z_ORIG, and Z_BCG. Projected distances from
     MC1_new_center use Planck18 at the same three reference redshifts. An
     existing output file is overwritten.
     """
@@ -89,9 +157,6 @@ def match_members(members_file, catalog_file, output_file, z_biweight):
     out = catalog[idx[keep]]
     out['sep_arcsec'] = sep[keep].arcsec
     out['members_row'] = keep
-    # Follow the original velocity calculation, including its sign and rounding.
-    out['delta_v_biweight'] = calculate_delta_velocity(out['Spec-z'], z_biweight)
-    out['delta_v_orig'] = calculate_delta_velocity(out['Spec-z'], Z_ORIG)
     # The BCG redshift comes from the full catalog, so it is available even if
     # the BCG itself was not matched to a member.
     bcg_rows = catalog[np.asarray(catalog['BCG']) == 1]
@@ -99,7 +164,15 @@ def match_members(members_file, catalog_file, output_file, z_biweight):
         raise ValueError(f'{catalog_file}: expected exactly one source with '
                          f'BCG == 1, found {len(bcg_rows)}')
     z_bcg = bcg_rows['Spec-z'][0]
-    out['delta_v_BCG'] = calculate_delta_velocity(out['Spec-z'], z_bcg)
+    references = {'biweight': z_biweight, 'orig': Z_ORIG, 'BCG': z_bcg}
+
+    # Save every velocity method at every reference redshift.
+    for method, (calculate, description) in VELOCITY_METHODS.items():
+        for suffix, z_reference in references.items():
+            column = f'delta_v_{method}_{suffix}'
+            out[column] = calculate(out['Spec-z'], z_reference)
+            out[column].unit = u.km / u.s
+            out[column].description = description
 
     # Read the new MC1 center and require exactly one reference position.
     center_table = Table.read(CENTER_FILE, format='ascii.csv')
@@ -111,17 +184,18 @@ def match_members(members_file, catalog_file, output_file, z_biweight):
     angular_distance = center.separation(cat_coords[idx[keep]]).to(u.arcmin)
     # Convert angular separation to proper projected Mpc using the same redshift
     # as each velocity offset and the Planck18 physical scale at that redshift.
-    for suffix, redshift in (('biweight', z_biweight), ('orig', Z_ORIG), ('BCG', z_bcg)):
+    for suffix, redshift in references.items():
         out[f'D_Mpc_{suffix}'] = (angular_distance * Planck18.kpc_proper_per_arcmin(redshift)).to(u.Mpc)
 
-    out['delta_v_biweight'].unit = u.km / u.s
-    out['delta_v_orig'].unit = u.km / u.s
-    out['delta_v_BCG'].unit = u.km / u.s
+    # FITS header keywords are limited to eight characters.
+    out.meta['Z_BIWT'] = (z_biweight, 'biweight reference redshift')
+    out.meta['Z_ORIG'] = (Z_ORIG, 'original reference redshift')
+    out.meta['Z_BCG'] = (float(z_bcg), 'BCG reference redshift')
     out.write(output_file, overwrite=True)
     print(f'{members_file}: matched {len(keep)}/{len(members)} -> {output_file}')
-    print(f'  delta_v_biweight reference z = {z_biweight}')
-    print(f'  delta_v_orig reference z = {Z_ORIG}')
-    print(f'  delta_v_BCG reference z = {z_bcg} ({bcg_rows["ID"][0]})')
+    print(f'  biweight reference z = {z_biweight}')
+    print(f'  orig reference z = {Z_ORIG}')
+    print(f'  BCG reference z = {z_bcg} ({bcg_rows["ID"][0]})')
 
 
 if __name__ == '__main__':

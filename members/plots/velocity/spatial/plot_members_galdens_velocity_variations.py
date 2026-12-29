@@ -2,9 +2,9 @@
 Two-panel (2.5' radius) IntPz galaxy density map with INT_PZ >= 0.2 photz sources, with spec-z
 members filled and colored by velocity (the right panel of plot_members_galdens_velocity.py).
 
-Left panel ("Good Q"): good quality spec-z members only, colored by delta_v_biweight.
+Left panel ("Good Q"): good quality spec-z members only, colored by delta_v_pec_nonrel_biweight.
 Right panel ("BCG"): all spec-z members (good as stars, poor Q == 1 as triangles), colored by
-delta_v_BCG.
+delta_v_pec_nonrel_BCG.
 Each panel has its own velocity colorbar underneath; the density colorbar is right of the right panel.
 
 Usage: python plot_members_galdens_velocity_variations.py
@@ -110,15 +110,15 @@ def plot_members_galdens_velocity_variations():
         linthresh=VELOCITY_LINTHRESH, linscale=1, vmin=VELOCITY_RANGE[0], vmax=VELOCITY_RANGE[1]
     )
 
-    # Left panel: good quality members only, all as stars colored by delta_v_biweight
-    add_velocity_markers(left_img, [(goodq, '*', STAR_SIZE_RANGE)], 'delta_v_biweight', norm)
+    # Left panel: good quality members only, all as stars colored by delta_v_pec_nonrel_biweight
+    add_velocity_markers(left_img, [(goodq, '*', STAR_SIZE_RANGE)], 'delta_v_pec_nonrel_biweight', norm)
 
-    # Right panel: every spec-z member (BCG included), colored by delta_v_BCG
+    # Right panel: every spec-z member (BCG included), colored by delta_v_pec_nonrel_BCG
     good, poor = split_by_quality(specz)
     add_velocity_markers(
         right_img,
         [(good, '*', STAR_SIZE_RANGE), (poor, '^', TRIANGLE_SIZE_RANGE)],
-        'delta_v_BCG',
+        'delta_v_pec_nonrel_BCG',
         norm,
     )
 

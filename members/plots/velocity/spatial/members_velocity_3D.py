@@ -1,6 +1,6 @@
 """
 Interactive 3D plot of the spec-z members: position offset from the BCG (RA, Dec) versus
-delta_v_biweight, using the same velocity colors and good/poor quality split as the right panel
+delta_v_pec_nonrel_biweight, using the same velocity colors and good/poor quality split as the right panel
 of plot_members_galdens_velocity.py.
 
 Good quality (Q != 1) members are stars and poor quality (Q == 1) members are filled triangles;
@@ -41,9 +41,9 @@ from plot_galaxies_ICM_centers import (  # noqa: E402
 OUTPUT_PATH = Path(__file__).resolve().parent / '3D' / 'MOO_1142_specz_members_velocity_3D.html'
 
 # Same velocity scale as the 2D right panel
-VELOCITY_RANGE = (-2500, 2500)
-VELOCITY_LINTHRESH = 200
-VELOCITY_TICKS = [-2000, -500, 0, 500, 2000]
+VELOCITY_RANGE = (-4500, 4500)
+VELOCITY_LINTHRESH = 350
+VELOCITY_TICKS = [-4000, -1000, 0, 1000, 4000]
 
 VELOCITY_CMAP = colormaps['RdBu_r']
 
@@ -93,7 +93,7 @@ def get_customdata(sources):
         [str(q).strip() for q in sources['Q']],
         np.asarray(sources['RA'], dtype=float),
         np.asarray(sources['Dec'], dtype=float),
-        np.asarray(sources['delta_v_biweight'], dtype=float),
+        np.asarray(sources['delta_v_pec_nonrel_biweight'], dtype=float),
     ]).astype(object)
 
 
@@ -144,7 +144,7 @@ def legend_entry(group, glyph, color):
 
 def make_member_trace(sources, bcg, norm, group, glyph, size_range):
     """Spec-z members as glyphs colored by delta_v and sized by |delta_v|."""
-    delta_v = np.asarray(sources['delta_v_biweight'], dtype=float)
+    delta_v = np.asarray(sources['delta_v_pec_nonrel_biweight'], dtype=float)
     d_ra, d_dec = get_offsets(sources, bcg)
     size_min, size_max = size_range
     fraction = np.clip(np.abs(delta_v) / VELOCITY_RANGE[1], 0, 1)
@@ -160,7 +160,7 @@ def make_bcg_trace(bcg, norm, group='BCG'):
     The BCG as a square at the origin of the offsets, colored and sized by delta_v, plus an open
     black square on top as the outline (filled 3D markers do not draw their own outline).
     """
-    delta_v = np.asarray(bcg['delta_v_biweight'], dtype=float)
+    delta_v = np.asarray(bcg['delta_v_pec_nonrel_biweight'], dtype=float)
     size_min, size_max = BCG_SIZE_RANGE
     fraction = np.clip(np.abs(delta_v) / VELOCITY_RANGE[1], 0, 1)
     sizes = size_min + (size_max - size_min) * fraction

@@ -1,7 +1,7 @@
 """
 Plots two-panel velocity histograms of cluster members.
 
-Left panel: delta_v_biweight; right panel: delta_v_orig. Both use 500 km/s bins.
+Left panel: delta_v_pec_nonrel_biweight; right panel: delta_v_pec_nonrel_orig. Both use 500 km/s bins.
 Runs for both the goodQ and the all members catalogs.
 
 Based on members/specz/scripts/old/specz_velocity.py
@@ -15,7 +15,7 @@ from matplotlib.ticker import MultipleLocator
 from astropy.table import Table
 # -------------------------------------------------------------------------------------------- #
 location = Path(__file__).resolve().parent
-PYROSTAT = location.parents[1] / 'specz/pyrostat'
+PYROSTAT = location.parents[2] / 'specz/pyrostat'
 
 # (members file, output name stem, biweight reference redshift)
 JOBS = [
@@ -43,8 +43,8 @@ def make_bins(bin_width, *arrays):
 def plot_hist(members_file, stem, z_biweight, bin_width):
     """Make the two-panel delta_v histogram for one members catalog."""
     members = Table.read(members_file)
-    panels = [('delta_v_biweight', f'Biweight z={z_biweight}'),
-              ('delta_v_orig', f'Original z={Z_ORIG}')]
+    panels = [('delta_v_pec_nonrel_biweight', f'Biweight z={z_biweight}'),
+              ('delta_v_pec_nonrel_orig', f'Original z={Z_ORIG}')]
     data = {col: np.asarray(members[col], dtype=float) for col, _ in panels}
     bins = make_bins(bin_width, *data.values())
 
