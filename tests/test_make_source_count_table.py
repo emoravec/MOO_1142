@@ -20,7 +20,7 @@ def test_membership_counts_by_source_and_quality(tmp_path):
 
     specz = Table(rows=[('JP', 'A/B', 1.1), ('KG', '2', 1.1), ('DS', '', 1.1)],
                   names=('Source', 'Q', 'Spec-z'))
-    specz.write(tmp_path / '2026-11-12.MOO_1142+1527.speczs.all.fits')
+    specz.write(tmp_path / '2026-12-29.MOO_1142+1527.speczs.all.fits')
     members = Table(
         rows=[('JP', 'A/B'), ('JG', '1.0'), ('KG', '1'),
               ('KLr', '2.0'), ('PN', '0'), ('DS', ''), ('SD', '1.00')],

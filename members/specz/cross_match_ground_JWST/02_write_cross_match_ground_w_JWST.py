@@ -12,7 +12,7 @@ specz_dir = Path(__file__).resolve().parent.parent
 out_dir = Path(__file__).resolve().parent
 jwst = Table.read(specz_dir / '2026-10-15.MOO_1142+1527.speczs.JWST.fits')
 #ground = Table.read(specz_dir / '2026-10-19.MOO_1142+1527.speczs.internal.groundBasedAll.fits')
-ground = Table.read(specz_dir / '2026-11.MOO_1142+1527.speczs.allGroundBased.fits')
+ground = Table.read(specz_dir / '2026-12-29.MOO_1142+1527.speczs.allGroundBased.fits')
 
 jwst_coord = SkyCoord(jwst['RA'] * u.deg, jwst['Dec'] * u.deg, frame='icrs')
 ground_coord = SkyCoord(ground['RA'] * u.deg, ground['Dec'] * u.deg, frame='icrs')

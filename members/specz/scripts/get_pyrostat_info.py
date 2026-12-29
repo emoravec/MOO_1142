@@ -34,10 +34,10 @@ CENTER_FILE = Path(__file__).resolve().parents[3] / 'centers/MC1_centers.csv'
 # (members file, speczs catalog, output file, biweight reference redshift)
 JOBS = [
     (PYROSTAT + 'm1142.20260110.all.goodQ.members.dat',
-     BASE + '2026-11-12.MOO_1142+1527.speczs.all.goodQ.fits',
+     BASE + '2026-12-29.MOO_1142+1527.speczs.all.goodQ.fits',
      PYROSTAT + 'MOO_1142+1527.speczs.goodQ.members.fits', 1.1926),
     (PYROSTAT + 'm1142.20260110.all.members.dat',
-     BASE + '2026-11-12.MOO_1142+1527.speczs.all.fits',
+     BASE + '2026-12-29.MOO_1142+1527.speczs.all.fits',
      PYROSTAT + 'MOO_1142+1527.speczs.all.members.fits', 1.1937),
 ]
 

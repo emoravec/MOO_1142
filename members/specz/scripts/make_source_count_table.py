@@ -7,7 +7,7 @@ from pathlib import Path
 from astropy.table import Table
 # -------------------------------------------------------------------------------------------- #
 specz_dir = Path(__file__).resolve().parent.parent
-specz = Table.read(specz_dir / '2026-11-12.MOO_1142+1527.speczs.all.fits')
+specz = Table.read(specz_dir / '2026-12-29.MOO_1142+1527.speczs.all.fits')
 members = Table.read(specz_dir / 'pyrostat' / 'MOO_1142+1527.speczs.all.members.fits')
 source = [str(s).strip() for s in specz['Source']]
 

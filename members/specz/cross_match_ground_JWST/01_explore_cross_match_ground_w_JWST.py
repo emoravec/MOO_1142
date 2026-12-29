@@ -17,7 +17,7 @@ from cross_match_utils import closest_unique_matches
 specz_dir = Path(__file__).resolve().parent.parent
 jwst_path = specz_dir / '2026-10-15.MOO_1142+1527.speczs.JWST.fits'
 # ground_path = specz_dir / '2026-10-19.MOO_1142+1527.speczs.internal.groundBasedAll.fits'
-ground_path = specz_dir / '2026-11.MOO_1142+1527.speczs.allGroundBased.fits'
+ground_path = specz_dir / '2026-12-29.MOO_1142+1527.speczs.allGroundBased.fits'
 pdf_path = Path(__file__).resolve().parent / 'cross_match_ground_w_JWST.pdf'
 
 jwst = Table.read(jwst_path)

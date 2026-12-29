@@ -89,7 +89,7 @@ def cross_match_catalogs(ground_file, wide_file, output_file,
 
 
 if __name__ == '__main__':
-    ground_file = '/Users/emoravec/Documents/Research/MOO_1142/members/specz/2026-11.MOO_1142+1527.speczs.internal.groundBasedAll.fits'
+    ground_file = '/Users/emoravec/Documents/Research/MOO_1142/members/specz/2026-12-29.MOO_1142+1527.speczs.internal.groundBasedAll.fits'
     wide_file = '/Users/emoravec/Documents/Research/MOO_1142/members/specz/2026-11.MOO_1142+1527.speczs.wide_field_surveys.fits'
     output_file = '/Users/emoravec/Documents/Research/MOO_1142/members/specz/extra/ground_based_matches.fits'
     

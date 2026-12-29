@@ -40,7 +40,7 @@ warnings.filterwarnings(
 BASE = Path('/Users/emoravec/Documents/Research/MOO_1142')
 PHOTZ_PATH = BASE / 'members/photz/MC1_cat/catalogs/MOO_1142+1527.fits'
 DENSITY_PATH = BASE / 'members/photz/MC1_cat/galdens/MOO_1142+1527_final_full_IntPzdens.fits'
-SPECZ_PATH = BASE / 'members/specz/2026-11-12.MOO_1142+1527.speczs.all.fits'
+SPECZ_PATH = BASE / 'members/specz/2026-12-29.MOO_1142+1527.speczs.all.fits'
 OUTPUT_PATH = BASE / 'members/plots/photz_specz/MOO_1142.photz.all.IntPz.pdf'
 SED_OUTPUT_PATH = BASE / 'members/plots/photz_specz/MOO_1142.photz.all.bySED.pdf'
 # (legend label, matplotlib marker, SED values)

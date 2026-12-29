@@ -7,9 +7,9 @@ import numpy as np
 from astropy.table import Table, vstack
 
 # Setup paths
-input_path1 = Path('/Users/emoravec/Documents/Research/MOO_1142/members/specz/2026-11.MOO_1142+1527.speczs.internal.groundBasedAll.fits')
+input_path1 = Path('/Users/emoravec/Documents/Research/MOO_1142/members/specz/2026-12-29.MOO_1142+1527.speczs.internal.groundBasedAll.fits')
 input_path2 = Path('/Users/emoravec/Documents/Research/MOO_1142/members/specz/2026-11.MOO_1142+1527.speczs.wide_field_surveys.fits')
-output_path = Path('/Users/emoravec/Documents/Research/MOO_1142/members/specz/2026-11.MOO_1142+1527.speczs.allGroundBased.fits')
+output_path = Path('/Users/emoravec/Documents/Research/MOO_1142/members/specz/2026-12-29.MOO_1142+1527.speczs.allGroundBased.fits')
 
 # Read the two FITS tables
 tbl1 = Table.read(input_path1)

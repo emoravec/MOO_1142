@@ -14,7 +14,7 @@ from astropy.coordinates import SkyCoord
 from astropy.table import Table, vstack
 # -------------------------------------------------------------------------------------------- #
 specz_dir = Path(__file__).resolve().parent.parent
-all_path = specz_dir / '2026-11-12.MOO_1142+1527.speczs.all.fits'
+all_path = specz_dir / '2026-12-29.MOO_1142+1527.speczs.all.fits'
 members_path = specz_dir / 'pyrostat' / 'MOO_1142+1527.speczs.all.members.fits'
 out_dir = specz_dir / 'extra'
 

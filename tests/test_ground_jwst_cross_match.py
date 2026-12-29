@@ -132,7 +132,7 @@ def test_combined_catalog_bcg_flag(tmp_path, bcg_ra, expected_id):
         str(specz / '2026-10-15.MOO_1142+1527.speczs.JWST.fits')
     )
     catalog(['G0', 'G1'], [0.00011, 0.02]).write(
-        str(specz / '2026-11.MOO_1142+1527.speczs.allGroundBased.fits')
+        str(specz / '2026-12-29.MOO_1142+1527.speczs.allGroundBased.fits')
     )
     Table({'ra_spz': [bcg_ra], 'dec_spz': [0.0]}).write(
         str(bcg_dir / 'MOO_1142_bcg_info.txt'), format='ascii.csv'
@@ -179,7 +179,7 @@ def test_good_quality_catalog_excludes_only_numeric_one(tmp_path):
     )
     catalog(['G0', 'G1', 'G2'], [0.04, 0.05, 0.06],
             [1.0, 2.0, np.nan]).write(
-        str(specz / '2026-11.MOO_1142+1527.speczs.allGroundBased.fits')
+        str(specz / '2026-12-29.MOO_1142+1527.speczs.allGroundBased.fits')
     )
     Table({'ra_spz': [0.01], 'dec_spz': [0.0]}).write(
         str(bcg_dir / 'MOO_1142_bcg_info.txt'), format='ascii.csv'

@@ -11,10 +11,10 @@ from numpy.testing import assert_allclose
 SCRIPT = (Path(__file__).resolve().parents[1] / 'members' / 'specz' /
           'scripts' / 'edit_allGroundBased.py')
 INPUT_NAME = '2026-10-19.MOO_1142+1527.speczs.internal.groundBasedAll.fits'
-OUTPUT_NAME = '2026-11.MOO_1142+1527.speczs.internal.groundBasedAll.fits'
+OUTPUT_NAME = '2026-12-29.MOO_1142+1527.speczs.internal.groundBasedAll.fits'
 
 
-def run_script(tmp_path, rows):
+def run_script(tmp_path, rows, ra=175.0, dec=15.0):
     scripts = tmp_path / 'scripts'
     extra = tmp_path / 'extra'
     scripts.mkdir()
@@ -22,8 +22,8 @@ def run_script(tmp_path, rows):
     script = scripts / SCRIPT.name
     shutil.copy(SCRIPT, script)
     table = Table(rows=rows, names=('Source', 'Q', 'Type'))
-    table['RA'] = np.full(len(rows), 175.0)
-    table['Dec'] = np.full(len(rows), 15.0)
+    table['RA'] = np.broadcast_to(ra, len(rows)).astype(float)
+    table['Dec'] = np.broadcast_to(dec, len(rows)).astype(float)
     table['Spec-z'] = np.full(len(rows), 1.0)
     table.write(extra / INPUT_NAME)
     result = subprocess.run(
@@ -60,3 +60,22 @@ def test_unknown_non_palomar_type_still_fails(tmp_path):
     assert result.returncode != 0
     assert "Unknown Type values: ['other']" in result.stderr
     assert not output.exists()
+
+
+def test_removes_known_duplicate_and_keeps_its_counterpart(tmp_path):
+    result, output = run_script(
+        tmp_path, [('KG', 3, 'A'), ('KG', 2, 'A'), ('KG', 1, 'E')],
+        ra=[175.6805, 175.68086, 175.68115], dec=[15.451389, 15.45159, 15.45215],
+    )
+
+    assert result.returncode == 0, result.stderr
+    assert 'WARNING' not in result.stdout
+    assert list(Table.read(output)['ID']) == ['J114243.3p152705', 'J114243.5p152708']
+
+
+def test_warns_when_known_duplicate_is_missing(tmp_path):
+    result, output = run_script(tmp_path, [('KG', 3, 'A')])
+
+    assert result.returncode == 0, result.stderr
+    assert 'WARNING: expected exactly one J114243.4p152706 to remove, found 0' in result.stdout
+    assert len(Table.read(output)) == 1

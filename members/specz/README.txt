@@ -58,6 +58,7 @@
 	* 2026-11.MOO_1142+1527.speczs.allGroundBased.fits - has all internal ground based speczs + the 4 speczs from wide-field surveys that Mark found in the MOO 1142 field from the MC1 catalog work - simple concatenation of 2026-11.MOO_1142+1527.speczs.allGroundBased.fits and 2026-11.MOO_1142+1527.speczs.speczs.wide_field_surveys.fits
 	* 2026-11-12.MOO_1142+1527.speczs.all.fits - all ground based + JWST redshifts with duplicates resolved
 		*  2026-11.MOO_1142+1527.speczs.all.goodQ.fits - 2026-11-12.MOO_1142+1527.speczs.all.fits with the Q == 1 sources removed.
+	* MOVED THE 2026-11 internal.groundBasedAll, allGroundBased, all, AND all.goodQ CATALOGS TO THE "old_catalogs" FOLDER - replaced by the 2026-12-29 versions (see 2026-12 below)
 	* 2026-11-25: got membership results from Anthony running pyrostat. He did it for both only the good quality sources (Q=3 or 2) and all sources (including Q=1 sources). His results are in pyrostat/m1142.20260110.all.goodQ.members.dat and m1142.20260110.all.members.dat. I saved the stats output from pyrostat that he sent me in pyrostat/pyrostat_results.txt.
 
 Facility/Source codes: ~two letter code that denotes the first letter of the telescope and then the instrument that were used to take the spectrum. 
@@ -75,3 +76,14 @@ PN = Palomar NGPS
 
 * 2026-12
 	* 2026-12-02 - created the list of pyrostat members (good Q and all) with their matched information from the specz catalogs I sent Anthony. I had to match the RAs and Decs of the sources to find the sources. And I added the velocity information. See scripts/get_pyrostat_info.py for how the calculations were done. Running get_pyrostat_info.py produces pyrostat/MOO_1142+1527.speczs.goodQ.members.fits and pyrostat/MOO_1142+1527.speczs.all.members.fits which contain the members information (like positions and velocity).
+	* 2026-12-29:
+		* changed the definition of the velocity offset from the simple relativistic subtraction to be Equation 4 from Garcia+2026.
+		* Found that two sources from 2026-06-29.MOO_1142+1527.speczs.from.all.public.redshifts.fits are duplicates of one another (1.44" apart, both Source = KG):
+			* J114243.4p152706, Q=2, z=1.1900 -> REMOVED
+			* J114243.3p152705, Q=3, z=1.1947 -> kept because it has the higher Q
+		* The duplicate is removed in scripts/edit_allGroundBased.py (see DUPLICATE_IDS). I moved the 2026-11 catalogs to old_catalogs and remade them in this order (number of sources before -> after):
+			* scripts/edit_allGroundBased.py -> 2026-12-29.MOO_1142+1527.speczs.internal.groundBasedAll.fits (124 -> 123)
+			* scripts/concatenate_ground_based_fits.py -> 2026-12-29.MOO_1142+1527.speczs.allGroundBased.fits (128 -> 127)
+			* cross_match_ground_JWST/03_do_ground_JWST_cross_match.py -> 2026-12-29.MOO_1142+1527.speczs.all.fits (173 -> 172) and 2026-12-29.MOO_1142+1527.speczs.all.goodQ.fits (142 -> 141)
+		* Moved the old pyrostat member catalogs to pyrostat/old_catalogs (2026-12-29 prefix) and reran scripts/get_pyrostat_info.py. Members went from 37 -> 36 (good Q) and 52 -> 51 (all). The "Spec-z mismatch" warning it prints is expected because the duplicate is still in Anthony's .dat files.
+		* NOTE: Anthony's pyrostat results (biweight redshifts of 1.1926 for good Q and 1.1937 for all, and the velocity dispersions) still include the duplicate. Update these if he reruns pyrostat.

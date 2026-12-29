@@ -1,5 +1,6 @@
 """
-Edit the ground-based spec-z FITS table: add IDs and source-dependent errors.
+Edit the ground-based spec-z FITS table: add IDs and source-dependent errors, and
+remove known duplicate sources.
 """
 from pathlib import Path
 
@@ -9,7 +10,12 @@ from astropy import units as u
 # -------------------------------------------------------------------------------------------- #
 location = Path(__file__).resolve().parent.parent
 in_path = location / 'extra' / '2026-10-19.MOO_1142+1527.speczs.internal.groundBasedAll.fits'
-out_path = location / '2026-11.MOO_1142+1527.speczs.internal.groundBasedAll.fits'
+out_path = location / '2026-12-29.MOO_1142+1527.speczs.internal.groundBasedAll.fits'
+
+# Sources to remove because they duplicate another ground-based source.
+# J114243.4p152706 (Q=2, z=1.1900) is the same galaxy as J114243.3p152705 (Q=3, z=1.1947),
+# 1.44" away; the higher-quality redshift is kept.
+DUPLICATE_IDS = ['J114243.4p152706']
 
 tbl = Table.read(in_path)
 
@@ -48,6 +54,13 @@ ID = ["J" + r[0:2] + r[3:5] + r[6:10] + "p" + d[1:3] + d[4:6] + d[7:9]
       for r, d in zip(RA_hms, Dec_dms)]
 
 tbl.add_column(ID, name='ID', index=0)
+
+for dup_id in DUPLICATE_IDS:
+    is_dup = tbl['ID'] == dup_id
+    if is_dup.sum() != 1:
+        print(f'WARNING: expected exactly one {dup_id} to remove, found {is_dup.sum()}')
+    tbl = tbl[~is_dup]
+    print(f'Removed {is_dup.sum()} row(s) with ID {dup_id}')
 
 tbl.write(out_path, overwrite=True)
 print(f"Wrote {len(tbl)} rows to {out_path}")
