@@ -1,11 +1,16 @@
 """
 Plot the INT_PZ galaxy density map with INT_PZ >= 0.2 photz sources (sized by INT_PZ) and every
-spec-z source (stars removed): Q = 1 as open black stars, all others as filled black stars, and
-the BCG (flagged in the BCG column) as a yellow open star on top.
+spec-z source (stars removed). Two plots are made:
+    'all'  : Q = 1 as open black stars, all others as filled black stars, and the BCG (flagged in
+             the BCG column) as a yellow open star on top.
+    'type' : open markers by where the spec-z came from, matching plot_photz_specz_members_type.py:
+             ground-based as pink stars (pink triangles if Q = 1), JWST (Source starting with 'J')
+             as blue squares, and the BCG as a yellow square on top.
 
-Usage: python plot_specz_all.py
+Usage: python plot_specz_all.py [all|type]   (no argument makes both plots)
 """
 from pathlib import Path
+import sys
 import warnings
 
 import aplpy
@@ -40,7 +45,11 @@ BASE = Path('/Users/emoravec/Documents/Research/MOO_1142')
 PHOTZ_PATH = BASE / 'members/photz/MC1_cat/catalogs/MOO_1142+1527.fits'
 DENSITY_PATH = BASE / 'members/photz/MC1_cat/galdens/MOO_1142+1527_final_full_IntPzdens.fits'
 SPECZ_PATH = BASE / 'members/specz/2026-11-12.MOO_1142+1527.speczs.all.fits'
-OUTPUT_PATH = BASE / 'members/plots/photz_specz/MOO_1142.speczs.all.pdf'
+OUTPUT_DIR = BASE / 'members/plots/photz_specz'
+OUTPUT_NAMES = {
+    'all': 'MOO_1142.speczs.all.pdf',
+    'type': 'MOO_1142.speczs.all.facility.pdf',
+}
 
 by_eye_center = (
     # 11:42:46.45 +15:27:12.38
@@ -53,7 +62,9 @@ DENSITY_STEP = 0.5
 DENSITY_FLOOR = 0.5
 INT_PZ_MIN = 0.2
 SIZE_MIN, SIZE_MAX = 30, 100
-STAR_SIZE = 100
+# Squares and triangles fill more of their area than stars, so they are drawn a bit smaller
+STAR_SIZE, SQUARE_SIZE, TRIANGLE_SIZE = 100, 70, 70
+PINK = 'hotpink'
 FIGSIZE = (11, 9)
 # -------------------------------------------------------------------------------------------- #
 def build_density_levels(density_data):
@@ -97,6 +108,38 @@ def split_by_quality(specz):
     return specz[low_q], specz[~low_q]
 
 
+def get_quality_groups(specz):
+    """
+    Marker groups for the 'all' plot as (sources, marker, size, facecolor, edgecolor, legend
+    label), in drawing order. The BCG is last so it stays on top; it has no legend entry.
+    """
+    is_bcg = np.asarray(specz['BCG'], dtype=bool)
+    q1_stars, other_stars = split_by_quality(specz[~is_bcg])
+    return [
+        (q1_stars, '*', STAR_SIZE, 'none', 'black', 'Q==1'),
+        (other_stars, '*', STAR_SIZE, 'black', 'black', 'Best quality'),
+        (specz[is_bcg], '*', STAR_SIZE, 'none', 'yellow', None),
+    ]
+
+
+def get_type_groups(specz):
+    """
+    Marker groups for the 'type' plot, in the same format as get_quality_groups. Every source
+    whose Source does not start with 'J' is ground-based (Keck, SD, DS and PN = Palomar-NGPS);
+    ground-based sources with a blank Q are drawn as stars.
+    """
+    is_bcg = np.asarray(specz['BCG'], dtype=bool)
+    source = np.char.strip(np.asarray(specz['Source']).astype(str))
+    is_jwst = np.char.startswith(source, 'J')
+    ground_q1, ground = split_by_quality(specz[~is_bcg & ~is_jwst])
+    return [
+        (ground, '*', STAR_SIZE, 'none', PINK, 'Ground'),
+        (ground_q1, '^', TRIANGLE_SIZE, 'none', PINK, 'Ground, Q = 1'),
+        (specz[is_jwst & ~is_bcg], 's', SQUARE_SIZE, 'none', 'blue', 'JWST'),
+        (specz[is_bcg], 's', SQUARE_SIZE, 'none', 'yellow', 'BCG'),
+    ]
+
+
 def add_scale_bar(ax, pixel_scale):
     """Draw a SCALE_BAR_ARCSEC-long bar in the lower left corner of the current view."""
     (x0, x1), (y0, y1) = ax.get_xlim(), ax.get_ylim()
@@ -117,12 +160,15 @@ def add_scale_bar(ax, pixel_scale):
     )
 
 
-def plot_specz_all():
+def plot_specz_all(type='all'):
     """
     Plot the IntPz density map with INT_PZ >= INT_PZ_MIN photz sources and all spec-z sources
-    (stars removed), then save a PDF. Q = 1 sources are open black stars, all other sources are
-    filled black stars, and the BCG is an open yellow star drawn last so it stays on top.
+    (stars removed), then save a PDF. type='all' marks the spec-z sources by quality (see
+    get_quality_groups); type='type' marks them by origin (see get_type_groups).
     """
+    if type not in OUTPUT_NAMES:
+        raise ValueError(f"type must be one of {list(OUTPUT_NAMES)}, got {type!r}")
+
     # Read the catalogs: photz sources and the full spec-z list without stars
     members = Table.read(PHOTZ_PATH)
     specz = remove_stars(Table.read(SPECZ_PATH))
@@ -155,48 +201,42 @@ def plot_specz_all():
         ra, dec, coords_frame='world', s=sizes, alpha=0.5, edgecolor='none', facecolor='black'
     )
 
-    # BCG (BCG column True) is drawn separately in yellow; the rest is split by quality
-    is_bcg = np.asarray(specz['BCG'], dtype=bool)
-    bcg_stars = specz[is_bcg]
-    q1_stars, other_stars = split_by_quality(specz[~is_bcg])
-
-    # Q=1 as open black stars, everything else as filled black stars, BCG in yellow drawn last
-    groups = [
-        (q1_stars, 'none', 'black'),
-        (other_stars, 'black', 'black'),
-        (bcg_stars, 'none', 'yellow'),
-    ]
-    for sources, facecolor, edgecolor in groups:
+    # Spec-z sources, with legend entries built from proxy handles since aplpy draws the markers
+    groups = get_quality_groups(specz) if type == 'all' else get_type_groups(specz)
+    legend_handles = []
+    for sources, marker, size, facecolor, edgecolor, label in groups:
         if len(sources):
             density_img.show_markers(
                 np.asarray(sources['RA'], dtype=float),
                 np.asarray(sources['Dec'], dtype=float),
                 coords_frame='world',
-                s=STAR_SIZE,
-                marker='*',
+                s=size,
+                marker=marker,
                 facecolor=facecolor,
                 edgecolor=edgecolor,
                 linewidth=1,
             )
-
-    # Legend built from proxy handles since the stars are drawn through aplpy
-    legend_handles = [
-        Line2D([], [], marker='*', linestyle='none', markersize=np.sqrt(STAR_SIZE),
-               markerfacecolor='none', markeredgecolor='black', label='Q==1'),
-        Line2D([], [], marker='*', linestyle='none', markersize=np.sqrt(STAR_SIZE),
-               markerfacecolor='black', markeredgecolor='black', label='Best quality'),
-    ]
+        if label:
+            print(f'{label}: {len(sources)}')
+            legend_handles.append(Line2D(
+                [], [], marker=marker, linestyle='none', markersize=np.sqrt(size),
+                markerfacecolor=facecolor, markeredgecolor=edgecolor, label=label,
+            ))
     density_img.ax.legend(handles=legend_handles, loc='upper right', framealpha=0.9)
 
     # Drop the RA/Dec axis titles and add the scale bar (pixel scale taken from the map's WCS)
     density_img.axis_labels.hide()
     add_scale_bar(density_img.ax, proj_plane_pixel_scales(density_img._wcs)[0])
 
-    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    figure.savefig(OUTPUT_PATH, format='pdf', dpi=300, bbox_inches='tight')
+    # Save the PDF named for this plot type
+    output_path = OUTPUT_DIR / OUTPUT_NAMES[type]
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    figure.savefig(output_path, format='pdf', dpi=300, bbox_inches='tight')
     plt.close(figure)
-    print(f'Saved figure to: {OUTPUT_PATH}')
+    print(f'Saved figure to: {output_path}')
 
 
 if __name__ == '__main__':
-    plot_specz_all()
+    # Plot the types given on the command line, or both when none are given
+    for plot_type in sys.argv[1:] or OUTPUT_NAMES:
+        plot_specz_all(type=plot_type)
