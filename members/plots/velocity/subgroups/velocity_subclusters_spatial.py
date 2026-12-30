@@ -1,11 +1,13 @@
 """
 Two one-panel (2' radius) IntPz galaxy density maps of MOO J1142+1527 with XMM X-ray contours and
 the XMM main and west subcluster centers. One output also includes the north and east subgroup
-regions. Running the script also writes spec-z member catalogs for all four circles.
+regions. Running the script also writes spec-z member catalogs for all four circles. A galaxy inside
+more than one circle is assigned only to the circle whose center is nearest, so no galaxy is counted
+twice.
 
-Shows INT_PZ >= 0.2 photz sources and the spec-z members as filled markers colored by
-delta_v_pec_nonrel_biweight (good quality, Q != 1, as stars; poor quality, Q == 1, as triangles, with sizes
-growing with |delta_v|). The X-ray contours are drawn above the density map and photz dots but
+Shows INT_PZ >= 0.2 photz sources and the good quality (Q != 1) spec-z members as filled stars
+colored by delta_v_pec_nonrel_biweight, with sizes growing with |delta_v|. The catalogs also contain
+only good quality members. The X-ray contours are drawn above the density map and photz dots but
 below the member markers.
 The XMM centers (read from XMM_fit_paper_coords.csv) are marked with an X and enclosed by a circle
 (radius set per center in XMM_CENTERS), both in the same color. The second figure reads the north
@@ -13,7 +15,9 @@ and east subgroup regions from their DS9 files and draws them as circles with pl
 centers. The velocity colorbar is on top, the density colorbar on the right, and the center legend
 to the right of the density colorbar.
 
-Usage: python velocity_subclusters.py
+velocity_subgroup_comparison.py imports the group definitions from here.
+
+Usage: python velocity_subclusters_spatial.py
 """
 import csv
 from pathlib import Path
@@ -57,7 +61,7 @@ warnings.filterwarnings(
 BASE = Path('/Users/emoravec/Documents/Research/MOO_1142')
 PHOTZ_PATH = BASE / 'members/photz/MC1_cat/catalogs/MOO_1142+1527.fits'
 DENSITY_PATH = BASE / 'members/photz/MC1_cat/galdens/MOO_1142+1527_final_full_IntPzdens.fits'
-SPECZ_PATH = BASE / 'members/specz/pyrostat/MOO_1142+1527.speczs.all.members.fits'
+SPECZ_PATH = BASE / 'members/specz/pyrostat/MOO_1142+1527.speczs.goodQ.members.fits'
 XMM_PATH = BASE / 'xray/images/XMM/smoothed/XMM_comb-net-center_smoothed_10arcsec.fits'
 XMM_COORDS_PATH = BASE / 'profile_fitting/XMM/XMM_fit_paper_coords.csv'
 XMM_OUTPUT_PATH = (
@@ -80,12 +84,12 @@ SUBGROUP_REGIONS = (
     (
         'North',
         'north',
-        BASE / 'members/plots/velocity/subgroups/MOO_1142_north_subgroup.reg',
+        BASE / 'members/plots/velocity/subgroups/ds9_regions/MOO_1142_north_subgroup.reg',
     ),
     (
         'East',
         'east',
-        BASE / 'members/plots/velocity/subgroups/MOO_1142_east_subgroup.reg',
+        BASE / 'members/plots/velocity/subgroups/ds9_regions/MOO_1142_east_subgroup.reg',
     ),
 )
 CATALOG_OUTPUT_DIR = BASE / 'members/plots/velocity/subgroups/catalogs'
@@ -107,10 +111,8 @@ SIZE_MIN, SIZE_MAX = 30, 100
 XRAY_CONTOUR_MIN = 1.7e-6
 XRAY_CONTOUR_COUNT = 16
 
-# Marker areas for |delta_v| = 0 up to the colorbar limit (triangles look larger than stars at
-# equal area, so their range is smaller)
+# Marker areas for |delta_v| = 0 up to the colorbar limit
 STAR_SIZE_RANGE = (100, 300)
-TRIANGLE_SIZE_RANGE = (50, 150)
 VELOCITY_RANGE = (-4500, 4500)
 VELOCITY_LINTHRESH = 350
 VELOCITY_TICKS = [-4000, -1000, 0, 1000, 4000]
@@ -207,14 +209,6 @@ def get_photz_sources(members):
     return ra, dec, sizes
 
 
-def split_by_quality(specz):
-    """Good quality (everything but Q == 1) versus poor quality (Q == 1)."""
-    # Q is stored as a string column ('1.0', '2.0', '3.0', 'A/B'), so compare as text
-    q = np.char.strip(np.asarray(specz['Q']).astype(str))
-    low_q = np.array([s in ('1', '1.0') for s in q])
-    return specz[~low_q], specz[low_q]
-
-
 def add_scale_bar(ax, pixel_scale):
     """Draw a SCALE_BAR_ARCSEC bar in the lower left corner of the current view."""
     (x0, x1), (y0, y1) = ax.get_xlim(), ax.get_ylim()
@@ -309,13 +303,18 @@ def draw_xmm_centers(img, figure, additional_handles=()):
     )
 
 
-def write_subgroup_catalogs():
-    """Write all spec-z rows within each XMM or DS9 subgroup circle."""
+def read_members():
+    """Good quality spec-z members and their sky positions."""
     specz = Table.read(SPECZ_PATH)
-    source_coords = SkyCoord(
+    coords = SkyCoord(
         np.asarray(specz['RA'], dtype=float) * u.deg,
         np.asarray(specz['Dec'], dtype=float) * u.deg,
     )
+    return specz, coords
+
+
+def read_circles():
+    """(name, center, radius in arcsec) for the Main, West, north, and east circles."""
     xmm_centers = read_xmm_centers()
     circles = [
         (label, xmm_centers[prefix], radius_arcsec)
@@ -324,12 +323,30 @@ def write_subgroup_catalogs():
     for _, direction, region_path in SUBGROUP_REGIONS:
         center, radius_arcsec, _ = read_ds9_circle(region_path)
         circles.append((direction, center, radius_arcsec))
+    return circles
+
+
+def assign_to_circles(coords, circles):
+    """Index of each galaxy's circle, or -1 if it is in none.
+
+    A galaxy inside several circles goes to the one with the nearest center.
+    """
+    separation = np.array([coords.separation(center).arcsec for _, center, _ in circles])
+    radii = np.array([radius for _, _, radius in circles])[:, None]
+    separation[separation > radii] = np.inf
+    return np.where(np.isfinite(separation.min(axis=0)), separation.argmin(axis=0), -1)
+
+
+def write_subgroup_catalogs():
+    """Write the good quality spec-z members assigned to each XMM or DS9 subgroup circle."""
+    specz, source_coords = read_members()
+    circles = read_circles()
+    assigned = assign_to_circles(source_coords, circles)
 
     CATALOG_OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     summary_rows = []
-    for direction, center, radius_arcsec in circles:
-        in_circle = source_coords.separation(center) <= radius_arcsec * u.arcsec
-        subgroup_specz = specz[in_circle]
+    for index, (direction, _, radius_arcsec) in enumerate(circles):
+        subgroup_specz = specz[assigned == index]
         output_path = CATALOG_OUTPUT_DIR / f'MOO_1142_{direction}_speczs.fits'
         subgroup_specz.write(output_path, overwrite=True)
         print(f'Wrote {len(subgroup_specz)} rows to {output_path}')
@@ -383,30 +400,25 @@ def plot_velocity_subclusters(include_subgroups=False):
     )
     draw_xray_contours(img.ax, img._wcs, density_data.shape)
 
-    # Filled markers colored by delta_v_pec_nonrel_biweight (stars good quality, triangles poor quality),
-    # drawn above the X-ray contours
+    # Filled stars colored by delta_v_pec_nonrel_biweight, drawn above the X-ray contours
     norm = SymLogNorm(
         linthresh=VELOCITY_LINTHRESH, linscale=1, vmin=VELOCITY_RANGE[0], vmax=VELOCITY_RANGE[1]
     )
-    good, poor = split_by_quality(specz)
-    for sources, marker, (size_min, size_max) in (
-        (good, '*', STAR_SIZE_RANGE),
-        (poor, '^', TRIANGLE_SIZE_RANGE),
-    ):
-        delta_v = np.asarray(sources['delta_v_pec_nonrel_biweight'], dtype=float)
-        # Marker area grows linearly with |delta_v|, reaching the maximum at the colorbar limit
-        fraction = np.clip(np.abs(delta_v) / VELOCITY_RANGE[1], 0, 1)
-        img.show_markers(
-            np.asarray(sources['RA'], dtype=float),
-            np.asarray(sources['Dec'], dtype=float),
-            coords_frame='world',
-            s=size_min + (size_max - size_min) * fraction,
-            marker=marker,
-            facecolor=VELOCITY_CMAP(norm(delta_v)),
-            edgecolor='black',
-            linewidth=0.5,
-            zorder=3,
-        )
+    delta_v = np.asarray(specz['delta_v_pec_nonrel_biweight'], dtype=float)
+    # Marker area grows linearly with |delta_v|, reaching the maximum at the colorbar limit
+    size_min, size_max = STAR_SIZE_RANGE
+    fraction = np.clip(np.abs(delta_v) / VELOCITY_RANGE[1], 0, 1)
+    img.show_markers(
+        np.asarray(specz['RA'], dtype=float),
+        np.asarray(specz['Dec'], dtype=float),
+        coords_frame='world',
+        s=size_min + (size_max - size_min) * fraction,
+        marker='*',
+        facecolor=VELOCITY_CMAP(norm(delta_v)),
+        edgecolor='black',
+        linewidth=0.5,
+        zorder=3,
+    )
 
     subgroup_handles = draw_subgroup_regions(img) if include_subgroups else ()
     draw_xmm_centers(img, figure, subgroup_handles)

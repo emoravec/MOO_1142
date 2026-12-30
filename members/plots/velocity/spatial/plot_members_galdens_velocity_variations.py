@@ -1,10 +1,10 @@
 """
-Two-panel (2.5' radius) IntPz galaxy density map with INT_PZ >= 0.2 photz sources, with spec-z
-members filled and colored by velocity (the right panel of plot_members_galdens_velocity.py).
+Two-panel (2.5' radius) IntPz galaxy density map with INT_PZ >= 0.2 photz sources, with the good
+quality (Q != 1) spec-z members filled and colored by velocity (the right panel of plot_members_galdens_velocity.py).
 
-Left panel ("Good Q"): good quality spec-z members only, colored by delta_v_pec_nonrel_biweight.
-Right panel ("BCG"): all spec-z members (good as stars, poor Q == 1 as triangles), colored by
-delta_v_pec_nonrel_BCG.
+Both panels show the same members; only the reference redshift of the velocities differs.
+Left panel ("Biweight"): colored by delta_v_pec_nonrel_biweight.
+Right panel ("BCG"): colored by delta_v_pec_nonrel_BCG.
 Each panel has its own velocity colorbar underneath; the density colorbar is right of the right panel.
 
 Usage: python plot_members_galdens_velocity_variations.py
@@ -26,7 +26,6 @@ from plot_members_galdens_velocity import (
     PHOTZ_PATH,
     SPECZ_PATHS,
     STAR_SIZE_RANGE,
-    TRIANGLE_SIZE_RANGE,
     VELOCITY_CMAP,
     VELOCITY_LINTHRESH,
     VELOCITY_RANGE,
@@ -34,10 +33,8 @@ from plot_members_galdens_velocity import (
     add_scale_bar,
     get_photz_sources,
     make_density_panel,
-    split_by_quality,
 )
 
-GOODQ_PATH = BASE / 'members/specz/pyrostat/MOO_1142+1527.speczs.goodQ.members.fits'
 OUTPUT_PATH = BASE / 'members/plots/velocity/spatial/pdfs/MOO_1142_galdens_velocity_goodQ_BCG.pdf'
 
 # Figure layout in inches; the panels are square so the fields are not distorted
@@ -58,22 +55,22 @@ def fig_rect(x, y, width, height):
     return [x / FIGSIZE[0], y / FIGSIZE[1], width / FIGSIZE[0], height / FIGSIZE[1]]
 
 
-def add_velocity_markers(img, panels, column, norm):
-    """Filled markers colored by `column`, one (sources, marker, size range) entry per group."""
-    for sources, marker, (size_min, size_max) in panels:
-        delta_v = np.asarray(sources[column], dtype=float)
-        # Marker area grows linearly with |delta_v|, reaching the maximum at the colorbar limit
-        fraction = np.clip(np.abs(delta_v) / VELOCITY_RANGE[1], 0, 1)
-        img.show_markers(
-            np.asarray(sources['RA'], dtype=float),
-            np.asarray(sources['Dec'], dtype=float),
-            coords_frame='world',
-            s=size_min + (size_max - size_min) * fraction,
-            marker=marker,
-            facecolor=VELOCITY_CMAP(norm(delta_v)),
-            edgecolor='black',
-            linewidth=0.5,
-        )
+def add_velocity_markers(img, sources, column, norm):
+    """Filled stars colored by `column`."""
+    delta_v = np.asarray(sources[column], dtype=float)
+    # Marker area grows linearly with |delta_v|, reaching the maximum at the colorbar limit
+    size_min, size_max = STAR_SIZE_RANGE
+    fraction = np.clip(np.abs(delta_v) / VELOCITY_RANGE[1], 0, 1)
+    img.show_markers(
+        np.asarray(sources['RA'], dtype=float),
+        np.asarray(sources['Dec'], dtype=float),
+        coords_frame='world',
+        s=size_min + (size_max - size_min) * fraction,
+        marker='*',
+        facecolor=VELOCITY_CMAP(norm(delta_v)),
+        edgecolor='black',
+        linewidth=0.5,
+    )
 
 
 def add_velocity_colorbar(figure, x, norm):
@@ -90,8 +87,7 @@ def add_velocity_colorbar(figure, x, norm):
 def plot_members_galdens_velocity_variations():
     """Build the two-panel figure and save it to OUTPUT_PATH."""
     members = Table.read(PHOTZ_PATH)
-    specz = Table.read(SPECZ_PATHS['all'])
-    goodq = Table.read(GOODQ_PATH)
+    specz = Table.read(SPECZ_PATHS['goodQ'])
     photz = get_photz_sources(members)
 
     with fits.open(DENSITY_PATH) as hdu:
@@ -110,19 +106,11 @@ def plot_members_galdens_velocity_variations():
         linthresh=VELOCITY_LINTHRESH, linscale=1, vmin=VELOCITY_RANGE[0], vmax=VELOCITY_RANGE[1]
     )
 
-    # Left panel: good quality members only, all as stars colored by delta_v_pec_nonrel_biweight
-    add_velocity_markers(left_img, [(goodq, '*', STAR_SIZE_RANGE)], 'delta_v_pec_nonrel_biweight', norm)
+    # Same members (BCG included) in both panels, with velocities relative to different redshifts
+    add_velocity_markers(left_img, specz, 'delta_v_pec_nonrel_biweight', norm)
+    add_velocity_markers(right_img, specz, 'delta_v_pec_nonrel_BCG', norm)
 
-    # Right panel: every spec-z member (BCG included), colored by delta_v_pec_nonrel_BCG
-    good, poor = split_by_quality(specz)
-    add_velocity_markers(
-        right_img,
-        [(good, '*', STAR_SIZE_RANGE), (poor, '^', TRIANGLE_SIZE_RANGE)],
-        'delta_v_pec_nonrel_BCG',
-        norm,
-    )
-
-    left_img.ax.set_title('Good Q')
+    left_img.ax.set_title('Biweight')
     right_img.ax.set_title('BCG')
 
     add_velocity_colorbar(figure, LEFT_PANEL_X, norm)

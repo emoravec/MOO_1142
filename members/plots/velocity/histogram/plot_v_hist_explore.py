@@ -1,8 +1,8 @@
 """
-Plots two-panel velocity histograms of cluster members.
+Plots two-panel velocity histograms of the good quality cluster members.
 
-Left panel: delta_v_pec_nonrel_biweight; right panel: delta_v_pec_nonrel_orig. Both use 500 km/s bins.
-Runs for both the goodQ and the all members catalogs.
+Left panel: delta_v_pec_nonrel_biweight; right panel: delta_v_pec_nonrel_orig. Both use 500 km/s bins
+unless another width is given on the command line.
 
 Based on members/specz/scripts/old/specz_velocity.py
 """
@@ -17,13 +17,9 @@ from astropy.table import Table
 location = Path(__file__).resolve().parent
 PYROSTAT = location.parents[2] / 'specz/pyrostat'
 
-# (members file, output name stem, biweight reference redshift)
-JOBS = [
-    (PYROSTAT / 'MOO_1142+1527.speczs.goodQ.members.fits',
-     'MOO_1142_members_good_hist', 1.1926),
-    (PYROSTAT / 'MOO_1142+1527.speczs.all.members.fits',
-     'MOO_1142_members_all_hist', 1.1937),
-]
+MEMBERS_FILE = PYROSTAT / 'MOO_1142+1527.speczs.goodQ.members.fits'
+OUTPUT_STEM = 'MOO_1142_members_good_hist'
+Z_BIWEIGHT = 1.1926  # goodQ biweight reference redshift
 
 Z_ORIG = 1.189
 MAJOR_TICK = 1000  # km/s
@@ -40,10 +36,10 @@ def make_bins(bin_width, *arrays):
     return np.arange(lo, hi + bin_width, bin_width)
 
 
-def plot_hist(members_file, stem, z_biweight, bin_width):
-    """Make the two-panel delta_v histogram for one members catalog."""
-    members = Table.read(members_file)
-    panels = [('delta_v_pec_nonrel_biweight', f'Biweight z={z_biweight}'),
+def plot_hist(bin_width):
+    """Make the two-panel delta_v histogram for the good quality members."""
+    members = Table.read(MEMBERS_FILE)
+    panels = [('delta_v_pec_nonrel_biweight', f'Biweight z={Z_BIWEIGHT}'),
               ('delta_v_pec_nonrel_orig', f'Original z={Z_ORIG}')]
     data = {col: np.asarray(members[col], dtype=float) for col, _ in panels}
     bins = make_bins(bin_width, *data.values())
@@ -58,14 +54,13 @@ def plot_hist(members_file, stem, z_biweight, bin_width):
         ax.xaxis.set_major_locator(MultipleLocator(MAJOR_TICK))
         ax.xaxis.set_minor_locator(MultipleLocator(bin_width))
         ax.grid(True, alpha=0.3)
-    output_file = location / f'{stem}_bins={bin_width}kms.pdf'
+    output_file = location / f'{OUTPUT_STEM}_bins={bin_width}kms.pdf'
     fig.tight_layout()
     fig.savefig(output_file, format='pdf', dpi=300, bbox_inches='tight')
     plt.close(fig)
-    print(f'{members_file.name}: {len(members)} members -> {output_file}')
+    print(f'{MEMBERS_FILE.name}: {len(members)} members -> {output_file}')
 
 
 if __name__ == '__main__':
     bin_width = int(sys.argv[1]) if len(sys.argv) > 1 else BIN_WIDTH
-    for job in JOBS:
-        plot_hist(*job, bin_width)
+    plot_hist(bin_width)

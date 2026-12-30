@@ -1,16 +1,16 @@
 """
-Interactive 3D plot of the spec-z members: position offset from the BCG (RA, Dec) versus
-delta_v_pec_nonrel_biweight, using the same velocity colors and good/poor quality split as the right panel
-of plot_members_galdens_velocity.py.
+Interactive 3D plot of the good quality (Q != 1) spec-z members: position offset from the BCG
+(RA, Dec) versus delta_v_pec_nonrel_biweight, using the same velocity colors as the right panel of
+plot_members_galdens_velocity.py.
 
-Good quality (Q != 1) members are stars and poor quality (Q == 1) members are filled triangles;
-their size grows with |delta_v| and the colors follow a symmetric-log RdBu_r scale. The BCG is a
-square with the same velocity color and size scaling. The XMM Main and West peaks (x) and the MC1 center (cross) are placed at zero
-velocity with the coordinates and colors of plot_galaxies_ICM_centers.py. Hovering a point shows
-its ID, Spec-z, Q, RA, Dec and delta_v (or the name and RA, Dec of a center).
+Members are stars; their size grows with |delta_v| and the colors follow a symmetric-log RdBu_r
+scale. The BCG is a square with the same velocity color and size scaling. The XMM Main and West
+peaks (x) and the MC1 center (cross) are placed at zero velocity with the coordinates and colors of
+plot_galaxies_ICM_centers.py. Hovering a point shows its ID, Spec-z, Q, RA, Dec and delta_v (or the
+name and RA, Dec of a center).
 
-Plotly has no star or triangle 3D marker, so these shapes are text glyphs (always facing the
-camera) over invisible markers that provide the hover boxes.
+Plotly has no star 3D marker, so the stars are text glyphs (always facing the camera) over
+invisible markers that provide the hover boxes.
 
 Usage: python members_velocity_3D.py
 Saves an HTML file in the 3D folder next to this script and opens it in the browser.
@@ -25,9 +25,9 @@ from astropy.table import Table
 from matplotlib import colormaps
 from matplotlib.colors import SymLogNorm, to_hex
 
-# Reuse the paths and the quality split of the photz/spec-z plot so the figures stay consistent
+# Reuse the paths of the photz/spec-z plot so the figures stay consistent
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'photz_specz'))
-from plot_photz_specz_members import SPECZ_PATHS, split_by_quality  # noqa: E402
+from plot_photz_specz_members import SPECZ_PATHS  # noqa: E402
 
 # Coordinates, colors and shapes of the ICM/galaxy centers come from the multi-wavelength figure
 sys.path.insert(0, str(Path(__file__).resolve().parents[4] / 'multi-wavelength_figures/scripts'))
@@ -47,10 +47,8 @@ VELOCITY_TICKS = [-4000, -1000, 0, 1000, 4000]
 
 VELOCITY_CMAP = colormaps['RdBu_r']
 
-# Glyph font sizes in pixels for |delta_v| = 0 up to the colorbar limit (triangles look larger
-# than stars at equal size, so their range is smaller)
+# Glyph font sizes in pixels for |delta_v| = 0 up to the colorbar limit
 STAR_SIZE_RANGE = (22, 44)
-TRIANGLE_SIZE_RANGE = (16, 34)
 # The BCG is a native Plotly square marker (diameter in pixels)
 BCG_SIZE_RANGE = (18, 36)
 # Plotly draws a cross smaller than an x of the same size, so the sizes differ to look equal
@@ -61,9 +59,9 @@ CENTER_SYMBOLS = {'xmm_main': 'x', 'xmm_west': 'x', 'mc1': 'cross'}
 CENTER_LEGEND_GLYPHS = {'xmm_main': '\u2715', 'xmm_west': '\u2715', 'mc1': '\u271a'}
 # Size of the invisible markers that receive the hover
 HOVER_MARKER_SIZE = 10
-STAR, TRIANGLE = '\u2605', '\u25b2'
-# Hollow twins of the filled glyphs, drawn in black over them to give the black outline
-OUTLINE_GLYPHS = {STAR: '\u2606', TRIANGLE: '\u25b3'}
+STAR = '\u2605'
+# Hollow twin of the filled glyph, drawn in black over it to give the black outline
+OUTLINE_GLYPHS = {STAR: '\u2606'}
 
 HOVER_TEMPLATE = (
     '<b>%{customdata[0]}</b><br>'
@@ -99,7 +97,7 @@ def get_customdata(sources):
 
 def glyph_trace(x, y, z, glyph, colors, sizes, group, customdata, color_values=None):
     """
-    Filled text glyphs (stars, triangles) over invisible markers that provide the hover boxes,
+    Filled text glyphs over invisible markers that provide the hover boxes,
     plus a black hollow copy of the glyph on top as the outline. Returns both traces.
     """
     marker = dict(size=HOVER_MARKER_SIZE, opacity=0)
@@ -221,22 +219,19 @@ def make_center_traces(bcg):
 
 def build_figure():
     """The 3D figure (also used by members_velocity_3D_gif.py)."""
-    specz = Table.read(SPECZ_PATHS['all'])
+    specz = Table.read(SPECZ_PATHS['goodQ'])
     is_bcg = np.asarray(specz['BCG'], dtype=bool)
     if is_bcg.sum() != 1:
         raise ValueError(f'Expected exactly one BCG in the spec-z table, found {is_bcg.sum()}')
     bcg = specz[is_bcg]
-    good, poor = split_by_quality(specz[~is_bcg])
 
     norm = SymLogNorm(
         linthresh=VELOCITY_LINTHRESH, linscale=1, vmin=VELOCITY_RANGE[0], vmax=VELOCITY_RANGE[1]
     )
     figure = go.Figure([
-        *make_member_trace(good, bcg, norm, 'Q != 1', STAR, STAR_SIZE_RANGE),
-        *make_member_trace(poor, bcg, norm, 'Q == 1', TRIANGLE, TRIANGLE_SIZE_RANGE),
+        *make_member_trace(specz[~is_bcg], bcg, norm, 'Members', STAR, STAR_SIZE_RANGE),
         *make_bcg_trace(bcg, norm),
-        legend_entry('Q != 1', STAR, 'black'),
-        legend_entry('Q == 1', TRIANGLE, 'black'),
+        legend_entry('Members', STAR, 'black'),
         legend_entry('BCG', '\u25a0', 'black'),
         *make_center_traces(bcg),
     ])

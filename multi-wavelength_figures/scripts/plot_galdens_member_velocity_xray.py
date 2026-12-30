@@ -1,9 +1,8 @@
 """
 One-panel (2' radius) IntPz galaxy density map of MOO J1142+1527 with XMM X-ray contours.
 
-Shows INT_PZ >= 0.2 photz sources and the spec-z members as filled markers colored by
-delta_v_pec_nonrel_biweight (good quality, Q != 1, as stars; poor quality, Q == 1, as triangles, with sizes
-growing with |delta_v|). The X-ray contours are drawn above the density map and photz dots but
+Shows INT_PZ >= 0.2 photz sources and the good quality (Q != 1) spec-z members as filled stars
+colored by delta_v_pec_nonrel_biweight, with sizes growing with |delta_v|. The X-ray contours are drawn above the density map and photz dots but
 below the member markers. The velocity colorbar is on top and the density colorbar on the right.
 
 Usage: python plot_galdens_member_velocity_xray.py
@@ -47,7 +46,7 @@ warnings.filterwarnings(
 BASE = Path('/Users/emoravec/Documents/Research/MOO_1142')
 PHOTZ_PATH = BASE / 'members/photz/MC1_cat/catalogs/MOO_1142+1527.fits'
 DENSITY_PATH = BASE / 'members/photz/MC1_cat/galdens/MOO_1142+1527_final_full_IntPzdens.fits'
-SPECZ_PATH = BASE / 'members/specz/pyrostat/MOO_1142+1527.speczs.all.members.fits'
+SPECZ_PATH = BASE / 'members/specz/pyrostat/MOO_1142+1527.speczs.goodQ.members.fits'
 XMM_PATH = BASE / 'xray/images/XMM/smoothed/XMM_comb-net-center_smoothed_10arcsec.fits'
 OUTPUT_PATH = BASE / 'multi-wavelength_figures/pdfs/MOO_1142_galdens_member_velocity_xray.pdf'
 
@@ -67,10 +66,8 @@ SIZE_MIN, SIZE_MAX = 30, 100
 XRAY_CONTOUR_MIN = 1.7e-6
 XRAY_CONTOUR_COUNT = 16
 
-# Marker areas for |delta_v| = 0 up to the colorbar limit (triangles look larger than stars at
-# equal area, so their range is smaller)
+# Marker areas for |delta_v| = 0 up to the colorbar limit
 STAR_SIZE_RANGE = (100, 300)
-TRIANGLE_SIZE_RANGE = (50, 150)
 VELOCITY_RANGE = (-4500, 4500)
 VELOCITY_LINTHRESH = 350
 VELOCITY_TICKS = [-4000, -1000, 0, 1000, 4000]
@@ -115,14 +112,6 @@ def get_photz_sources(members):
     span = max(int_pz.max() - INT_PZ_MIN, 1e-12)
     sizes = SIZE_MIN + (SIZE_MAX - SIZE_MIN) * (int_pz - INT_PZ_MIN) / span
     return ra, dec, sizes
-
-
-def split_by_quality(specz):
-    """Good quality (everything but Q == 1) versus poor quality (Q == 1)."""
-    # Q is stored as a string column ('1.0', '2.0', '3.0', 'A/B'), so compare as text
-    q = np.char.strip(np.asarray(specz['Q']).astype(str))
-    low_q = np.array([s in ('1', '1.0') for s in q])
-    return specz[~low_q], specz[low_q]
 
 
 def add_scale_bar(ax, pixel_scale):
@@ -190,30 +179,25 @@ def plot_galdens_member_velocity_xray():
     )
     draw_xray_contours(img.ax, img._wcs, density_data.shape)
 
-    # Filled markers colored by delta_v_pec_nonrel_biweight (stars good quality, triangles poor quality),
-    # drawn above the X-ray contours
+    # Filled stars colored by delta_v_pec_nonrel_biweight, drawn above the X-ray contours
     norm = SymLogNorm(
         linthresh=VELOCITY_LINTHRESH, linscale=1, vmin=VELOCITY_RANGE[0], vmax=VELOCITY_RANGE[1]
     )
-    good, poor = split_by_quality(specz)
-    for sources, marker, (size_min, size_max) in (
-        (good, '*', STAR_SIZE_RANGE),
-        (poor, '^', TRIANGLE_SIZE_RANGE),
-    ):
-        delta_v = np.asarray(sources['delta_v_pec_nonrel_biweight'], dtype=float)
-        # Marker area grows linearly with |delta_v|, reaching the maximum at the colorbar limit
-        fraction = np.clip(np.abs(delta_v) / VELOCITY_RANGE[1], 0, 1)
-        img.show_markers(
-            np.asarray(sources['RA'], dtype=float),
-            np.asarray(sources['Dec'], dtype=float),
-            coords_frame='world',
-            s=size_min + (size_max - size_min) * fraction,
-            marker=marker,
-            facecolor=VELOCITY_CMAP(norm(delta_v)),
-            edgecolor='black',
-            linewidth=0.5,
-            zorder=3,
-        )
+    delta_v = np.asarray(specz['delta_v_pec_nonrel_biweight'], dtype=float)
+    # Marker area grows linearly with |delta_v|, reaching the maximum at the colorbar limit
+    size_min, size_max = STAR_SIZE_RANGE
+    fraction = np.clip(np.abs(delta_v) / VELOCITY_RANGE[1], 0, 1)
+    img.show_markers(
+        np.asarray(specz['RA'], dtype=float),
+        np.asarray(specz['Dec'], dtype=float),
+        coords_frame='world',
+        s=size_min + (size_max - size_min) * fraction,
+        marker='*',
+        facecolor=VELOCITY_CMAP(norm(delta_v)),
+        edgecolor='black',
+        linewidth=0.5,
+        zorder=3,
+    )
 
     # Velocity colorbar on top of the panel
     velocity_cax = figure.add_axes(

@@ -2,7 +2,7 @@
 
 For each source in a pyrostat members.dat file, find the nearest source on the
 sky in the corresponding speczs FITS catalog, check that the Spec-z agrees, and
-save the full catalog row, match details, and velocities relative to three
+save the full catalog row, members-file row, and velocities relative to three
 reference redshifts (biweight, original, and BCG), along with projected
 distances from the new MC1 center at each reference redshift.
 
@@ -121,8 +121,8 @@ def match_members(members_file, catalog_file, output_file, z_biweight):
     redshift tolerances. Members that fail either check are reported and skipped.
 
     The output FITS table contains the complete catalog rows, plus their
-    separations in arcseconds, zero-based row indices in the members table, and
-    velocities calculated from the matched FITS redshifts relative to the
+    zero-based row indices in the members table and velocities calculated from
+    the matched FITS redshifts relative to the
     supplied biweight redshift, Z_ORIG, and the redshift of the catalog's single
     BCG == 1 source (an error is raised otherwise). Every method in
     VELOCITY_METHODS is applied at each of the three reference redshifts, which
@@ -152,10 +152,9 @@ def match_members(members_file, catalog_file, output_file, z_biweight):
         else:
             keep.append(i)
 
-    # Select the full catalog rows in member order and record how they matched.
+    # Select the full catalog rows in member order and record their members-file rows.
     keep = np.array(keep, dtype=int)
     out = catalog[idx[keep]]
-    out['sep_arcsec'] = sep[keep].arcsec
     out['members_row'] = keep
     # The BCG redshift comes from the full catalog, so it is available even if
     # the BCG itself was not matched to a member.

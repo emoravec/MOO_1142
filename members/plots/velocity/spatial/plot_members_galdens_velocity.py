@@ -1,10 +1,10 @@
 """
-Two-panel (2.5' radius) IntPz galaxy density map with INT_PZ >= 0.2 photz sources and spec-z members.
+Two-panel (2.5' radius) IntPz galaxy density map with INT_PZ >= 0.2 photz sources and the good
+quality (Q != 1) spec-z members.
 
-Left panel: spec-z members as open stars, good quality (Q != 1) in violet and poor quality (Q == 1)
-in salmon, as in plot_photz_specz_members.py.
-Right panel: the same members filled and colored by delta_v_pec_nonrel_biweight; good quality as stars and
-poor quality as triangles.
+Left panel: spec-z members as open violet stars with the BCG in yellow, as in the goodQ plot of
+plot_photz_specz_members.py.
+Right panel: the same members as filled stars colored by delta_v_pec_nonrel_biweight.
 
 Usage: python plot_members_galdens_velocity.py
 The field of view is set by RADIUS_ARCMIN (comment/uncomment the options below); the radius is
@@ -35,7 +35,6 @@ from plot_photz_specz_members import (  # noqa: E402
     by_eye_center,
     cmap,
     get_photz_sources,
-    split_by_quality,
 )
 
 # Field of view (radius of each panel in arcmin) and scale bar length (arcsec); uncomment one.
@@ -48,10 +47,8 @@ OUTPUT_PATH = BASE / (
     f'members/plots/velocity/spatial/pdfs/MOO_1142_galdens_specz_members_velocity_R{RADIUS_TAG}am.pdf'
 )
 
-# Right-panel marker areas for |delta_v| = 0 up to the colorbar limit (triangles look larger
-# than stars at equal area, so their range is smaller)
+# Right-panel marker areas for |delta_v| = 0 up to the colorbar limit
 STAR_SIZE_RANGE = (100, 300)
-TRIANGLE_SIZE_RANGE = (50, 150)
 VELOCITY_RANGE = (-4500, 4500)
 VELOCITY_LINTHRESH = 350
 VELOCITY_TICKS = [-4000, -1000, 0, 1000, 4000]
@@ -106,7 +103,7 @@ def make_density_panel(figure, rect, density_hdu, density_data, photz):
 def plot_members_galdens_velocity():
     """Build the two-panel figure and save it to OUTPUT_PATH."""
     members = Table.read(PHOTZ_PATH)
-    specz = Table.read(SPECZ_PATHS['all'])
+    specz = Table.read(SPECZ_PATHS['goodQ'])
     photz = get_photz_sources(members)
 
     with fits.open(DENSITY_PATH) as hdu:
@@ -121,14 +118,9 @@ def plot_members_galdens_velocity():
         figure, fig_rect(RIGHT_PANEL_X, BOTTOM, PANEL, PANEL), density_hdu, density_data, photz
     )
 
-    # Every spec-z member (BCG included) split into good quality and poor quality (Q == 1)
-    good, poor = split_by_quality(specz)
-
-    # Left panel: open stars, good quality in violet and poor quality in salmon, BCG in yellow
-    # drawn last so it stays on top
+    # Left panel: open violet stars, with the BCG in yellow drawn last so it stays on top
     is_bcg = np.asarray(specz['BCG'], dtype=bool)
-    left_good, left_poor = split_by_quality(specz[~is_bcg])
-    for sources, color in ((left_good, 'violet'), (left_poor, 'salmon'), (specz[is_bcg], 'yellow')):
+    for sources, color in ((specz[~is_bcg], 'violet'), (specz[is_bcg], 'yellow')):
         left_img.show_markers(
             np.asarray(sources['RA'], dtype=float),
             np.asarray(sources['Dec'], dtype=float),
@@ -140,27 +132,24 @@ def plot_members_galdens_velocity():
             linewidth=1,
         )
 
-    # Right panel: filled markers colored by delta_v_pec_nonrel_biweight (stars good, triangles poor)
+    # Right panel: every member (BCG included) as a filled star colored by velocity
     norm = SymLogNorm(
         linthresh=VELOCITY_LINTHRESH, linscale=1, vmin=VELOCITY_RANGE[0], vmax=VELOCITY_RANGE[1]
     )
-    for sources, marker, (size_min, size_max) in (
-        (good, '*', STAR_SIZE_RANGE),
-        (poor, '^', TRIANGLE_SIZE_RANGE),
-    ):
-        delta_v = np.asarray(sources['delta_v_pec_nonrel_biweight'], dtype=float)
-        # Marker area grows linearly with |delta_v|, reaching the maximum at the colorbar limit
-        fraction = np.clip(np.abs(delta_v) / VELOCITY_RANGE[1], 0, 1)
-        right_img.show_markers(
-            np.asarray(sources['RA'], dtype=float),
-            np.asarray(sources['Dec'], dtype=float),
-            coords_frame='world',
-            s=size_min + (size_max - size_min) * fraction,
-            marker=marker,
-            facecolor=VELOCITY_CMAP(norm(delta_v)),
-            edgecolor='black',
-            linewidth=0.5,
-        )
+    delta_v = np.asarray(specz['delta_v_pec_nonrel_biweight'], dtype=float)
+    # Marker area grows linearly with |delta_v|, reaching the maximum at the colorbar limit
+    size_min, size_max = STAR_SIZE_RANGE
+    fraction = np.clip(np.abs(delta_v) / VELOCITY_RANGE[1], 0, 1)
+    right_img.show_markers(
+        np.asarray(specz['RA'], dtype=float),
+        np.asarray(specz['Dec'], dtype=float),
+        coords_frame='world',
+        s=size_min + (size_max - size_min) * fraction,
+        marker='*',
+        facecolor=VELOCITY_CMAP(norm(delta_v)),
+        edgecolor='black',
+        linewidth=0.5,
+    )
 
     # Density colorbar on top of the left panel
     density_cax = figure.add_axes(

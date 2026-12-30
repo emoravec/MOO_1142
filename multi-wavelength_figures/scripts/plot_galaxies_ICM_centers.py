@@ -1,8 +1,8 @@
 """
 One-panel (2' radius) IntPz galaxy density map of MOO J1142+1527 comparing galaxy and ICM centers.
 
-Shows INT_PZ >= 0.2 photz sources, the spec-z sources (open stars, BCG in yellow), XMM X-ray
-contours (black) and MUSTANG-2 SZ contours (red; solid positive, dashed negative), plus
+Shows INT_PZ >= 0.2 photz sources, the good quality (Q != 1) spec-z members (open violet
+stars, BCG in yellow), XMM X-ray contours (black) and MUSTANG-2 SZ contours (red; solid positive, dashed negative), plus
 markers for the XMM subcluster peaks, the Ruppin+20 BCG radio source, Chandra large scale
 centroid and SZ peaks, and the MC1 center. The density colorbar is on the right of the panel,
 followed by the legend of all marked points.
@@ -51,7 +51,7 @@ warnings.filterwarnings(
 BASE = Path('/Users/emoravec/Documents/Research/MOO_1142')
 PHOTZ_PATH = BASE / 'members/photz/MC1_cat/catalogs/MOO_1142+1527.fits'
 DENSITY_PATH = BASE / 'members/photz/MC1_cat/galdens/MOO_1142+1527_final_full_IntPzdens.fits'
-SPECZ_PATH = BASE / 'members/specz/pyrostat/MOO_1142+1527.speczs.all.members.fits'
+SPECZ_PATH = BASE / 'members/specz/pyrostat/MOO_1142+1527.speczs.goodQ.members.fits'
 XMM_PATH = BASE / 'xray/images/XMM/smoothed/XMM_comb-net-center_smoothed_10arcsec.fits'
 XMM_COORDS_PATH = BASE / 'profile_fitting/XMM/XMM_fit_paper_coords.csv'
 # SZ contours of the signal and point source subtracted images, from make_M2_contours.py
@@ -109,7 +109,7 @@ XRAY_CONTOUR_MIN = 1.7e-6
 XRAY_CONTOUR_COUNT = 16
 
 SPECZ_STAR_SIZE = 100
-SPECZ_GOOD_COLOR, SPECZ_POOR_COLOR, BCG_COLOR = 'violet', 'salmon', 'yellow'
+SPECZ_COLOR, BCG_COLOR = 'violet', 'yellow'
 # Marker area (points^2) and edge width of the center/peak markers
 MARKER_SIZE = 150
 MARKER_LINEWIDTH = 1.8
@@ -166,14 +166,6 @@ def get_photz_sources(members):
     span = max(int_pz.max() - INT_PZ_MIN, 1e-12)
     sizes = SIZE_MIN + (SIZE_MAX - SIZE_MIN) * (int_pz - INT_PZ_MIN) / span
     return ra, dec, sizes
-
-
-def split_by_quality(specz):
-    """Good quality (everything but Q == 1) versus poor quality (Q == 1)."""
-    # Q is stored as a string column ('1.0', '2.0', '3.0', 'A/B'), so compare as text
-    q = np.char.strip(np.asarray(specz['Q']).astype(str))
-    low_q = np.array([s in ('1', '1.0') for s in q])
-    return specz[~low_q], specz[low_q]
 
 
 def read_sexagesimal(path, ra_col, dec_col):
@@ -318,11 +310,9 @@ def plot_galaxies_ICM_centers(version):
     draw_xray_contours(img.ax, img._wcs, density_data.shape)
     draw_sz_contours(img.ax, sz_contours, negative_only)
 
-    # Open spec-z stars: good quality violet, poor quality (Q == 1) salmon, BCG yellow
+    # Open spec-z stars: members violet, BCG yellow
     is_bcg = np.asarray(specz['BCG'], dtype=bool)
-    good, poor = split_by_quality(specz[~is_bcg])
-    for sources, color in ((good, SPECZ_GOOD_COLOR), (poor, SPECZ_POOR_COLOR),
-                           (specz[is_bcg], BCG_COLOR)):
+    for sources, color in ((specz[~is_bcg], SPECZ_COLOR), (specz[is_bcg], BCG_COLOR)):
         img.show_markers(
             np.asarray(sources['RA'], dtype=float),
             np.asarray(sources['Dec'], dtype=float),

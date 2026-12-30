@@ -1,6 +1,7 @@
-"""Plot subgroup velocity histograms and their means over all members.
+"""Plot subgroup velocity histograms and their means over all good quality members.
 
 Run this script to write MOO_1142_velocity_subgroups_hist.pdf beside it.
+Only good quality (Q != 1) members are used, so "all members" means all good quality members.
 All histograms use common 200 km/s bins, with each subgroup drawn as a narrow bar side by
 side within every bin; dashed lines mark subgroup means and a
 black dotted line marks the all-members mean. Counts and means for all members and each
@@ -16,7 +17,7 @@ from matplotlib.ticker import MaxNLocator, MultipleLocator
 
 SUBGROUP_DIR = Path(__file__).resolve().parent
 SPECZ_PATH = (
-    SUBGROUP_DIR.parents[2] / 'specz/pyrostat/MOO_1142+1527.speczs.all.members.fits'
+    SUBGROUP_DIR.parents[2] / 'specz/pyrostat/MOO_1142+1527.speczs.goodQ.members.fits'
 )
 CATALOG_DIR = SUBGROUP_DIR / 'catalogs'
 OUTPUT_PATH = SUBGROUP_DIR / 'MOO_1142_velocity_subgroups_hist.pdf'
